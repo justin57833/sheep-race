@@ -860,11 +860,8 @@
             const text = document.getElementById('connection-text');
 
             try {
-                let config = CUSTOM_FIREBASE_CONFIG;
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    config = JSON.parse(__firebase_config);
-                }
-                // 強制統一使用固定的 appId，避免預覽沙盒與公開網址的資料庫路徑不一致
+                // 強制統一連線到您的正式 Firebase 專案 (hci-game-b8b29)，避免沙盒與 GitHub 資料庫不同步
+                const config = CUSTOM_FIREBASE_CONFIG;
                 appId = 'party-horse-race-v1';
 
                 if (!config || !config.apiKey || config.apiKey.includes('PASTE_')) {
@@ -877,13 +874,8 @@
                     db = getFirestore(app);
                 }
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
 
                 useCloudSync = true;
                 badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
