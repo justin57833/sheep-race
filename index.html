@@ -1613,10 +1613,18 @@
                 try {
                     const permission = await DeviceMotionEvent.requestPermission();
                     if (permission === 'granted') motionGranted = true;
-                } catch (err) {}
+                } catch (err) {
+                    console.warn('動作感應授權略過:', err);
+                }
             }
 
-            await enterPlayerMode(roomInput, nameInput);
+            try {
+                showToast(`⏳ 正在加入房間 ${roomInput}...`);
+                await enterPlayerMode(roomInput, nameInput);
+            } catch (err) {
+                console.error('加入房間失敗:', err);
+                showToast(`❌ 加入失敗：${err.code || err.message || '未知錯誤'}`, 'error');
+            }
         };
 
         async function enterPlayerMode(roomCode, playerName) {
@@ -1654,7 +1662,7 @@
 
                 if (!roomSnap || !roomSnap.exists()) {
                     if (lastErr) {
-                        showToast(`連線讀取房號失敗，請檢查網路或重新掃碼`, 'error');
+                        showToast(`❌ 無法讀取房間 (${lastErr.code || lastErr.message})`, 'error');
                     } else {
                         showToast(`找不到房號 ${roomCode}，請確認大螢幕與手機開啟同一網址！`, 'error');
                     }
@@ -1667,8 +1675,14 @@
                 state.goal = roomInfo.goal || Math.round(state.durationSec * 7.2);
                 state.status = roomInfo.status || 'waiting';
 
-                const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_players`, playerId);
-                await setDoc(pRef, playerData);
+                try {
+                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_players`, playerId);
+                    await setDoc(pRef, playerData);
+                } catch (writeErr) {
+                    console.error('寫入玩家資料失敗:', writeErr);
+                    showToast(`❌ 寫入玩家資料失敗 (${writeErr.code || writeErr.message})`, 'error');
+                    return;
+                }
 
                 state.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
                     if (!snap.exists()) return;
