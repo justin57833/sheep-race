@@ -864,9 +864,8 @@
                 if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                     config = JSON.parse(__firebase_config);
                 }
-                if (typeof __app_id !== 'undefined' && __app_id) {
-                    appId = __app_id;
-                }
+                // 強制統一使用固定的 appId，避免預覽沙盒與公開網址的資料庫路徑不一致
+                appId = 'party-horse-race-v1';
 
                 if (!config || !config.apiKey || config.apiKey.includes('PASTE_')) {
                     throw new Error('尚未設定 Firebase 金鑰');
@@ -1239,28 +1238,31 @@
             state.goal = Math.round(state.durationSec * 7.2);
             state.status = 'countdown';
             document.getElementById('race-timer-text').textContent = `${state.durationSec.toFixed(1)}s`;
+            showToast('🏁 倒數開始！準備起跑！');
 
+            // 立刻切換畫面與建立賽道，不被雲端寫入速度卡住
+            showHostSubStage('racing');
+            buildRaceTracks();
+
+            // 背景同步重設玩家進度與房間狀態至雲端
             for (const p of playerList) {
                 p.progress = 0;
                 p.finishTime = null;
                 if (useCloudSync && currentUser) {
                     const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
-                    await updateDoc(pRef, { progress: 0, finishTime: null }).catch(() => {});
+                    updateDoc(pRef, { progress: 0, finishTime: null }).catch((e) => console.warn('重設玩家進度失敗:', e));
                 }
             }
 
             if (useCloudSync && currentUser) {
                 const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-                await updateDoc(roomRef, {
+                updateDoc(roomRef, {
                     status: 'countdown',
                     durationSec: state.durationSec,
                     allowTap: state.allowTap,
                     goal: state.goal
-                }).catch(() => {});
+                }).catch((e) => console.warn('更新房間倒數狀態失敗:', e));
             }
-
-            showHostSubStage('racing');
-            buildRaceTracks();
 
             const overlay = document.getElementById('countdown-overlay');
             const numEl = document.getElementById('countdown-number');
@@ -1664,7 +1666,7 @@
                     if (lastErr) {
                         showToast(`❌ 無法讀取房間 (${lastErr.code || lastErr.message})`, 'error');
                     } else {
-                        showToast(`找不到房號 ${roomCode}，請確認大螢幕與手機開啟同一網址！`, 'error');
+                        showToast(`找不到房號 ${roomCode}！請確認大螢幕也是開在同一個 GitHub 網址且顯示「已建立」`, 'error');
                     }
                     return;
                 }
