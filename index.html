@@ -2,14 +2,10 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>華慶羊王爭霸戰｜HCi 年度盛典互動遊戲</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <!-- Google Fonts: 尊榮晚宴字體組合 (思源宋體主標 + 思源黑體內文 + Montserrat 精品數字) -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <script>
         window.handleQrLoadError = function() {
             var img = document.getElementById('host-qr-img');
@@ -21,6 +17,470 @@
     </script>
 
     <style>
+/* Embedded utilities for standalone/offline operation. */
+*,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb;margin:0}
+html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:transparent}input,select{min-width:0}img,svg{display:block;max-width:100%}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #fde047;outline-offset:3px}
+@keyframes utility-bounce{0%,100%{transform:translateY(-12%)}50%{transform:none}}@keyframes utility-ping{75%,100%{transform:scale(2);opacity:0}}@keyframes utility-pulse{50%{opacity:.55}}
+.-ml-2\.5{margin-left:-0.625rem}
+.-ml-3\.5{margin-left:-0.875rem}
+.-translate-x-1\/2{--tx:-50.0%;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.-translate-y-1\/2{--ty:-50.0%;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.absolute{position:absolute}
+.active\:scale-95:active{--scale:0.95;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.animate-bounce{animation:utility-bounce 1s infinite}
+.animate-ping{animation:utility-ping 1s infinite}
+.aspect-\[620\/150\]{aspect-ratio:620/150}
+.backdrop-blur-md{backdrop-filter:blur(12px)}
+.backdrop-blur-xl{backdrop-filter:blur(24px)}
+.bg-\[\#14238a\]{background-color:#14238a}
+.bg-\[\#2a0407\]{background-color:#2a0407}
+.bg-\[\#45060b\]\/85{background-color:rgba(69,6,11,0.85)}
+.bg-amber-300\/45{background-color:rgba(252,211,77,0.45)}
+.bg-amber-400{background-color:#fbbf24}
+.bg-amber-400\/15{background-color:rgba(251,191,36,0.15)}
+.bg-amber-400\/20{background-color:rgba(251,191,36,0.2)}
+.bg-amber-500\/10{background-color:rgba(245,158,11,0.1)}
+.bg-amber-500\/15{background-color:rgba(245,158,11,0.15)}
+.bg-emerald-400{background-color:#34d399}
+.bg-emerald-500\/15{background-color:rgba(16,185,129,0.15)}
+.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
+.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--gfrom,transparent),var(--gvia,var(--gto,transparent)),var(--gto,transparent))}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--gfrom,transparent),var(--gvia,var(--gto,transparent)),var(--gto,transparent))}
+.bg-gradient-to-l{background-image:linear-gradient(to left,var(--gfrom,transparent),var(--gvia,var(--gto,transparent)),var(--gto,transparent))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--gfrom,transparent),var(--gvia,var(--gto,transparent)),var(--gto,transparent))}
+.bg-orange-500\/15{background-color:rgba(249,115,22,0.15)}
+.bg-purple-500\/15{background-color:rgba(168,85,247,0.15)}
+.bg-rose-500{background-color:#f43f5e}
+.bg-rose-500\/15{background-color:rgba(244,63,94,0.15)}
+.bg-rose-500\/20{background-color:rgba(244,63,94,0.2)}
+.bg-rose-600\/85{background-color:rgba(225,29,72,0.85)}
+.bg-sky-500\/15{background-color:rgba(14,165,233,0.15)}
+.bg-sky-500\/20{background-color:rgba(14,165,233,0.2)}
+.bg-slate-900\/80{background-color:rgba(15,23,42,0.8)}
+.bg-slate-950\/35{background-color:rgba(2,6,23,0.35)}
+.bg-slate-950\/40{background-color:rgba(2,6,23,0.4)}
+.bg-slate-950\/50{background-color:rgba(2,6,23,0.5)}
+.bg-slate-950\/60{background-color:rgba(2,6,23,0.6)}
+.bg-slate-950\/65{background-color:rgba(2,6,23,0.65)}
+.bg-slate-950\/70{background-color:rgba(2,6,23,0.7)}
+.bg-slate-950\/75{background-color:rgba(2,6,23,0.75)}
+.bg-slate-950\/80{background-color:rgba(2,6,23,0.8)}
+.bg-slate-950\/85{background-color:rgba(2,6,23,0.85)}
+.bg-transparent{background-color:transparent}
+.bg-white{background-color:#fff}
+.bg-white\/10{background-color:rgba(255,255,255,0.1)}
+.bg-white\/5{background-color:rgba(255,255,255,0.05)}
+.block{display:block}
+.border{border-width:1px;border-style:solid}
+.border-2{border-width:2px;border-style:solid}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-t-4{border-top-width:4px;border-top-style:solid}
+.bottom-0{bottom:0.0rem}
+.bottom-4{bottom:1.0rem}
+.col-span-full{grid-column:1/-1}
+.cursor-pointer{cursor:pointer}
+.divide-white\/10 > * + *{border-color:rgba(255,255,255,0.1)}
+.drop-shadow{filter:drop-shadow(0 1px 2px #0004)}
+.drop-shadow-\[0_4px_6px_rgba\(0\,0\,0\,0\.7\)\]{filter:drop-shadow(0 4px 6px rgba(0,0,0,0.7))}
+.drop-shadow-lg{filter:drop-shadow(0 4px 4px #0006)}
+.duration-150{transition-duration:150ms}
+.duration-300{transition-duration:300ms}
+.duration-75{transition-duration:75ms}
+.ease-out{transition-timing-function:ease-out}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%;min-width:0}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.from-\[\#14238a\]\/50{--gfrom:rgba(20,35,138,0.5)}
+.from-amber-300{--gfrom:#fcd34d}
+.from-amber-400\/25{--gfrom:rgba(251,191,36,0.25)}
+.from-amber-400\/35{--gfrom:rgba(251,191,36,0.35)}
+.from-amber-500\/15{--gfrom:rgba(245,158,11,0.15)}
+.from-amber-700\/30{--gfrom:rgba(180,83,9,0.3)}
+.from-emerald-400{--gfrom:#34d399}
+.from-rose-500{--gfrom:#f43f5e}
+.from-rose-500\/25{--gfrom:rgba(244,63,94,0.25)}
+.from-sky-400{--gfrom:#38bdf8}
+.from-slate-300\/25{--gfrom:rgba(203,213,225,0.25)}
+.from-transparent{--gfrom:transparent}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-3\.5{gap:0.875rem}
+.gap-4{gap:1.0rem}
+.gap-5{gap:1.25rem}
+.gap-6{gap:1.5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.group:hover .group-hover\:scale-\[1\.02\]{--scale:1.02;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.h-14{height:3.5rem}
+.h-2{height:0.5rem}
+.h-28{height:7.0rem}
+.h-36{height:9.0rem}
+.h-4{height:1.0rem}
+.h-44{height:11.0rem}
+.h-48{height:12.0rem}
+.h-6{height:1.5rem}
+.h-7{height:1.75rem}
+.h-8{height:2.0rem}
+.h-\[1px\]{height:1px}
+.h-full{height:100%}
+.hover\:bg-amber-300:hover{background-color:#fcd34d}
+.hover\:bg-amber-400\/15:hover{background-color:rgba(251,191,36,0.15)}
+.hover\:bg-rose-400:hover{background-color:#fb7185}
+.hover\:bg-rose-500:hover{background-color:#f43f5e}
+.hover\:bg-rose-500\/30:hover{background-color:rgba(244,63,94,0.3)}
+.hover\:bg-rose-600:hover{background-color:#e11d48}
+.hover\:bg-sky-500\/30:hover{background-color:rgba(14,165,233,0.3)}
+.hover\:bg-white\/20:hover{background-color:rgba(255,255,255,0.2)}
+.hover\:brightness-105:hover{filter:brightness(1.05)}
+.hover\:brightness-110:hover{filter:brightness(1.1)}
+.hover\:scale-105:hover{--scale:1.05;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.hover\:text-rose-400:hover{color:#fb7185}
+.hover\:text-white:hover{color:#fff}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.inset-0{inset:0.0rem}
+.inset-4{inset:1.0rem}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.items-stretch{align-items:stretch}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.last\:border-0:last{border-width:0}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+.left-0{left:0.0rem}
+.left-1\/2{left:50.0%}
+.left-12{left:3.0rem}
+.max-h-40{max-height:10.0rem}
+.max-h-\[340px\]{max-height:340px}
+.max-h-\[420px\]{max-height:420px}
+.max-w-2xl{max-width:42rem}
+.max-w-4xl{max-width:56rem}
+.max-w-5xl{max-width:64rem}
+.max-w-7xl{max-width:80rem}
+.max-w-md{max-width:28rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1.0rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.mb-8{margin-bottom:2.0rem}
+.min-h-\[200px\]{min-height:200px}
+.min-h-\[240px\]{min-height:240px}
+.min-h-\[430px\]{min-height:430px}
+.min-h-screen{min-height:100vh}
+.min-w-\[200px\]{min-width:200px}
+.ml-1{margin-left:0.25rem}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-1\.5{margin-top:0.375rem}
+.mt-2{margin-top:0.5rem}
+.mt-2\.5{margin-top:0.625rem}
+.mt-3{margin-top:0.75rem}
+.mx-3{margin-left:0.75rem;margin-right:0.75rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+.my-2{margin-top:0.5rem;margin-bottom:0.5rem}
+.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}
+.my-3{margin-top:0.75rem;margin-bottom:0.75rem}
+.object-contain{object-fit:contain}
+.opacity-0{opacity:0.0}
+.opacity-90{opacity:0.9}
+.order-first{order:-9999}
+.overflow-hidden{overflow:hidden}
+.overflow-y-auto{overflow-y:auto}
+.p-0\.5{padding:0.125rem}
+.p-1\.5{padding:0.375rem}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-3\.5{padding:0.875rem}
+.p-4{padding:1.0rem}
+.p-6{padding:1.5rem}
+.pb-2{padding-bottom:0.5rem}
+.pb-4{padding-bottom:1.0rem}
+.placeholder-slate-400::placeholder{color:#94a3b8}
+.placeholder-slate-500::placeholder{color:#64748b}
+.pointer-events-none{pointer-events:none}
+.pr-8{padding-right:2.0rem}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.pt-2\.5{padding-top:0.625rem}
+.pt-5{padding-top:1.25rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-10{padding-left:2.5rem;padding-right:2.5rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2.0rem;padding-right:2.0rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-12{padding-top:3.0rem;padding-bottom:3.0rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-4{padding-top:1.0rem;padding-bottom:1.0rem}
+.py-5{padding-top:1.25rem;padding-bottom:1.25rem}
+.relative{position:relative}
+.right-1\.5{right:0.375rem}
+.right-4{right:1.0rem}
+.right-8{right:2.0rem}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-t-2xl{border-radius:1rem 1rem 0 0}
+.rounded-xl{border-radius:.75rem}
+.scale-100{--scale:1.0;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.scale-125{--scale:1.25;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.select-none{user-select:none}
+.shadow{box-shadow:0 1px 3px #0004,0 1px 2px #0003}
+.shadow-2xl{box-shadow:0 25px 50px -12px #0008}
+.shadow-\[0_0_25px_rgba\(245\,197\,66\,0\.65\)\]{box-shadow:0 0 25px rgba(245,197,66,0.65)}
+.shadow-\[0_10px_25px_rgba\(16\,185\,129\,0\.3\)\]{box-shadow:0 10px 25px rgba(16,185,129,0.3)}
+.shadow-\[0_10px_25px_rgba\(225\,29\,72\,0\.35\)\]{box-shadow:0 10px 25px rgba(225,29,72,0.35)}
+.shadow-\[0_10px_25px_rgba\(245\,197\,66\,0\.3\)\]{box-shadow:0 10px 25px rgba(245,197,66,0.3)}
+.shadow-\[0_12px_30px_rgba\(0\,0\,0\,0\.5\)\]{box-shadow:0 12px 30px rgba(0,0,0,0.5)}
+.shadow-\[0_25px_60px_rgba\(0\,0\,0\,0\.75\)\]{box-shadow:0 25px 60px rgba(0,0,0,0.75)}
+.shadow-\[0_4px_15px_rgba\(0\,0\,0\,0\.4\)\]{box-shadow:0 4px 15px rgba(0,0,0,0.4)}
+.shadow-inner{box-shadow:inset 0 2px 4px #0004}
+.shadow-lg{box-shadow:0 10px 15px -3px #0005}
+.shadow-md{box-shadow:0 4px 6px -1px #0005}
+.shadow-xl{box-shadow:0 20px 25px -5px #0006}
+.shrink-0{flex-shrink:0}
+.space-y-2 > * + *{margin-top:0.5rem}
+.space-y-2\.5 > * + *{margin-top:0.625rem}
+.space-y-3 > * + *{margin-top:0.75rem}
+.space-y-3\.5 > * + *{margin-top:0.875rem}
+.space-y-6 > * + *{margin-top:1.5rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-5xl{font-size:3rem;line-height:1}
+.text-6xl{font-size:3.75rem;line-height:1}
+.text-7xl{font-size:4.5rem;line-height:1}
+.text-8xl{font-size:6rem;line-height:1}
+.text-\[\#14238a\]{color:#14238a}
+.text-\[10px\]{font-size:10px;line-height:1.45}
+.text-\[11px\]{font-size:11px;line-height:1.45}
+.text-amber-100{color:#fef3c7}
+.text-amber-100\/90{color:rgba(254,243,199,0.9)}
+.text-amber-200{color:#fde68a}
+.text-amber-200\/75{color:rgba(253,230,138,0.75)}
+.text-amber-200\/80{color:rgba(253,230,138,0.8)}
+.text-amber-300{color:#fcd34d}
+.text-amber-300\/75{color:rgba(252,211,77,0.75)}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-cyan-300{color:#67e8f9}
+.text-emerald-300{color:#6ee7b7}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-right{text-align:right}
+.text-rose-200{color:#fecdd3}
+.text-rose-300{color:#fda4af}
+.text-rose-300\/75{color:rgba(253,164,175,0.75)}
+.text-rose-400{color:#fb7185}
+.text-sky-200{color:#bae6fd}
+.text-sky-300{color:#7dd3fc}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-300\/80{color:rgba(203,213,225,0.8)}
+.text-slate-400{color:#94a3b8}
+.text-slate-500{color:#64748b}
+.text-slate-900{color:#0f172a}
+.text-slate-950{color:#020617}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-white{color:#fff}
+.text-white\/25{color:rgba(255,255,255,0.25)}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.to-\[\#14238a\]\/50{--gto:rgba(20,35,138,0.5)}
+.to-amber-400\/60{--gto:rgba(251,191,36,0.6)}
+.to-amber-500{--gto:#f59e0b}
+.to-amber-500\/15{--gto:rgba(245,158,11,0.15)}
+.to-amber-600\/10{--gto:rgba(217,119,6,0.1)}
+.to-blue-500{--gto:#3b82f6}
+.to-cyan-400{--gto:#22d3ee}
+.to-orange-900\/20{--gto:rgba(124,45,18,0.2)}
+.to-pink-600{--gto:#db2777}
+.to-pink-600\/10{--gto:rgba(219,39,119,0.1)}
+.to-rose-500{--gto:#f43f5e}
+.to-rose-600{--gto:#e11d48}
+.to-slate-600\/20{--gto:rgba(71,85,105,0.2)}
+.to-transparent{--gto:transparent}
+.to-yellow-300{--gto:#fde047}
+.to-yellow-500{--gto:#eab308}
+.to-yellow-600\/20{--gto:rgba(202,138,4,0.2)}
+.top-0{top:0.0rem}
+.top-1\.5{top:0.375rem}
+.top-1\/2{top:50.0%}
+.top-20{top:5.0rem}
+.tracking-\[0\.14em\]{letter-spacing:0.14em}
+.tracking-\[0\.15em\]{letter-spacing:0.15em}
+.tracking-\[0\.18em\]{letter-spacing:0.18em}
+.tracking-\[0\.25em\]{letter-spacing:0.25em}
+.tracking-\[0\.2em\]{letter-spacing:0.2em}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.tracking-widest{letter-spacing:.1em}
+.transform{transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.transition{transition:all .15s ease}
+.transition-all{transition:all .15s ease}
+.transition-transform{transition:transform .15s ease}
+.translate-y-\[120\%\]{--ty:120%;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--scale,1))}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.underline{text-decoration:underline}
+.uppercase{text-transform:uppercase}
+.via-amber-400{--gvia:#fbbf24}
+.via-amber-400\/50{--gvia:rgba(251,191,36,0.5)}
+.via-amber-500\/15{--gvia:rgba(245,158,11,0.15)}
+.via-pink-600{--gvia:#db2777}
+.via-teal-400{--gvia:#2dd4bf}
+.via-yellow-400{--gvia:#facc15}
+.via-yellow-400\/20{--gvia:rgba(250,204,21,0.2)}
+.w-1{width:0.25rem}
+.w-11\/12{width:91.66666666666666%}
+.w-14{width:3.5rem}
+.w-2{width:0.5rem}
+.w-4{width:1.0rem}
+.w-44{width:11.0rem}
+.w-48{width:12.0rem}
+.w-6{width:1.5rem}
+.w-7{width:1.75rem}
+.w-8{width:2.0rem}
+.w-80{width:20.0rem}
+.w-\[1px\]{width:1px}
+.w-auto{width:auto}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+.z-10{z-index:10}
+.z-20{z-index:20}
+.z-30{z-index:30}
+.z-40{z-index:40}
+.z-50{z-index:50}
+.border-amber-300\/60{border-color:rgba(252,211,77,0.6)}
+.border-amber-400{border-color:#fbbf24}
+.border-amber-400\/20{border-color:rgba(251,191,36,0.2)}
+.border-amber-400\/25{border-color:rgba(251,191,36,0.25)}
+.border-amber-400\/30{border-color:rgba(251,191,36,0.3)}
+.border-amber-400\/35{border-color:rgba(251,191,36,0.35)}
+.border-amber-400\/40{border-color:rgba(251,191,36,0.4)}
+.border-amber-400\/45{border-color:rgba(251,191,36,0.45)}
+.border-amber-400\/50{border-color:rgba(251,191,36,0.5)}
+.border-amber-600{border-color:#d97706}
+.border-emerald-400\/30{border-color:rgba(52,211,153,0.3)}
+.border-emerald-400\/40{border-color:rgba(52,211,153,0.4)}
+.border-emerald-400\/50{border-color:rgba(52,211,153,0.5)}
+.border-orange-400\/40{border-color:rgba(251,146,60,0.4)}
+.border-purple-400\/40{border-color:rgba(192,132,252,0.4)}
+.border-rose-300\/40{border-color:rgba(253,164,175,0.4)}
+.border-rose-400\/30{border-color:rgba(251,113,133,0.3)}
+.border-rose-400\/40{border-color:rgba(251,113,133,0.4)}
+.border-sky-400\/40{border-color:rgba(56,189,248,0.4)}
+.border-slate-300{border-color:#cbd5e1}
+.border-white\/10{border-color:rgba(255,255,255,0.1)}
+.border-white\/15{border-color:rgba(255,255,255,0.15)}
+.border-white\/20{border-color:rgba(255,255,255,0.2)}
+.focus\:border-amber-400:focus{border-color:#fbbf24}
+.focus\:border-rose-400:focus{border-color:#fb7185}
+.hover\:border-amber-400\/70:hover{border-color:rgba(251,191,36,0.7)}
+.hover\:border-rose-400\/75:hover{border-color:rgba(251,113,133,0.75)}
+.hidden{display:none}
+
+@media(min-width:640px){
+.sm\:block{display:block}
+.sm\:flex-row{flex-direction:row}
+.sm\:gap-3{gap:0.75rem}
+.sm\:gap-6{gap:1.5rem}
+.sm\:gap-8{gap:2.0rem}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:h-10{height:2.5rem}
+.sm\:h-16{height:4.0rem}
+.sm\:left-16{left:4.0rem}
+.sm\:p-10{padding:2.5rem}
+.sm\:p-6{padding:1.5rem}
+.sm\:p-8{padding:2.0rem}
+.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}
+.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+.sm\:right-14{right:3.5rem}
+.sm\:space-y-8 > * + *{margin-top:2.0rem}
+.sm\:text-2xl{font-size:1.5rem;line-height:2rem}
+.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+.sm\:text-5xl{font-size:3rem;line-height:1}
+.sm\:text-6xl{font-size:3.75rem;line-height:1}
+.sm\:text-7xl{font-size:4.5rem;line-height:1}
+.sm\:text-9xl{font-size:8rem;line-height:1}
+.sm\:text-sm{font-size:.875rem;line-height:1.25rem}
+.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}
+.sm\:text-xs{font-size:.75rem;line-height:1rem}
+.sm\:w-16{width:4.0rem}
+.sm\:w-auto{width:auto}
+}
+
+@media(min-width:768px){
+.md\:block{display:block}
+.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.md\:inline{display:inline}
+.md\:order-none{order:0}
+.md\:text-7xl{font-size:4.5rem;line-height:1}
+.md\:hidden{display:none}
+}
+
+@media(min-width:1024px){
+.lg\:flex-row{flex-direction:row}
+.lg\:w-1\/3{width:33.33333333333333%}
+.lg\:w-2\/3{width:66.66666666666666%}
+}
+
+/* Critical status and input behaviour (independent of external assets). */
+#connection-badge[data-kind=ok]{background:#065f4655;color:#6ee7b7;border-color:#34d39966}
+#connection-badge[data-kind=local],#connection-badge[data-kind=wait]{background:#92400e66;color:#fde68a;border-color:#fbbf2466}
+#connection-badge[data-kind=bad]{background:#9f123966;color:#fecdd3;border-color:#fb718566}
+#connection-badge[data-kind=bad] #connection-dot{background:#fb7185;animation:none}
+#connection-badge[data-kind=local] #connection-dot,#connection-badge[data-kind=wait] #connection-dot{background:#fbbf24;animation:none}
+#connection-badge{max-width:220px;overflow-wrap:anywhere;line-height:1.35}
+.game-toast{background:#0f172af5;color:#fde68a;padding:12px 16px;border:1px solid #fbbf2466;border-radius:16px;text-align:center;font-size:14px;font-weight:700;box-shadow:0 6px 24px #0007}
+.game-toast-error{background:#9f1239f5;color:white;border-color:#fb7185}
+#player-shake-btn,#sim-drawer button{touch-action:none}
+#player-shake-btn[aria-disabled=true]{cursor:default}
+#sim-drawer{max-width:calc(100vw - 32px)}
+#host-qr-img{image-rendering:pixelated}
+#race-tracks-container{max-height:calc(100vh - 230px);min-height:420px;overflow-y:auto}
+.track-inner{margin-right:clamp(85px,16vw,180px);}
+.race-runner{max-width:160px;white-space:nowrap}
+.race-runner>span:last-child{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+#live-leader-text{overflow-wrap:anywhere}
+#connection-text{white-space:normal}
+.confetti-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none}
+.celebrate{position:fixed;z-index:100;pointer-events:none;left:50%;top:32%;transform:translateX(-50%);font-size:clamp(36px,8vw,90px);animation:utility-pulse .7s infinite;white-space:nowrap;filter:drop-shadow(0 4px 20px #f5c542)}
+@media(max-width:639px){header{flex-wrap:wrap;gap:8px}header>div:first-child{max-width:100%;flex-wrap:wrap}header>div:last-child{flex-wrap:wrap}#connection-badge{max-width:160px;font-size:10px}#host-lobby>div{width:100%}.track-inner{margin-right:54px}.race-runner>span:last-child{max-width:74px}.race-runner{gap:2px}.race-runner>span:first-child{font-size:24px}}
+
         :root {
             --bg-royal: #4a060b;
             --bg-card: rgba(74, 10, 16, 0.78);
@@ -224,9 +684,10 @@
         <div class="flex items-center gap-2 sm:gap-3">
             <span id="connection-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
                 <span id="connection-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span id="connection-text">連線初始化...</span>
+                <span id="connection-text">選擇遊戲模式</span>
             </span>
 
+            <button id="reconnect-btn" onclick="retryConnection()" class="hidden px-2 py-1 rounded-lg bg-white/10 border border-amber-400/40 text-amber-200 text-xs font-bold">重試連線</button>
             <button id="toggle-sim-btn" onclick="toggleSimDrawer()" class="hidden px-3.5 py-1.5 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-lg border border-rose-300/40 transition flex items-center gap-1.5">
                 <span>📱</span>
                 <span class="hidden md:inline">模擬手機控制器</span>
@@ -287,10 +748,11 @@
                             適用於舞台大螢幕投影開局，自動產生專屬房號與 QR Code，邀集全場同仁一同爭奪冠軍榮耀！
                         </p>
                     </div>
-                    <button onclick="initHostMode()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-[0_10px_25px_rgba(245,197,66,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <button onclick="initHostMode(false)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-[0_10px_25px_rgba(245,197,66,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
                         <span>🚀</span>
-                        <span>開啟大螢幕主持端</span>
+                        <span>建立雲端多人房間</span>
                     </button>
+                    <button onclick="initHostMode(true)" class="w-full mt-3 py-3 rounded-xl bg-white/10 border border-amber-400/40 text-amber-200 font-bold">單機試玩（不用網路）</button>
                 </div>
 
                 <!-- 手機玩家端卡片 -->
@@ -326,6 +788,7 @@
                         <span>🐑</span>
                         <span>立即加入戰局</span>
                     </button>
+                    <button onclick="startPractice()" class="w-full mt-3 py-3 rounded-xl bg-white/10 border border-rose-400/40 text-rose-300 font-bold">手機單機練習（可按＋可搖）</button>
                 </div>
             </div>
         </div>
@@ -361,14 +824,14 @@
                 <div class="w-full space-y-2.5 mt-2 text-left">
                     <div id="sandbox-warning-box" class="bg-amber-500/10 border border-amber-400/40 rounded-xl p-2.5 text-[11px] text-amber-200 leading-relaxed">
                         <div class="font-black text-amber-300 flex items-center justify-between">
-                            <span>⚠️ 目前處於預覽沙盒環境</span>
+                            <span>⚠️ 手機連線網址</span>
                             <button onclick="downloadStandaloneHtml()" class="underline text-cyan-300 hover:text-white font-bold">
                                 ⬇️ 下載網頁檔
                             </button>
                         </div>
-                        <p class="mt-1 opacity-90">預覽網址僅限本機瀏覽，手機直接掃描會顯示 404。若要讓全場手機掃碼連線，請先點擊「下載網頁檔」上傳至 GitHub Pages，再於下方貼上公開網址：</p>
+                        <p class="mt-1 opacity-90">若為本機檔案或預覽，請先把本檔部署到公開 HTTPS 網站（例如 GitHub Pages），再貼上實際遊戲網址。單機房間不能跨裝置加入。</p>
                         <div class="flex items-center gap-1 mt-1.5">
-                            <input id="custom-public-url-input" type="url" placeholder="貼上公開網址 (例: https://justin57833.github.io/sheep-race/)"
+                            <input id="custom-public-url-input" type="url" placeholder="貼上實際公開 HTTPS 網址"
                                 class="flex-1 bg-slate-950/70 border border-white/20 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
                             <button onclick="applyCustomPublicUrl()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] whitespace-nowrap">
                                 更新 QR
@@ -556,16 +1019,16 @@
             </button>
 
             <div id="motion-status-pill" class="mb-3 px-3.5 py-1 rounded-full bg-white/10 border border-white/10 text-xs text-amber-100 font-bold text-center">
-                💡 請用力搖晃手機加速！（30/45秒純搖晃模式）
+                💡 請適度搖晃手機加速，握穩手機
             </div>
 
             <div class="relative w-full flex-1 min-h-[240px] max-h-[340px] flex items-center justify-center">
                 <div class="absolute inset-4 rounded-3xl bg-amber-400/20 pulse-ring pointer-events-none"></div>
-                <div id="player-shake-btn" ontouchstart="handlePlayerTouch(event)" onmousedown="handlePlayerMouse(event)"
+                <div id="player-shake-btn" role="button" tabindex="0" onpointerdown="handlePlayerPointer(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePlayerPointer(event)}"
                     class="shake-btn relative w-full h-full rounded-3xl flex flex-col items-center justify-center text-slate-950 select-none z-10 p-4">
                     <span class="text-6xl sm:text-7xl mb-2 drop-shadow">🔥🐑🔥</span>
                     <span id="player-btn-main-text" class="text-3xl sm:text-4xl font-black tracking-wider text-center leading-tight">
-                        用力搖晃手機衝刺！
+                        搖晃手機衝刺！
                     </span>
                     <span id="player-btn-sub-text" class="text-xs sm:text-sm font-extrabold bg-slate-950/35 text-amber-100 px-4 py-1 rounded-full mt-3">
                         純搖一搖模式・點擊無效
@@ -590,7 +1053,7 @@
             <p class="text-sm text-slate-300 mb-4">您的最終榮耀名次</p>
             <div id="player-final-rank" class="font-display text-6xl gold-foil-text mb-4">#1</div>
             <p class="text-xs text-amber-200 font-bold bg-slate-950/60 border border-amber-400/25 px-4 py-2 rounded-xl">
-                請抬頭看大螢幕頒獎台！等待主持人開啟下一局
+                正式賽請查看大螢幕頒獎台；練習模式可返回首頁再玩。
             </p>
         </div>
 
@@ -634,11 +1097,1264 @@
     </aside>
 
     <!-- 核心邏輯與 Firebase 雲端即時同步 -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+<script>
+const QRCodeBundle = (() => { const modules = {}, cache = {};
+modules["QR8bitByte"] = (module, exports, require) => {
+var QRMode = require('./QRMode');
 
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules["QRBitBuffer"] = (module, exports, require) => {
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules["QRErrorCorrectLevel"] = (module, exports, require) => {
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules["QRMaskPattern"] = (module, exports, require) => {
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules["QRMath"] = (module, exports, require) => {
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules["QRMode"] = (module, exports, require) => {
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules["QRPolynomial"] = (module, exports, require) => {
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules["QRRSBlock"] = (module, exports, require) => {
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules["QRUtil"] = (module, exports, require) => {
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules["index"] = (module, exports, require) => {
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cache[name].exports; const m={exports:{}};cache[name]=m;modules[name](m,m.exports,require);return m.exports;} return require("index");})();
         const CUSTOM_FIREBASE_CONFIG = {
             apiKey: "AIzaSyD6M93uSE-vdBYm8JPcF-XVy63esYi1w_4",
             authDomain: "hci-game-b8b29.firebaseapp.com",
@@ -810,19 +2526,6 @@
             }
         });
 
-        window.toggleMute = () => {
-            sfx.muted = !sfx.muted;
-            if (!sfx.muted) sfx.init();
-            document.getElementById('sound-icon').textContent = sfx.muted ? '🔇' : '🔊';
-            showToast(sfx.muted ? '🔇 背景音樂與音效已靜音' : '🔊 背景音樂與音效已開啟');
-        };
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let useCloudSync = false;
-        let appId = 'party-horse-race-v1';
-
         const HORSE_STYLES = [
             { title: '黃金領頭羊', color: '#f5c542', emoji: '🐑', bg: 'bg-amber-500/15', border: 'border-amber-400/40' },
             { title: '烈焰大角羊', color: '#fb7185', emoji: '🐏', bg: 'bg-rose-500/15', border: 'border-rose-400/40' },
@@ -833,350 +2536,6 @@
         ];
 
         const BOT_NAMES = ['業務部戰神', '財務小天后', '工程師阿宅', '行銷創意王', '人資甜心', '董事長特助', '全場最速羊', '尾牙大獎得主'];
-
-        const state = {
-            mode: 'landing',
-            roomCode: '',
-            status: 'waiting',
-            durationSec: 45,
-            allowTap: false,
-            goal: 320,
-            players: {},
-            myPlayerId: null,
-            simPlayerId: null,
-            raceStartTime: 0,
-            botInterval: null,
-            timerInterval: null,
-            unsubscribeRoom: null,
-            unsubscribePlayers: null,
-            localProgressBuffer: 0,
-            flushTimer: null
-        };
-
-        async function initFirebase() {
-            if (useCloudSync && currentUser) return true;
-            const badge = document.getElementById('connection-badge');
-            const dot = document.getElementById('connection-dot');
-            const text = document.getElementById('connection-text');
-
-            try {
-                // 強制統一連線到您的正式 Firebase 專案 (hci-game-b8b29)，避免沙盒與 GitHub 資料庫不同步
-                const config = CUSTOM_FIREBASE_CONFIG;
-                appId = 'party-horse-race-v1';
-
-                if (!config || !config.apiKey || config.apiKey.includes('PASTE_')) {
-                    throw new Error('尚未設定 Firebase 金鑰');
-                }
-
-                if (!auth || !db) {
-                    const app = initializeApp(config);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
-                }
-
-                const cred = await signInAnonymously(auth);
-                currentUser = cred.user;
-
-                useCloudSync = true;
-                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-                text.textContent = '雲端多人即時連線中';
-                return true;
-            } catch (err) {
-                console.warn('切換為本機展示模式:', err);
-                useCloudSync = false;
-                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = '本機單機展示模式';
-                return false;
-            }
-        }
-
-        function switchView(viewName) {
-            state.mode = viewName;
-            ['view-landing', 'view-host', 'view-player'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-            const simBtn = document.getElementById('toggle-sim-btn');
-            if (viewName === 'host') {
-                simBtn.classList.remove('hidden');
-            } else {
-                simBtn.classList.add('hidden');
-                closeSimDrawer();
-            }
-        }
-
-        window.returnToLanding = () => {
-            cleanupTimers();
-            sfx.stopBgm();
-            if (state.unsubscribeRoom) state.unsubscribeRoom();
-            if (state.unsubscribePlayers) state.unsubscribePlayers();
-            screenKeepAwake.disable();
-            switchView('landing');
-        };
-
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const colors = type === 'error'
-                ? 'bg-rose-600/95 border-rose-300 text-white'
-                : 'bg-slate-900/95 border-amber-400/60 text-amber-200';
-            el.className = `px-4 py-2.5 rounded-2xl border ${colors} text-xs sm:text-sm font-bold shadow-2xl text-center backdrop-blur-md transition-all duration-300`;
-            el.textContent = msg;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(-10px)';
-                setTimeout(() => el.remove(), 300);
-            }, 3000);
-        }
-
-        function generateRoomCode() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 4; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return code;
-        }
-
-        function getCleanShareUrl(code) {
-            const customInput = document.getElementById('custom-public-url-input');
-            const customVal = customInput ? customInput.value.trim() : '';
-            let baseUrl = '';
-
-            if (customVal && /^https?:\/\//i.test(customVal)) {
-                baseUrl = customVal.split('?')[0].split('#')[0];
-            } else {
-                const loc = window.location;
-                const isSandbox = loc.protocol === 'blob:' || loc.protocol === 'about:' || loc.href.includes('scf.usercontent.goog');
-                if (!isSandbox && loc.origin && loc.origin !== 'null') {
-                    baseUrl = `${loc.origin}${loc.pathname}`;
-                } else {
-                    baseUrl = 'https://justin57833.github.io/sheep-race/';
-                }
-            }
-            const sep = baseUrl.includes('?') ? '&' : '?';
-            return `${baseUrl}${sep}room=${encodeURIComponent(code)}`;
-        }
-
-        function updateHostQrDisplay(code) {
-            const shareUrl = getCleanShareUrl(code);
-            document.getElementById('host-share-url').value = shareUrl;
-
-            const isSandbox = window.location.href.includes('scf.usercontent.goog') || window.location.protocol === 'blob:';
-            const warnBox = document.getElementById('sandbox-warning-box');
-            if (warnBox) {
-                if (isSandbox) warnBox.classList.remove('hidden');
-                else warnBox.classList.add('hidden');
-            }
-
-            const qrImg = document.getElementById('host-qr-img');
-            const qrFallback = document.getElementById('host-qr-fallback');
-            if (qrFallback) qrFallback.classList.add('hidden');
-            if (qrImg) {
-                qrImg.classList.remove('hidden');
-                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(shareUrl)}`;
-            }
-        }
-
-        window.applyCustomPublicUrl = () => {
-            const val = document.getElementById('custom-public-url-input').value.trim();
-            if (!val || !/^https?:\/\//i.test(val)) {
-                showToast('請輸入以 https:// 開頭的完整公開網址！', 'error');
-                return;
-            }
-            updateHostQrDisplay(state.roomCode);
-            showToast('✅ 已更新 QR Code 公開連線網址！');
-        };
-
-        window.downloadStandaloneHtml = () => {
-            try {
-                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'index.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('⬇️ 已下載 index.html！請上傳覆蓋至 GitHub Pages');
-            } catch (e) {
-                showToast('下載失敗，請直接全選複製右側程式碼儲存為 index.html', 'error');
-            }
-        };
-
-        // 大螢幕主持端邏輯
-        window.initHostMode = async () => {
-            sfx.init();
-            sfx.startBgm('lobby');
-            screenKeepAwake.enable();
-            const code = generateRoomCode();
-            state.roomCode = code;
-            state.status = 'waiting';
-            state.players = {};
-            state.durationSec = parseInt(document.getElementById('race-goal-select').value, 10) || 45;
-            state.allowTap = state.durationSec >= 180;
-            state.goal = Math.round(state.durationSec * 7.2);
-
-            document.getElementById('host-room-code').textContent = code;
-            document.getElementById('race-room-badge').textContent = code;
-            document.getElementById('fallback-code-text').textContent = code;
-            document.getElementById('race-timer-text').textContent = `${state.durationSec.toFixed(1)}s`;
-
-            updateHostQrDisplay(code);
-            switchView('host');
-            showHostSubStage('lobby');
-            renderLobbyPlayers();
-
-            await initFirebase();
-            if (useCloudSync && currentUser) {
-                try {
-                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
-                    await setDoc(roomRef, {
-                        roomCode: code,
-                        status: 'waiting',
-                        durationSec: state.durationSec,
-                        allowTap: state.allowTap,
-                        goal: state.goal,
-                        createdAt: Date.now()
-                    });
-                    subscribeRoomAsHost(code);
-                    showToast(`✅ 雲端房間 ${code} 已建立！請掃碼或輸入房號加入`);
-                } catch (err) {
-                    console.warn('建立雲端房間失敗:', err);
-                    showToast(`❌ 雲端房間建立失敗：${err.message || err.code}`, 'error');
-                }
-            } else {
-                showToast(`⚠️ 目前為本機模式（手機無法連線）`, 'error');
-            }
-        };
-
-        function subscribeRoomAsHost(code) {
-            if (!useCloudSync || !currentUser) return;
-            const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${code}_players`);
-            state.unsubscribePlayers = onSnapshot(playersCol, (snapshot) => {
-                let hasNew = false;
-                snapshot.docChanges().forEach((change) => {
-                    if (change.type === 'added') hasNew = true;
-                });
-                snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    state.players[docSnap.id] = data;
-                });
-                const currentIds = new Set(snapshot.docs.map(d => d.id));
-                Object.keys(state.players).forEach(id => {
-                    if (!currentIds.has(id)) delete state.players[id];
-                });
-
-                if (hasNew && state.status === 'waiting') {
-                    sfx.playJoinPop();
-                }
-
-                if (state.status === 'waiting') {
-                    renderLobbyPlayers();
-                } else if (state.status === 'racing') {
-                    updateRaceVisuals();
-                }
-            }, (err) => console.error('監聽玩家失敗:', err));
-        }
-
-        function showHostSubStage(stage) {
-            ['host-lobby', 'host-race-arena', 'host-podium'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            if (stage === 'lobby') document.getElementById('host-lobby').classList.remove('hidden');
-            if (stage === 'racing') document.getElementById('host-race-arena').classList.remove('hidden');
-            if (stage === 'podium') document.getElementById('host-podium').classList.remove('hidden');
-        }
-
-        window.copyJoinUrl = () => {
-            const urlInput = document.getElementById('host-share-url');
-            urlInput.select();
-            urlInput.setSelectionRange(0, 99999);
-            document.execCommand('copy');
-            showToast(`📋 已複製連結！房號：${state.roomCode}`);
-        };
-
-        window.addSimulatedBots = async (count = 4) => {
-            sfx.playJoinPop();
-            const existingNames = new Set(Object.values(state.players).map(p => p.name));
-            let added = 0;
-
-            for (let i = 0; i < count; i++) {
-                const availableNames = BOT_NAMES.filter(n => !existingNames.has(n));
-                const name = availableNames.length > 0
-                    ? availableNames[Math.floor(Math.random() * availableNames.length)]
-                    : `黑羊選手#${Object.keys(state.players).length + 1}`;
-                existingNames.add(name);
-
-                const botId = `bot_${Date.now()}_${i}`;
-                const styleIndex = Object.keys(state.players).length % HORSE_STYLES.length;
-                const style = HORSE_STYLES[styleIndex];
-                const botData = {
-                    id: botId,
-                    name,
-                    progress: 0,
-                    horseColor: style.color,
-                    horseEmoji: style.emoji,
-                    styleIndex,
-                    isBot: true,
-                    finishTime: null
-                };
-
-                state.players[botId] = botData;
-                if (useCloudSync && currentUser) {
-                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, botId);
-                    await setDoc(pRef, botData).catch(() => {});
-                }
-                added++;
-            }
-            renderLobbyPlayers();
-            showToast(`🤖 已加入 ${added} 位 AI 機器人選手！`);
-        };
-
-        window.clearAllPlayers = async () => {
-            const ids = Object.keys(state.players);
-            state.players = {};
-            state.simPlayerId = null;
-            document.getElementById('sim-join-box').classList.remove('hidden');
-            document.getElementById('sim-control-box').classList.add('hidden');
-            renderLobbyPlayers();
-
-            if (useCloudSync && currentUser) {
-                for (const id of ids) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, id)).catch(() => {});
-                }
-            }
-            showToast('已清空參賽名單');
-        };
-
-        window.removePlayer = async (playerId) => {
-            const p = state.players[playerId];
-            if (!p) return;
-            const removedName = p.name;
-
-            delete state.players[playerId];
-            if (state.simPlayerId === playerId) {
-                state.simPlayerId = null;
-                document.getElementById('sim-join-box').classList.remove('hidden');
-                document.getElementById('sim-control-box').classList.add('hidden');
-            }
-            renderLobbyPlayers();
-
-            if (useCloudSync && currentUser) {
-                try {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, playerId));
-                } catch (err) {
-                    console.warn('移除玩家雲端資料失敗:', err);
-                }
-            }
-            showToast(`已移除選手「${removedName}」`);
-        };
 
         function renderLobbyPlayers() {
             const list = Object.values(state.players);
@@ -1199,7 +2558,7 @@
                 const safeId = escapeHtml(p.id);
                 return `
                     <div class="relative ${style.bg} border ${style.border} rounded-2xl p-3 pr-8 flex items-center gap-2.5 shadow-md transform transition hover:scale-105 group">
-                        <button onclick="removePlayer('${safeId}')" title="移除此選手"
+                        <button data-remove="${safeId}" title="移除此選手"
                             class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-950/70 hover:bg-rose-600 text-slate-300 hover:text-white border border-white/15 flex items-center justify-center text-xs font-bold transition shadow">
                             ✕
                         </button>
@@ -1216,74 +2575,6 @@
             }).join('');
         }
 
-        window.startCountdown = async () => {
-            const playerList = Object.values(state.players);
-            if (playerList.length === 0) {
-                showToast('請先加入至少 1 位玩家或 AI 機器人！', 'error');
-                return;
-            }
-
-            sfx.init();
-            sfx.stopBgm();
-            state.durationSec = parseInt(document.getElementById('race-goal-select').value, 10) || 45;
-            state.allowTap = state.durationSec >= 180;
-            state.goal = Math.round(state.durationSec * 7.2);
-            state.status = 'countdown';
-            document.getElementById('race-timer-text').textContent = `${state.durationSec.toFixed(1)}s`;
-            showToast('🏁 倒數開始！準備起跑！');
-
-            // 立刻切換畫面與建立賽道，不被雲端寫入速度卡住
-            showHostSubStage('racing');
-            buildRaceTracks();
-
-            // 背景同步重設玩家進度與房間狀態至雲端
-            for (const p of playerList) {
-                p.progress = 0;
-                p.finishTime = null;
-                if (useCloudSync && currentUser) {
-                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
-                    updateDoc(pRef, { progress: 0, finishTime: null }).catch((e) => console.warn('重設玩家進度失敗:', e));
-                }
-            }
-
-            if (useCloudSync && currentUser) {
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-                updateDoc(roomRef, {
-                    status: 'countdown',
-                    durationSec: state.durationSec,
-                    allowTap: state.allowTap,
-                    goal: state.goal
-                }).catch((e) => console.warn('更新房間倒數狀態失敗:', e));
-            }
-
-            const overlay = document.getElementById('countdown-overlay');
-            const numEl = document.getElementById('countdown-number');
-            overlay.classList.remove('hidden');
-
-            let count = 3;
-            numEl.textContent = count;
-            sfx.playCountdownBeep(false);
-
-            const cdTimer = setInterval(() => {
-                count--;
-                if (count > 0) {
-                    numEl.textContent = count;
-                    numEl.classList.add('scale-125');
-                    setTimeout(() => numEl.classList.remove('scale-125'), 150);
-                    sfx.playCountdownBeep(false);
-                } else if (count === 0) {
-                    numEl.textContent = 'GO!';
-                    numEl.classList.add('scale-125');
-                    sfx.playCountdownBeep(true);
-                } else {
-                    clearInterval(cdTimer);
-                    overlay.classList.add('hidden');
-                    numEl.classList.remove('scale-125');
-                    beginRaceLoop();
-                }
-            }, 900);
-        };
-
         function buildRaceTracks() {
             const container = document.getElementById('race-tracks-container');
             const players = Object.values(state.players);
@@ -1295,8 +2586,8 @@
                         <div class="w-7 h-7 rounded-full bg-slate-950/80 border border-amber-400/40 flex items-center justify-center font-display text-xs text-amber-200 z-10 shadow">
                             ${idx + 1}
                         </div>
-                        <div class="relative flex-1 h-full mx-3">
-                            <div id="runner-${p.id}" class="absolute top-1/2 -translate-y-1/2 left-0 flex items-center gap-1.5 transition-all duration-150 ease-out" style="left: 0%;">
+                        <div class="relative flex-1 h-full mx-3 track-inner">
+                            <div id="runner-${p.id}" class="absolute top-1/2 -translate-y-1/2 left-0 flex items-center gap-1.5 transition-all duration-150 ease-out race-runner" style="left: 0%;">
                                 <span id="sprite-${p.id}" class="horse-sprite text-3xl sm:text-4xl drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
                                     ${p.horseEmoji || style.emoji}
                                 </span>
@@ -1310,60 +2601,21 @@
             }).join('');
         }
 
-        async function beginRaceLoop() {
-            state.status = 'racing';
-            state.raceStartTime = performance.now();
-            sfx.startBgm('racing');
-
-            if (useCloudSync && currentUser) {
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-                await updateDoc(roomRef, { status: 'racing' }).catch(() => {});
-            }
-
-            document.querySelectorAll('.race-track-lane').forEach(el => el.classList.add('is-racing'));
-            document.querySelectorAll('.horse-sprite').forEach(el => el.classList.add('horse-galloping'));
-
-            state.timerInterval = setInterval(() => {
-                const elapsedSec = (performance.now() - state.raceStartTime) / 1000;
-                const remaining = Math.max(0, state.durationSec - elapsedSec);
-                document.getElementById('race-timer-text').textContent = `${remaining.toFixed(1)}s`;
-                if (remaining <= 0) {
-                    finishRace();
-                }
-            }, 100);
-
-            const speedScale = 100 / Math.max(100, state.goal);
-            state.botInterval = setInterval(async () => {
-                if (state.status !== 'racing') return;
-                const bots = Object.values(state.players).filter(p => p.isBot);
-                for (const bot of bots) {
-                    const rawBurst = Math.random() < 0.22 ? (2.8 + Math.random() * 3.8) : (1.1 + Math.random() * 2.2);
-                    const deltaPct = rawBurst * speedScale;
-                    bot.progress = (bot.progress || 0) + deltaPct;
-                    if (useCloudSync && currentUser) {
-                        const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, bot.id);
-                        updateDoc(pRef, { progress: bot.progress }).catch(() => {});
-                    }
-                }
-                updateRaceVisuals();
-            }, 280);
-        }
-
         function updateRaceVisuals() {
-            if (state.status !== 'racing') return;
+            if (!['racing','finished'].includes(state.status)) return;
             const players = Object.values(state.players);
             if (players.length === 0) return;
 
-            const sorted = [...players].sort((a, b) => (b.progress || 0) - (a.progress || 0));
+            const sorted = rankPlayers(players);
 
             const leader = sorted[0];
             const leaderStyle = HORSE_STYLES[(leader.styleIndex || 0) % HORSE_STYLES.length];
             document.getElementById('live-leader-text').innerHTML = `${leader.horseEmoji || leaderStyle.emoji} ${escapeHtml(leader.name)}`;
 
-            const maxProg = Math.max(100, leader.progress || 0);
+            const maxProg = 100;
             sorted.forEach((p) => {
                 const prog = p.progress || 0;
-                const visualLeft = Math.min(92, (prog / maxProg) * 92);
+                const visualLeft = Math.min(100, (prog / maxProg) * 100);
                 const runnerEl = document.getElementById(`runner-${p.id}`);
                 if (runnerEl) {
                     const prevLeft = parseFloat(runnerEl.style.left) || 0;
@@ -1376,7 +2628,7 @@
 
             if (state.simPlayerId && state.players[state.simPlayerId]) {
                 const simPct = Math.round(state.players[state.simPlayerId].progress || 0);
-                document.getElementById('sim-player-pct').textContent = `${simPct}分`;
+                document.getElementById('sim-player-pct').textContent = `${simPct}%`;
             }
         }
 
@@ -1389,44 +2641,8 @@
             setTimeout(() => dust.remove(), 450);
         }
 
-        window.forceFinishRace = () => {
-            finishRace();
-        };
-
-        async function finishRace() {
-            if (state.status === 'finished') return;
-            state.status = 'finished';
-            cleanupTimers();
-            sfx.stopBgm();
-
-            document.querySelectorAll('.race-track-lane').forEach(el => el.classList.remove('is-racing'));
-            document.querySelectorAll('.horse-sprite').forEach(el => el.classList.remove('horse-galloping'));
-
-            if (useCloudSync && currentUser) {
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-                await updateDoc(roomRef, { status: 'finished' }).catch(() => {});
-            }
-
-            sfx.playVictoryFanfare();
-            renderPodium();
-            showHostSubStage('podium');
-
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: 130, spread: 85, origin: { y: 0.6 } });
-                setTimeout(() => {
-                    confetti({ particleCount: 90, angle: 60, spread: 60, origin: { x: 0 } });
-                    confetti({ particleCount: 90, angle: 120, spread: 60, origin: { x: 1 } });
-                }, 400);
-            }
-        }
-
         function renderPodium() {
-            const players = Object.values(state.players).sort((a, b) => {
-                if (a.finishTime && b.finishTime) return a.finishTime - b.finishTime;
-                if (a.finishTime) return -1;
-                if (b.finishTime) return 1;
-                return (b.progress || 0) - (a.progress || 0);
-            });
+            const players = state.finalPlayers || rankPlayers(Object.values(state.players));
 
             const top3 = players.slice(0, 3);
             const others = players.slice(3);
@@ -1477,464 +2693,633 @@
             }
         }
 
-        window.resetToLobby = async () => {
-            cleanupTimers();
-            sfx.startBgm('lobby');
-            state.status = 'waiting';
-            for (const p of Object.values(state.players)) {
-                p.progress = 0;
-                p.finishTime = null;
-                if (useCloudSync && currentUser) {
-                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
-                    await updateDoc(pRef, { progress: 0, finishTime: null }).catch(() => {});
-                }
-            }
-            if (useCloudSync && currentUser) {
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
-                await updateDoc(roomRef, { status: 'waiting' }).catch(() => {});
-            }
-            renderLobbyPlayers();
-            showHostSubStage('lobby');
-        };
 
-        function cleanupTimers() {
-            if (state.botInterval) clearInterval(state.botInterval);
-            if (state.timerInterval) clearInterval(state.timerInterval);
-            state.botInterval = null;
-            state.timerInterval = null;
+/* Game engine v2 — the UI and original sound routines above are retained. */
+const $ = id => document.getElementById(id);
+const uid = () => globalThis.crypto?.randomUUID?.() || (Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
+const initialHtml = '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const state = {
+    mode:'landing', transport:'none', roomCode:'', roomId:'', roundId:'', status:'waiting',
+    durationSec:45, allowTap:false, goal:324, startsAt:0, endsAt:0, players:Object.create(null),
+    myPlayerId:null, simPlayerId:null, finalPlayers:null, timer:null, botTimer:null,
+    roomUnsub:null, playersUnsub:null, syncGeneration:0, operation:0, busy:false,
+    authoritative:false, roomData:null, score:0, scoreCount:0, committed:0, finishTime:null,
+    inFlight:false, flushTimer:null, lastStatus:'', confirmed:false, ending:false, ownedPlayers:new Map()
+};
+let sdk, auth, db, currentUser, initPromise, motionGranted=false, lastShakeTime=0, lastAcc=null, motionSamples=0;
+let motionWatch=null, simDrawerOpen=false, lastNotice=0;
+const MAX_PLAYERS=200, SYNC_GRACE=3000;
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function showToast(message,type='info'){
+    const el=document.createElement('div');
+    el.className='game-toast'+(type==='error'?' game-toast-error':'');
+    el.textContent=message; $('toast-container').appendChild(el);
+    setTimeout(()=>el.remove(),5500);
+}
+function notice(message){if(Date.now()-lastNotice>2200){lastNotice=Date.now();showToast(message,'error');}}
+function badge(message,kind='wait',retry=false){
+    $('connection-text').textContent=message;
+    $('connection-badge').dataset.kind=kind;
+    $('reconnect-btn').classList.toggle('hidden',!retry);
+}
+function errorText(e){const c=e?.code||e?.message||String(e);if(/permission-denied/i.test(c))return 'Firestore 權限不足（請檢查資料庫規則）';if(/operation-not-allowed/i.test(c))return 'Firebase 尚未開啟匿名登入';if(/api-key|apiKey/i.test(c))return 'Firebase 金鑰設定有誤';if(/network|unavailable|timeout|fetch|load/i.test(c))return '網路或 Firebase 無法連線（請重試）';return String(c).slice(0,140);}
+function withTimeout(p,ms=8500){let t;return Promise.race([Promise.resolve(p),new Promise((_,reject)=>t=setTimeout(()=>reject(new Error('timeout')),ms))]).finally(()=>clearTimeout(t));}
+function publicUrl(){try{const el=$('custom-public-url-input');const raw=el.value.trim();const url=new URL(raw||location.href);if(url.protocol!=='https:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(url.hostname)||/usercontent\.goog|chatgpt\.com|sandbox/.test(url.hostname))return null;url.hash='';url.search='';return url;}catch{return null;}}
+function shareUrl(){const url=publicUrl();if(!url||state.transport!=='cloud'||!state.confirmed)return '';url.searchParams.set('room',state.roomCode);return url.href;}
+function updateHostQrDisplay(){
+    const url=shareUrl(), img=$('host-qr-img'), fallback=$('host-qr-fallback');
+    $('host-share-url').value=url;
+    $('fallback-code-text').textContent=state.roomCode;
+    img.classList.add('hidden');fallback.classList.remove('hidden');
+    if(!url){img.removeAttribute('src');fallback.querySelector('p').textContent=state.transport==='local'?'單機試玩・不支援跨手機加入':'請部署公開 HTTPS 網址後更新 QR';return;}
+    try{
+        const qr=new QRCodeBundle(-1,0); qr.addData(url);qr.make();
+        const n=qr.getModuleCount(), margin=4, canvas=document.createElement('canvas'), size=6;
+        canvas.width=canvas.height=(n+margin*2)*size;const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';
+        for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+margin)*size,(y+margin)*size,size,size);
+        img.src=canvas.toDataURL('image/png');fallback.classList.add('hidden');img.classList.remove('hidden');
+    }catch(e){fallback.querySelector('p').textContent='QR 無法產生，請複製公開連結或輸入房號';console.warn(e);}
+}
+window.applyCustomPublicUrl=()=>{if(!publicUrl()){showToast('請輸入實際可由手機開啟的公開 HTTPS 網址','error');return;}try{localStorage.setItem('hci-game-public-url', $('custom-public-url-input').value.trim());}catch{}updateHostQrDisplay();showToast(state.transport==='cloud'?'已更新 QR Code':'網址已保存，正式雲端房間建立後才可掃碼');};
+window.copyJoinUrl=async()=>{const url=shareUrl();if(!url){showToast('目前沒有可供手機加入的公開房間網址','error');return;}try{await navigator.clipboard.writeText(url);}catch{const input=$('host-share-url');input.select();try{if(!document.execCommand('copy'))throw Error();}catch{showToast('請手動複製連結','error');return;}}showToast('已複製加入連結');};
+window.downloadStandaloneHtml=()=>{const url=URL.createObjectURL(new Blob([initialHtml],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+window.toggleMute=()=>{sfx.muted=!sfx.muted;if(!sfx.muted)sfx.init();$('sound-icon').textContent=sfx.muted?'🔇':'🔊';showToast(sfx.muted?'音效已靜音':'音效已開啟');};
+
+async function initFirebase(){
+    if(sdk&&currentUser)return true;
+    if(initPromise)return initPromise;
+    initPromise=(async()=>{
+        if(!navigator.onLine)throw Error('network offline');
+        if(!sdk){
+            const base='https://www.gstatic.com/firebasejs/11.6.1/';
+            const [appM,authM,fsM]=await withTimeout(Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]),8500);
+            const app=appM.getApps().length?appM.getApp():appM.initializeApp(CUSTOM_FIREBASE_CONFIG);
+            auth=authM.getAuth(app);db=fsM.getFirestore(app);sdk={...authM,...fsM};
         }
-
-        let simDrawerOpen = false;
-        window.toggleSimDrawer = () => {
-            simDrawerOpen = !simDrawerOpen;
-            const drawer = document.getElementById('sim-drawer');
-            if (simDrawerOpen) {
-                drawer.classList.remove('translate-y-[120%]', 'opacity-0', 'pointer-events-none');
-            } else {
-                closeSimDrawer();
-            }
-        };
-
-        function closeSimDrawer() {
-            simDrawerOpen = false;
-            const drawer = document.getElementById('sim-drawer');
-            drawer.classList.add('translate-y-[120%]', 'opacity-0', 'pointer-events-none');
+        if(!currentUser){
+            await withTimeout(sdk.setPersistence(auth,sdk.browserSessionPersistence).catch(()=>{}),4000);
+            await withTimeout(auth.authStateReady(),4500);
+            currentUser=auth.currentUser||(await withTimeout(sdk.signInAnonymously(auth),8500)).user;
         }
-
-        window.joinSimPlayer = async () => {
-            sfx.init();
-            const rawName = document.getElementById('sim-name-input').value.trim() || '我自己(測試)';
-            const simId = `sim_${Date.now()}`;
-            const styleIndex = Object.keys(state.players).length % HORSE_STYLES.length;
-            const style = HORSE_STYLES[styleIndex];
-            const playerObj = {
-                id: simId,
-                name: rawName,
-                progress: 0,
-                horseColor: style.color,
-                horseEmoji: style.emoji,
-                styleIndex,
-                isBot: false,
-                finishTime: null
-            };
-
-            state.simPlayerId = simId;
-            state.players[simId] = playerObj;
-
-            if (useCloudSync && currentUser) {
-                const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, simId);
-                await setDoc(pRef, playerObj).catch(() => {});
-            }
-
-            sfx.playJoinPop();
-            renderLobbyPlayers();
-            document.getElementById('sim-join-box').classList.add('hidden');
-            document.getElementById('sim-control-box').classList.remove('hidden');
-            document.getElementById('sim-player-label').textContent = `${style.emoji} ${rawName}`;
-            showToast(`📱 模擬手機「${rawName}」已加入！`);
-        };
-
-        window.handleSimTap = () => {
-            if (!state.simPlayerId || !state.players[state.simPlayerId]) return;
-            if (state.status !== 'racing') {
-                showToast('⏳ 請先點擊「開始比賽！」後再狂點加速喔！');
-                return;
-            }
-            sfx.playGallopTick();
-            const p = state.players[state.simPlayerId];
-            const step = (2.5 / state.goal) * 100;
-            p.progress = Math.min(100, (p.progress || 0) + step);
-            if (p.progress >= 100 && !p.finishTime) {
-                p.finishTime = performance.now() - state.raceStartTime;
-            }
-            if (useCloudSync && currentUser) {
-                const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
-                updateDoc(pRef, { progress: p.progress, finishTime: p.finishTime }).catch(() => {});
-            }
-            updateRaceVisuals();
-        };
-
-        window.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' && state.mode === 'host' && simDrawerOpen && state.simPlayerId) {
-                e.preventDefault();
-                handleSimTap();
-            }
+        return true;
+    })().finally(()=>{initPromise=null;});
+    return initPromise;
+}
+const appId='party-horse-race-v1';
+const roomRef=(code=state.roomCode)=>sdk.doc(db,'artifacts',appId,'public','data','rooms',code);
+const playersCol=(code=state.roomCode)=>sdk.collection(db,'artifacts',appId,'public','data','room_'+code+'_players');
+const playerRef=(id,code=state.roomCode)=>sdk.doc(db,'artifacts',appId,'public','data','room_'+code+'_players',id);
+function generateRoomCode(){return Array.from({length:4},()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');}
+function roomSettings(){
+    const durationSec=Number($('race-goal-select').value)||45;
+    return {durationSec,allowTap:durationSec===180,goal:Math.round(durationSec*7.2)};
+}
+function normalizePlayer(data,id){
+    const styleIndex=Math.max(0,Math.min(HORSE_STYLES.length-1,Math.floor(Number(data.styleIndex)||0))), style=HORSE_STYLES[styleIndex];
+    return {id:String(id),name:String(data.name||'羊選手').slice(0,20),styleIndex,horseEmoji:style.emoji,horseColor:style.color,isBot:!!data.isBot,
+        roomId:data.roomId||'',roundId:data.roundId||'',progress:Math.max(0,Math.min(100,Number(data.progress)||0)),finishTime:Number(data.finishTime)>0?Number(data.finishTime):null,joinedAt:Number(data.joinedAt)||0};
+}
+function newPlayer(id,name,isBot=false){
+    return normalizePlayer({name,styleIndex:Object.keys(state.players).length%HORSE_STYLES.length,isBot,roomId:state.roomId,roundId:state.roundId,progress:0,finishTime:null,joinedAt:Date.now()},id);
+}
+function rankPlayers(list){return [...list].sort((a,b)=>{
+    if(a.finishTime&&b.finishTime&&a.finishTime!==b.finishTime)return a.finishTime-b.finishTime;
+    if(!!a.finishTime!==!!b.finishTime)return a.finishTime?-1:1;
+    return b.progress-a.progress||a.joinedAt-b.joinedAt||a.id.localeCompare(b.id);
+});}
+function currentRoster(){
+    const ids=state.roomData?.rosterIds;
+    return Object.values(state.players).filter(p=>p.roomId===state.roomId&&(!ids||ids.includes(p.id)));
+}
+function resetPlayerScore(){state.score=0;state.committed=0;state.scoreCount=0;state.finishTime=null;state.inFlight=false;clearTimeout(state.flushTimer);state.flushTimer=null;$('player-tap-counter').textContent='0';setPlayerProgress(0,'-');}
+function cleanupTimers(){clearInterval(state.timer);clearInterval(state.botTimer);clearTimeout(state.flushTimer);clearTimeout(motionWatch);state.timer=state.botTimer=state.flushTimer=motionWatch=null;$('countdown-overlay').classList.add('hidden');}
+function detach(){state.syncGeneration++;state.roomUnsub?.();state.playersUnsub?.();state.roomUnsub=state.playersUnsub=null;}
+function switchView(viewName){
+    state.mode=viewName;['landing','host','player'].forEach(name=>$('view-'+name).classList.toggle('hidden',name!==viewName));
+    $('toggle-sim-btn').classList.toggle('hidden',viewName!=='host');if(viewName!=='host')closeSimDrawer();
+}
+function stopMotion(){window.removeEventListener('devicemotion',onDeviceMotion);clearTimeout(motionWatch);motionWatch=null;}
+function clearSession(){
+    state.operation++;detach();cleanupTimers();stopMotion();sfx.stopBgm();screenKeepAwake.disable();state.players=Object.create(null);state.ownedPlayers.clear();
+    Object.assign(state,{transport:'none',roomCode:'',roomId:'',roundId:'',status:'waiting',startsAt:0,endsAt:0,myPlayerId:null,simPlayerId:null,finalPlayers:null,roomData:null,confirmed:false,authoritative:false,ending:false,busy:false,lastStatus:''});
+    resetPlayerScore();$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');$('sim-player-pct').textContent='0%';
+}
+window.returnToLanding=()=>{
+    if(state.busy||state.ending){notice('正在處理，請稍候再離開');return;}
+    if(state.mode==='host'&&state.transport==='cloud'&&state.confirmed){
+        if(!confirm('離開將關閉目前雲端房間，確定？'))return;
+        const ref=roomRef(), rid=state.roomId;
+        sdk.runTransaction(db,async t=>{const snap=await t.get(ref);if(snap.exists()&&snap.data().roomId===rid)t.update(ref,{status:'closed',endedAt:Date.now()});}).catch(e=>console.warn('關房失敗',e));
+    }else if(state.mode==='player'&&state.transport==='cloud'&&state.status==='waiting'&&state.myPlayerId){
+        const ref=playerRef(state.myPlayerId), r=roomRef(), rid=state.roomId;
+        sdk.runTransaction(db,async t=>{const snap=await t.get(r);if(snap.exists()&&snap.data().roomId===rid&&snap.data().status==='waiting')t.delete(ref);}).catch(()=>{});
+    }
+    clearSession();switchView('landing');badge('選擇遊戲模式');
+};
+window.leavePlayerMode=window.returnToLanding;
+function showHostSubStage(stage){['lobby','race-arena','podium'].forEach((id,i)=>$('host-'+id).classList.toggle('hidden',id!==({lobby:'lobby',racing:'race-arena',podium:'podium'}[stage])));}
+function setupHostView(){
+    $('host-room-code').textContent=state.roomCode;$('race-room-badge').textContent=state.roomCode;
+    $('fallback-code-text').textContent=state.roomCode;$('race-timer-text').textContent=state.durationSec.toFixed(1)+'s';
+    renderLobbyPlayers();showHostSubStage('lobby');switchView('host');updateHostQrDisplay();sfx.startBgm('lobby');screenKeepAwake.enable();
+}
+let retryAction=null;
+function cloudFailure(e,retry=true){
+    console.warn(e);badge('連線異常：'+errorText(e),'bad',retry);
+    notice('雲端連線異常：'+errorText(e));
+}
+window.initHostMode=async(local=false)=>{
+    if(state.busy)return;clearSession();const token=state.operation;state.busy=true;sfx.init();
+    Object.assign(state,roomSettings(),{transport:local?'local':'cloud',roomId:uid(),roundId:uid(),status:'waiting'});
+    if(local){state.roomCode=generateRoomCode();state.confirmed=true;state.busy=false;setupHostView();badge('單機模式・不跨裝置','local');return;}
+    retryAction=()=>window.initHostMode(false);badge('正在建立雲端房間…','wait');
+    try{
+        await initFirebase();if(token!==state.operation)return;
+        let created=false;
+        for(let n=0;n<5&&!created;n++){
+            const code=generateRoomCode(), ref=roomRef(code);
+            const data={roomCode:code,roomId:state.roomId,roundId:state.roundId,ownerId:currentUser.uid,status:'waiting',durationSec:state.durationSec,allowTap:state.allowTap,goal:state.goal,createdAt:Date.now(),startsAt:0,endsAt:0,rosterIds:null,results:null};
+            created=await withTimeout(sdk.runTransaction(db,async t=>{const old=await t.get(ref);if(old.exists())return false;t.set(ref,data);return true;}));
+            if(created){state.roomCode=code;state.roomData=data;}
+        }
+        if(!created)throw Error('房號生成失敗，請重試');
+        if(token!==state.operation)return;
+        state.confirmed=true;setupHostView();subscribeHost();badge('雲端房間已建立','ok');showToast('房間 '+state.roomCode+' 已建立；請由同一公開 HTTPS 網站加入');
+    }catch(e){if(token===state.operation){state.transport='none';cloudFailure(e);showToast('可按「重試連線」或選擇單機試玩。','error');}}
+    finally{if(token===state.operation)state.busy=false;}
+};
+function subscribeHost(){
+    detach();const gen=state.syncGeneration, rid=state.roomId;
+    state.playersUnsub=sdk.onSnapshot(playersCol(),{includeMetadataChanges:true},snap=>{
+        if(gen!==state.syncGeneration||state.roomId!==rid)return;
+        if(snap.metadata.fromCache){badge('雲端玩家資料暫離線','bad',true);return;}
+        state.authoritative=true;
+        const fresh=Object.create(null);
+        snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId!==rid)return;
+            if(state.roundId!==p.roundId&&state.status!=='waiting')return;
+            const own=state.ownedPlayers.get(p.id);
+            if(own&&own.roundId===p.roundId&&own.progress>p.progress&&['countdown','racing','settling'].includes(state.status))fresh[p.id]={...p,progress:own.progress,finishTime:own.finishTime};
+            else fresh[p.id]=p;
         });
-
-        // 手機玩家端邏輯
-        window.joinFromLanding = async () => {
-            const roomInput = document.getElementById('landing-room-input').value.trim().toUpperCase();
-            const nameInput = document.getElementById('landing-name-input').value.trim();
-
-            if (!roomInput || roomInput.length < 4) {
-                showToast('請輸入大螢幕上的 4 碼房間號碼！', 'error');
-                return;
-            }
-            if (!nameInput) {
-                showToast('請輸入您的參賽暱稱！', 'error');
-                return;
-            }
-
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-            document.getElementById('landing-room-input').blur();
-            document.getElementById('landing-name-input').blur();
-
-            sfx.init();
-            screenKeepAwake.enable();
-            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-                try {
-                    const permission = await DeviceMotionEvent.requestPermission();
-                    if (permission === 'granted') motionGranted = true;
-                } catch (err) {
-                    console.warn('動作感應授權略過:', err);
-                }
-            }
-
-            try {
-                showToast(`⏳ 正在加入房間 ${roomInput}...`);
-                await enterPlayerMode(roomInput, nameInput);
-            } catch (err) {
-                console.error('加入房間失敗:', err);
-                showToast(`❌ 加入失敗：${err.code || err.message || '未知錯誤'}`, 'error');
-            }
-        };
-
-        async function enterPlayerMode(roomCode, playerName) {
-            state.roomCode = roomCode;
-            await initFirebase();
-            const playerId = currentUser ? currentUser.uid : `player_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-            state.myPlayerId = playerId;
-            const styleIndex = Math.floor(Math.random() * HORSE_STYLES.length);
-            const style = HORSE_STYLES[styleIndex];
-
-            const playerData = {
-                id: playerId,
-                name: playerName,
-                progress: 0,
-                horseColor: style.color,
-                horseEmoji: style.emoji,
-                styleIndex,
-                isBot: false,
-                finishTime: null
-            };
-
-            if (useCloudSync && currentUser) {
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomCode);
-                let roomSnap = null;
-                let lastErr = null;
-                for (let attempt = 0; attempt < 3; attempt++) {
-                    try {
-                        roomSnap = await getDoc(roomRef);
-                        if (roomSnap.exists()) break;
-                    } catch (e) {
-                        lastErr = e;
-                    }
-                    await new Promise(r => setTimeout(r, 500));
-                }
-
-                if (!roomSnap || !roomSnap.exists()) {
-                    if (lastErr) {
-                        showToast(`❌ 無法讀取房間 (${lastErr.code || lastErr.message})`, 'error');
-                    } else {
-                        showToast(`找不到房號 ${roomCode}！請確認大螢幕也是開在同一個 GitHub 網址且顯示「已建立」`, 'error');
-                    }
-                    return;
-                }
-
-                const roomInfo = roomSnap.data();
-                state.durationSec = roomInfo.durationSec || 45;
-                state.allowTap = !!roomInfo.allowTap || state.durationSec >= 180;
-                state.goal = roomInfo.goal || Math.round(state.durationSec * 7.2);
-                state.status = roomInfo.status || 'waiting';
-
-                try {
-                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_players`, playerId);
-                    await setDoc(pRef, playerData);
-                } catch (writeErr) {
-                    console.error('寫入玩家資料失敗:', writeErr);
-                    showToast(`❌ 寫入玩家資料失敗 (${writeErr.code || writeErr.message})`, 'error');
-                    return;
-                }
-
-                state.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
-                    if (!snap.exists()) return;
-                    const data = snap.data();
-                    state.status = data.status;
-                    state.durationSec = data.durationSec || 45;
-                    state.allowTap = !!data.allowTap || state.durationSec >= 180;
-                    state.goal = data.goal || Math.round(state.durationSec * 7.2);
-                    updatePlayerUIStatus();
-                }, (err) => console.error(err));
-
-                const allPlayersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_players`);
-                state.unsubscribePlayers = onSnapshot(allPlayersCol, (snap) => {
-                    const rawList = [];
-                    snap.forEach(d => rawList.push(d.data()));
-
-                    const laneIdx = rawList.findIndex(x => x.id === playerId);
-                    if (laneIdx >= 0) {
-                        document.getElementById('player-lane-tag').textContent = `第 ${laneIdx + 1} 跑道`;
-                    }
-
-                    const sorted = [...rawList].sort((a, b) => {
-                        if (a.finishTime && b.finishTime) return a.finishTime - b.finishTime;
-                        if (a.finishTime) return -1;
-                        if (b.finishTime) return 1;
-                        return (b.progress || 0) - (a.progress || 0);
-                    });
-
-                    const myIdx = sorted.findIndex(x => x.id === playerId);
-                    const me = sorted[myIdx];
-                    if (me) {
-                        const pct = Math.min(100, Math.round(me.progress || 0));
-                        document.getElementById('player-progress-bar').style.width = `${pct}%`;
-                        document.getElementById('player-progress-pct').textContent = `${pct}%`;
-                        const rankStr = myIdx >= 0 ? `#${myIdx + 1}` : '-';
-                        document.getElementById('player-rank-display').textContent = rankStr;
-                        document.getElementById('player-final-rank').textContent = rankStr;
-                        if (myIdx === 0) document.getElementById('player-finish-medal').textContent = '👑';
-                        else if (myIdx === 1) document.getElementById('player-finish-medal').textContent = '🥈';
-                        else if (myIdx === 2) document.getElementById('player-finish-medal').textContent = '🥉';
-                        else document.getElementById('player-finish-medal').textContent = '🏅';
-                    }
-                }, (err) => console.error(err));
-            } else {
-                state.status = 'racing';
-                state.goal = 260;
-            }
-
-            const avatarBadge = document.getElementById('player-avatar-badge');
-            avatarBadge.textContent = style.emoji;
-            avatarBadge.style.borderColor = style.color;
-            document.getElementById('player-header-card').style.borderColor = style.color;
-            document.getElementById('player-display-name').textContent = playerName;
-            document.getElementById('player-horse-title').textContent = style.title;
-            document.getElementById('player-horse-title').style.color = style.color;
-            document.getElementById('player-room-tag').textContent = `#${roomCode}`;
-
-            tapCount = 0;
-            document.getElementById('player-tap-counter').textContent = '0';
-            updatePlayerUIStatus();
-            setupShakeDetection();
-            switchView('player');
-            sfx.playJoinPop();
-            showToast(`🐑 歡迎 ${playerName} 加入賽局！`);
+        if(state.status!=='waiting'&&state.roomData?.rosterIds){for(const id of Object.keys(fresh))if(!state.roomData.rosterIds.includes(id))delete fresh[id];}
+        state.players=fresh;
+        if(state.simPlayerId&&!fresh[state.simPlayerId]&&state.status==='waiting')resetSim();
+        if(state.status==='waiting')renderLobbyPlayers();else if(state.status==='racing')updateRaceVisuals();
+        if(!state.ending&&!state.busy)badge('雲端即時連線','ok');
+    },e=>{if(gen===state.syncGeneration){state.authoritative=false;cloudFailure(e);}});
+}
+function resetSim(){state.simPlayerId=null;$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');}
+function syncOwned(p){if(state.transport==='cloud')state.ownedPlayers.set(p.id,{...p});}
+async function saveOwned(){
+    if(state.transport!=='cloud'||!state.ownedPlayers.size)return;
+    const rid=state.roomId, round=state.roundId, code=state.roomCode;
+    const pending=[...state.ownedPlayers.values()].filter(p=>p.roundId===round);
+    if(!pending.length)return;
+    const r=roomRef(code), refs=pending.map(p=>playerRef(p.id,code));
+    await withTimeout(sdk.runTransaction(db,async t=>{
+        const room=await t.get(r);
+        if(!room.exists()||room.data().roomId!==rid||room.data().roundId!==round||!['countdown','racing','settling'].includes(room.data().status))return;
+        const docs=await Promise.all(refs.map(ref=>t.get(ref)));
+        for(let i=0;i<docs.length;i++){
+            const doc=docs[i],p=pending[i];
+            if(!doc.exists()||doc.data().roundId!==round)continue;
+            if((Number(doc.data().progress)||0)<=p.progress)t.update(refs[i],{progress:p.progress,finishTime:p.finishTime});
         }
-
-        function updatePlayerUIStatus() {
-            const statusEl = document.getElementById('player-status-text');
-            const activeArena = document.getElementById('player-active-arena');
-            const finishArena = document.getElementById('player-finish-arena');
-            const btnMain = document.getElementById('player-btn-main-text');
-            const btnSub = document.getElementById('player-btn-sub-text');
-
-            btnMain.textContent = '狂按或搖晃手機衝刺！';
-            btnSub.textContent = '雙模式・可按＋可搖加速';
-
-            if (state.status === 'waiting') {
-                activeArena.classList.remove('hidden');
-                finishArena.classList.add('hidden');
-                statusEl.textContent = '✅ 準備好了！等待主持人開跑...';
-                statusEl.className = 'text-sm text-emerald-300 font-black';
-            } else if (state.status === 'countdown') {
-                activeArena.classList.remove('hidden');
-                finishArena.classList.add('hidden');
-                statusEl.textContent = state.allowTap ? '⏱️ 預備備！準備狂按或搖晃手機！' : '⏱️ 預備備！準備瘋狂搖晃手機！';
-                statusEl.className = 'text-sm text-amber-300 font-black animate-pulse';
-            } else if (state.status === 'racing') {
-                activeArena.classList.remove('hidden');
-                finishArena.classList.add('hidden');
-                statusEl.textContent = state.allowTap ? '🔥 比賽進行中！快搖晃或狂點衝刺！' : '🔥 比賽進行中！快用力搖晃手機！';
-                statusEl.className = 'text-sm text-rose-400 font-black animate-bounce';
-            } else if (state.status === 'finished') {
-                activeArena.classList.add('hidden');
-                finishArena.classList.remove('hidden');
-                statusEl.textContent = '🏆 比賽結束！恭喜完賽！';
-                statusEl.className = 'text-sm text-sky-300 font-black';
-                sfx.playVictoryFanfare();
-                if (typeof confetti === 'function') {
-                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+    }),5000);
+    if(state.roomId===rid&&state.roundId===round){for(const p of pending){const latest=state.ownedPlayers.get(p.id);if(latest&&latest.progress===p.progress)state.ownedPlayers.delete(p.id);}}
+}
+async function mutateLobby(fn){
+    if(state.mode!=='host'||state.status!=='waiting'||state.busy)return;
+    state.busy=true;const token=state.operation;
+    try{await fn();}catch(e){if(token===state.operation)cloudFailure(e);}
+    finally{if(token===state.operation)state.busy=false;}
+}
+window.addSimulatedBots=(count=4)=>mutateLobby(async()=>{
+    const names=new Set(Object.values(state.players).map(p=>p.name));const list=[];
+    count=Math.min(count,MAX_PLAYERS-Object.keys(state.players).length);
+    for(let i=0;i<count;i++){
+        const name=BOT_NAMES.find(n=>!names.has(n))||'黑羊選手#'+(Object.keys(state.players).length+i+1);names.add(name);
+        const p=newPlayer('bot_'+uid(),name,true);p.styleIndex=(Object.keys(state.players).length+i)%HORSE_STYLES.length;Object.assign(p,{horseEmoji:HORSE_STYLES[p.styleIndex].emoji,horseColor:HORSE_STYLES[p.styleIndex].color});list.push(p);
+    }
+    if(state.transport==='cloud'&&list.length){const b=sdk.writeBatch(db);list.forEach(p=>b.set(playerRef(p.id),p));await withTimeout(b.commit());}
+    list.forEach(p=>state.players[p.id]=p);renderLobbyPlayers();sfx.playJoinPop();showToast('已加入 '+count+' 位 AI 機器人');
+});
+window.clearAllPlayers=()=>mutateLobby(async()=>{
+    if(state.transport==='cloud'){const snap=await withTimeout(sdk.getDocsFromServer(playersCol()));const b=sdk.writeBatch(db);snap.forEach(d=>{if(d.data().roomId===state.roomId)b.delete(d.ref);});await withTimeout(b.commit());}
+    state.players=Object.create(null);resetSim();renderLobbyPlayers();showToast('已清空名單');
+});
+window.removePlayer=id=>mutateLobby(async()=>{
+    if(!state.players[id])return;
+    if(state.transport==='cloud')await withTimeout(sdk.deleteDoc(playerRef(id)));
+    delete state.players[id];if(state.simPlayerId===id)resetSim();renderLobbyPlayers();
+});
+$('lobby-players-grid').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b)window.removePlayer(b.dataset.remove);});
+window.toggleSimDrawer=()=>{if(state.mode!=='host')return;simDrawerOpen=!simDrawerOpen;['translate-y-[120%]','opacity-0','pointer-events-none'].forEach(c=>$('sim-drawer').classList.toggle(c,!simDrawerOpen));};
+function closeSimDrawer(){simDrawerOpen=false;['translate-y-[120%]','opacity-0','pointer-events-none'].forEach(c=>$('sim-drawer').classList.add(c));}
+window.joinSimPlayer=()=>mutateLobby(async()=>{
+    if(state.simPlayerId||Object.keys(state.players).length>=MAX_PLAYERS)return;
+    const p=newPlayer('sim_'+uid(),$('sim-name-input').value.trim()||'我自己(測試)');
+    if(state.transport==='cloud')await withTimeout(sdk.setDoc(playerRef(p.id),p));
+    state.players[p.id]=p;state.simPlayerId=p.id;renderLobbyPlayers();$('sim-player-label').textContent=p.horseEmoji+' '+p.name;$('sim-player-pct').textContent='0%';$('sim-join-box').classList.add('hidden');$('sim-control-box').classList.remove('hidden');sfx.playJoinPop();showToast('模擬手機已加入');
+});
+function boostOwned(p,delta){
+    if(p.progress>=100||state.status!=='racing'||Date.now()>=state.endsAt)return;
+    p.progress=Math.min(100,p.progress+delta);if(p.progress>=100)p.finishTime=Math.max(1,Date.now()-state.startsAt);syncOwned(p);
+}
+window.handleSimTap=()=>{if(state.mode!=='host'||state.status!=='racing'||!state.players[state.simPlayerId]){notice('請先開始比賽再模擬搖晃');return;}boostOwned(state.players[state.simPlayerId],2.1/state.goal*100);sfx.playGallopTick();updateRaceVisuals();};
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&state.mode==='host'&&simDrawerOpen&&state.simPlayerId&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)){e.preventDefault();window.handleSimTap();}});
+function hostRoomPatch(patch){const ref=roomRef(),rid=state.roomId,owner=currentUser.uid;return sdk.runTransaction(db,async t=>{const s=await t.get(ref);if(!s.exists()||s.data().roomId!==rid||s.data().ownerId!==owner)throw Error('房間已失效');t.update(ref,patch);});}
+function syncRoomLocal(data){state.roomData=data;Object.assign(state,{roundId:data.roundId,durationSec:data.durationSec,allowTap:data.allowTap,goal:data.goal,startsAt:data.startsAt||0,endsAt:data.endsAt||0});}
+window.startCountdown=async()=>{
+    if(state.mode!=='host'||state.status!=='waiting'||state.busy)return;
+    if(!Object.keys(state.players).length){notice('請先加入至少 1 位玩家或 AI 機器人');return;}
+    state.busy=true;const token=state.operation;const config=roomSettings(), roundId=uid();
+    try{
+        if(state.transport==='cloud'){
+            badge('確認雲端名單…','wait');
+            await withTimeout(hostRoomPatch({status:'preparing',prepareId:roundId}));
+            const snap=await withTimeout(sdk.getDocsFromServer(playersCol()));
+            const fresh=Object.create(null);snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId===state.roomId)fresh[p.id]=p;});
+            if(!Object.keys(fresh).length||Object.keys(fresh).length>MAX_PLAYERS)throw Error('參賽人數須為 1～'+MAX_PLAYERS+' 人');
+            state.players=fresh;
+        }
+        if(token!==state.operation)return;
+        const startsAt=Date.now()+3000;
+        let data={...config,roundId,status:'countdown',startsAt,endsAt:startsAt+config.durationSec*1000,rosterIds:Object.keys(state.players),results:null,prepareId:roundId};
+        if(state.transport==='cloud'){
+            const ref=roomRef(),rid=state.roomId,refs=data.rosterIds.map(id=>playerRef(id));
+            data=await withTimeout(sdk.runTransaction(db,async t=>{
+                const room=await t.get(ref);if(!room.exists()||room.data().roomId!==rid||room.data().prepareId!==roundId||room.data().status!=='preparing')throw Error('開始指令已失效');
+                const docs=await Promise.all(refs.map(r=>t.get(r)));
+                if(docs.some(d=>!d.exists()||d.data().roomId!==rid))throw Error('參賽名單已變更，請重新開始');
+                const start=Date.now()+5500,patch={...data,startsAt:start,endsAt:start+config.durationSec*1000};
+                for(const r of refs)t.update(r,{roundId,progress:0,finishTime:null});
+                t.update(ref,patch);return patch;
+            }),8500);
+            if(Date.now()>=data.startsAt)throw Error('同步倒數超時，請重新開始');
+        }
+        if(token!==state.operation)return;
+        state.ownedPlayers.clear();
+        Object.values(state.players).forEach(p=>Object.assign(p,{roundId,progress:0,finishTime:null}));
+        syncRoomLocal({...state.roomData,...data});state.status='countdown';state.finalPlayers=null;state.ending=false;
+        $('sim-player-pct').textContent='0%';$('live-leader-text').textContent='準備起跑...';$('race-timer-text').textContent=config.durationSec.toFixed(1)+'s';
+        sfx.stopBgm();buildRaceTracks();showHostSubStage('racing');$('countdown-overlay').classList.remove('hidden');
+        if(state.transport==='cloud')badge('雲端倒數已同步','ok');
+        let previous='';const tick=()=>{
+            if(state.mode!=='host')return;
+            const now=Date.now();
+            if(state.status==='countdown'){
+                const remaining=state.startsAt-now;
+                const num=remaining>0?String(Math.ceil(remaining/1000)):'GO!';
+                if(num!==previous){previous=num;$('countdown-number').textContent=num;sfx.playCountdownBeep(num==='GO!');}
+                if(remaining<=0){state.status='racing';if(state.transport==='cloud'){const ref=roomRef(),id=state.roomId,round=state.roundId;sdk.runTransaction(db,async t=>{const snap=await t.get(ref);if(snap.exists()&&snap.data().roomId===id&&snap.data().roundId===round&&snap.data().status==='countdown')t.update(ref,{status:'racing'});}).catch(e=>console.warn('起跑狀態延後同步',e));}setTimeout(()=>$('countdown-overlay').classList.add('hidden'),350);sfx.startBgm('racing');document.querySelectorAll('.race-track-lane').forEach(el=>el.classList.add('is-racing'));document.querySelectorAll('.horse-sprite').forEach(el=>el.classList.add('horse-galloping'));startBots();}
+            }
+            if(state.status==='racing'){
+                $('race-timer-text').textContent=Math.max(0,(state.endsAt-now)/1000).toFixed(1)+'s';
+                if(now>=state.endsAt)finishRace(false);
+            }
+        };tick();state.timer=setInterval(tick,80);
+    }catch(e){
+        if(token===state.operation){cloudFailure(e);if(state.transport==='cloud'){
+            const r=roomRef(),rid=state.roomId;
+            await withTimeout(sdk.runTransaction(db,async t=>{
+                const room=await t.get(r);if(room.exists()&&room.data().roomId===rid&&room.data().prepareId===roundId&&['preparing','countdown'].includes(room.data().status))t.update(r,{status:'waiting',startsAt:0,endsAt:0,rosterIds:null,prepareId:null});
+            }),4000).catch(()=>{});subscribeHost();
+        }showToast('尚未開始比賽，請確認連線後重新開始','error');}
+    }finally{if(token===state.operation)state.busy=false;}
+};
+let ownedSaving=null;
+function startBots(){
+    clearInterval(state.botTimer);
+    let lastSync=0;
+    state.botTimer=setInterval(()=>{
+        if(state.status!=='racing'||Date.now()>=state.endsAt)return;
+        for(const p of Object.values(state.players))if(p.isBot)boostOwned(p,(Math.random()<.22?2.8+Math.random()*3.8:1.1+Math.random()*2.2)*100/state.goal);
+        updateRaceVisuals();
+        if(state.transport==='cloud'&&!ownedSaving&&Date.now()-lastSync>=900){
+            lastSync=Date.now();ownedSaving=saveOwned().catch(cloudFailure).finally(()=>ownedSaving=null);
+        }
+    },280);
+}
+window.forceFinishRace=()=>{if(state.status==='countdown'||state.status==='racing')finishRace(true);};
+function displayResults(list,confirmed){
+    state.finalPlayers=rankPlayers(list);state.status='finished';state.ending=false;cleanupTimers();sfx.stopBgm();
+    renderPodium();showHostSubStage('podium');
+    if(confirmed||state.transport==='local'){sfx.playVictoryFanfare();celebrate();badge(state.transport==='local'?'單機結果':'雲端成績已確認',state.transport==='local'?'local':'ok');}
+    else badge('暫存結果・請重試確認','bad',true);
+}
+function celebrate(){
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+    try{
+        const canvas=document.createElement('canvas');canvas.className='confetti-overlay';document.body.appendChild(canvas);
+        const w=canvas.width=window.innerWidth,h=canvas.height=window.innerHeight,ctx=canvas.getContext('2d');
+        if(!ctx){canvas.remove();return;}
+        const colors=['#f5c542','#fde68a','#fb7185','#34d399','#38bdf8','#c084fc','#fff'];
+        const pieces=Array.from({length:130},(_,i)=>({x:w/2,y:h*.6,vx:(Math.random()-.5)*18,vy:-5-Math.random()*13,r:Math.random()*6+4,a:Math.random()*6.28,spin:(Math.random()-.5)*.28,c:colors[i%colors.length]}));
+        const start=performance.now();const frame=()=>{
+            const time=performance.now()-start;if(time>1850){canvas.remove();return;}
+            ctx.clearRect(0,0,w,h);ctx.globalAlpha=Math.min(1,(1850-time)/350);
+            for(const p of pieces){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.a+=p.spin;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.58);ctx.restore();}
+            requestAnimationFrame(frame);
+        };requestAnimationFrame(frame);
+    }catch(e){console.warn('彩帶動畫略過',e);}
+}
+async function finalizeCloud(){
+    const token=state.operation,rid=state.roomId,round=state.roundId;
+    // Close scoring first: the transaction checks the round on every player update.
+    if(ownedSaving)await ownedSaving;
+    await saveOwned();
+    await withTimeout(hostRoomPatch({status:'settling',endsAt:state.endsAt}),6000);
+    await new Promise(r=>setTimeout(r,250));
+    const snap=await withTimeout(sdk.getDocsFromServer(playersCol()),6000);
+    const list=[];snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId===rid&&p.roundId===round&&state.roomData.rosterIds.includes(p.id))list.push(p);});
+    if(token!==state.operation)return;
+    const results=rankPlayers(list).map(p=>({id:p.id,progress:p.progress,finishTime:p.finishTime}));
+    await withTimeout(hostRoomPatch({status:'finished',results,endsAt:state.endsAt}),6000);
+    if(token!==state.operation)return;
+    state.roomData={...state.roomData,status:'finished',results};state.ownedPlayers.clear();displayResults(list,true);
+}
+async function finishRace(force=false){
+    if(state.mode!=='host'||state.ending||!['countdown','racing'].includes(state.status))return;
+    state.ending=true;state.status='settling';clearInterval(state.timer);clearInterval(state.botTimer);$('countdown-overlay').classList.add('hidden');sfx.stopBgm();
+    document.querySelectorAll('.is-racing,.horse-galloping').forEach(e=>e.classList.remove('is-racing','horse-galloping'));
+    if(force)state.endsAt=Math.min(state.endsAt,Date.now());
+    $('race-timer-text').textContent='0.0s';$('live-leader-text').textContent='成績結算中…';
+    if(state.transport==='local'){displayResults(currentRoster(),true);return;}
+    const token=state.operation;
+    try{
+        // Stop clients at once on an early end, then allow already recorded inputs to flush.
+        if(force)await withTimeout(hostRoomPatch({endsAt:state.endsAt}),4500);
+        await new Promise(r=>setTimeout(r,SYNC_GRACE));if(token!==state.operation)return;
+        await finalizeCloud();
+    }catch(e){if(token===state.operation){console.warn(e);displayResults(currentRoster(),false);showToast('雲端成績尚未核實，請恢復網路後按重試連線。','error');}}
+}
+window.resetToLobby=async()=>{
+    if(state.mode!=='host'||state.status!=='finished'||state.busy)return;
+    if(state.transport==='cloud'&&state.roomData?.status!=='finished'){showToast('請先重試確認雲端成績，再開下一局','error');return;}
+    state.busy=true;const token=state.operation, round=uid();
+    try{
+        const data={...roomSettings(),roundId:round,status:'waiting',startsAt:0,endsAt:0,rosterIds:null,results:null};
+        if(state.transport==='cloud'){
+            const snap=await withTimeout(sdk.getDocsFromServer(playersCol()));
+            const ref=roomRef(),rid=state.roomId,prev=state.roundId,refs=snap.docs.filter(d=>d.data().roomId===rid).map(d=>d.ref);
+            const fresh=await withTimeout(sdk.runTransaction(db,async t=>{
+                const r=await t.get(ref);if(!r.exists()||r.data().roomId!==rid||r.data().roundId!==prev||r.data().status!=='finished')throw Error('房間狀態已變更，請重試連線');
+                const docs=await Promise.all(refs.map(r=>t.get(r))),out=Object.create(null);
+                for(let i=0;i<docs.length;i++){const d=docs[i];if(d.exists()&&d.data().roomId===rid){t.update(refs[i],{roundId:round,progress:0,finishTime:null});out[d.id]=normalizePlayer({...d.data(),roundId:round,progress:0,finishTime:null},d.id);}}
+                t.update(ref,{...data,prepareId:null});return out;
+            }));state.players=fresh;
+        }
+        if(token!==state.operation)return;
+        cleanupTimers();state.ownedPlayers.clear();state.status='waiting';state.finalPlayers=null;state.ending=false;syncRoomLocal({...state.roomData,...data});
+        Object.values(state.players).forEach(p=>Object.assign(p,{progress:0,finishTime:null,roundId:round}));
+        $('sim-player-pct').textContent='0%';showHostSubStage('lobby');renderLobbyPlayers();sfx.startBgm('lobby');if(state.transport==='cloud')subscribeHost();
+    }catch(e){if(token===state.operation)cloudFailure(e);}
+    finally{if(token===state.operation)state.busy=false;}
+};
+function setPlayerProgress(pct,rank){
+    pct=Math.max(0,Math.min(100,Number(pct)||0));
+    $('player-progress-bar').style.width=pct+'%';$('player-progress-pct').textContent=Math.floor(pct)+'%';
+    if(rank!==undefined){$('player-rank-display').textContent=rank;$('player-final-rank').textContent=rank;const medals={'#1':'👑','#2':'🥈','#3':'🥉'};$('player-finish-medal').textContent=medals[rank]||'🏅';}
+}
+function playerPhase(){
+    if(state.transport==='practice')return Date.now()>=state.endsAt?'finished':'racing';
+    const data=state.roomData;if(!data)return 'waiting';
+    if(data.status==='closed'||data.status==='finished'||data.status==='settling')return data.status;
+    if(data.status==='waiting')return 'waiting';if(data.status==='preparing')return 'countdown';
+    if(!data.startsAt||Date.now()<data.startsAt)return 'countdown';
+    return Date.now()>=data.endsAt?'settling':'racing';
+}
+function refreshPlayer(){
+    if(state.mode!=='player')return;
+    const phase=playerPhase();state.status=phase;
+    const text=$('player-status-text'), button=$('player-shake-btn'), previous=state.lastStatus;
+    const finished=phase==='finished'||phase==='closed';
+    $('player-active-arena').classList.toggle('hidden',finished);$('player-finish-arena').classList.toggle('hidden',!finished);
+    $('player-btn-main-text').textContent=state.allowTap?'點擊或搖晃手機衝刺！':'搖晃手機衝刺！';
+    $('player-btn-sub-text').textContent=state.allowTap?'雙模式・可按＋可搖加速':'純搖晃模式・點擊無效';
+    button.setAttribute('aria-disabled',String(phase!=='racing'||!state.allowTap));
+    let label='';
+    if(phase==='waiting')label='✅ 已就緒！等待主持人開跑';
+    if(phase==='countdown')label=state.startsAt>Date.now()?'⏱️ 預備！'+Math.ceil((state.startsAt-Date.now())/1000)+' 秒後開始':'⏱️ 主持人準備開跑…';
+    if(phase==='racing')label=state.score>=100?'🏁 已衝線！等待其他選手':('🔥 比賽進行中！ '+Math.max(0,Math.ceil((state.endsAt-Date.now())/1000))+' 秒');
+    if(phase==='settling')label='🏁 成績結算中，請保持網路連線…';
+    if(phase==='finished')label='🏆 比賽結束！';
+    if(phase==='closed')label='房間已關閉，請返回首頁';
+    text.textContent=label;
+    text.className='text-sm font-black '+(phase==='racing'?'text-rose-400':phase==='waiting'?'text-emerald-300':'text-amber-300');
+    if(finished&&previous!==phase&&phase==='finished'){sfx.playVictoryFanfare();celebrate();if(state.transport==='practice'){setPlayerProgress(state.score,'#1');badge('單機練習已完成','local');}}
+    if(phase==='closed'&&previous!==phase){setPlayerProgress(state.score,'-');badge('房間已關閉','bad');}
+    state.lastStatus=phase;
+}
+function renderPlayerRank(){
+    const me=state.myPlayerId, room=state.roomData;
+    if(room?.status==='finished'&&Array.isArray(room.results)){
+        const ix=room.results.findIndex(p=>p.id===me), result=room.results[ix];
+        setPlayerProgress(result?.progress||0,ix<0?'-':'#'+(ix+1));return;
+    }
+    const roster=room?.rosterIds;
+    const list=Object.values(state.players).filter(p=>(!roster||roster.includes(p.id))&&p.roundId===state.roundId);
+    const mine=list.find(p=>p.id===me);
+    if(mine){
+        if(mine.progress>state.committed)state.committed=mine.progress;
+        state.score=Math.max(state.score,mine.progress);if(mine.finishTime)state.finishTime=mine.finishTime;
+        const rank=rankPlayers(list.map(p=>p.id===me?{...p,progress:state.score,finishTime:state.finishTime}:p)).findIndex(p=>p.id===me);
+        setPlayerProgress(state.score,rank<0?'-':'#'+(rank+1));$('player-lane-tag').textContent='第 '+((roster?roster.indexOf(me):list.findIndex(p=>p.id===me))+1)+' 跑道';
+    }
+}
+function applyPlayerRoom(data){
+    if(data.roomId!==state.roomId||data.status==='closed'){state.roomData={...data,status:'closed'};refreshPlayer();return;}
+    if(data.roundId!==state.roundId){resetPlayerScore();state.lastStatus='';}
+    syncRoomLocal(data);
+    if(data.rosterIds&&!data.rosterIds.includes(state.myPlayerId)){
+        state.roomData={...data,status:'closed'};showToast('本局名單已鎖定，請等待下一局或重新加入','error');
+    }
+    refreshPlayer();renderPlayerRank();
+}
+function subscribePlayer(){
+    detach();let gen=state.syncGeneration, rid=state.roomId, seenMe=!!state.players[state.myPlayerId];
+    state.roomUnsub=sdk.onSnapshot(roomRef(),{includeMetadataChanges:true},snap=>{
+        if(gen!==state.syncGeneration)return;
+        if(snap.metadata.fromCache){badge('離線・等待重新連線','bad',true);return;}
+        if(!snap.exists()||snap.data().roomId!==rid){state.roomData={status:'closed'};refreshPlayer();return;}
+        applyPlayerRoom(snap.data());badge('雲端即時連線','ok');
+        if(state.score>state.committed)scheduleFlush(0);
+    },e=>{if(gen===state.syncGeneration)cloudFailure(e);});
+    state.playersUnsub=sdk.onSnapshot(playersCol(),{includeMetadataChanges:true},snap=>{
+        if(gen!==state.syncGeneration)return;
+        if(snap.metadata.fromCache)return;
+        const fresh=Object.create(null);snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId===rid)fresh[p.id]=p;});state.players=fresh;
+        if(fresh[state.myPlayerId])seenMe=true;
+        else if(seenMe){state.roomData={...state.roomData,status:'closed'};refreshPlayer();showToast('已被主持人移出房間','error');return;}
+        renderPlayerRank();
+    },e=>{if(gen===state.syncGeneration)cloudFailure(e);});
+}
+function setupPlayerView(p){
+    $('player-avatar-badge').textContent=p.horseEmoji;$('player-avatar-badge').style.borderColor=p.horseColor;$('player-header-card').style.borderColor=p.horseColor;
+    $('player-display-name').textContent=p.name;$('player-horse-title').textContent=HORSE_STYLES[p.styleIndex].title;$('player-horse-title').style.color=p.horseColor;
+    $('player-room-tag').textContent=state.transport==='practice'?'單機練習':'#'+state.roomCode;$('player-lane-tag').textContent='第 1 跑道';
+    resetPlayerScore();state.score=state.committed=p.progress||0;state.finishTime=p.finishTime;setPlayerProgress(state.score,'-');
+    switchView('player');refreshPlayer();setupShakeDetection();state.timer=setInterval(refreshPlayer,180);sfx.playJoinPop();screenKeepAwake.enable();
+}
+async function enterPlayerMode(roomCode,playerName){
+    if(state.busy)return;
+    clearSession();state.busy=true;const token=state.operation;
+    retryAction=()=>window.joinFromLanding();badge('正在加入雲端房間…','wait');sfx.init();
+    try{
+        await initFirebase();if(token!==state.operation)return;
+        const r=roomRef(roomCode), id=currentUser.uid, ref=playerRef(id,roomCode);
+        const response=await withTimeout(sdk.runTransaction(db,async t=>{
+            const room=await t.get(r);if(!room.exists())throw Error('找不到房號 '+roomCode);
+            const data=room.data();if(!data.roomId)throw Error('主持端版本過舊，請更新新版網頁後重新開房');
+            const old=await t.get(ref);
+            if(old.exists()&&old.data().roomId===data.roomId){
+                if(data.status==='closed')throw Error('房間已關閉');
+                if(data.rosterIds&&!data.rosterIds.includes(id))throw Error('本局已開始，請等下一局');
+                const p=normalizePlayer(old.data(),id);
+                if(data.status==='waiting'&&p.name!==playerName){p.name=playerName;t.update(ref,{name:playerName});}
+                return {data,p};
+            }
+            if(data.status!=='waiting')throw Error('本局已開始，請等待下一局');
+            const p=normalizePlayer({name:playerName,roomId:data.roomId,roundId:data.roundId,styleIndex:Math.floor(Math.random()*HORSE_STYLES.length),progress:0,finishTime:null,joinedAt:Date.now()},id);
+            t.set(ref,p);return {data,p};
+        }),8500);
+        if(token!==state.operation)return;
+        const {data,p}=response;Object.assign(state,{transport:'cloud',confirmed:true,roomCode,roomId:data.roomId,myPlayerId:id});syncRoomLocal(data);
+        state.players[id]=p;setupPlayerView(p);subscribePlayer();badge('已加入雲端房間','ok');showToast('歡迎 '+p.name+' 加入賽局！');
+    }catch(e){if(token===state.operation){cloudFailure(e);showToast('尚未加入房間：'+errorText(e),'error');}}
+    finally{if(token===state.operation)state.busy=false;}
+}
+window.joinFromLanding=()=>{
+    const code=$('landing-room-input').value.trim().toUpperCase(), name=$('landing-name-input').value.trim();
+    if(!/^[A-Z0-9]{4}$/.test(code)){notice('請輸入正確的 4 碼房號');return;}
+    if(!name){notice('請輸入參賽暱稱');return;}
+    sfx.init();requestMotionEarly();enterPlayerMode(code,name);
+};
+window.startPractice=()=>{
+    if(state.busy)return;
+    sfx.init();requestMotionEarly();clearSession();
+    Object.assign(state,{transport:'practice',roomId:uid(),roundId:uid(),status:'racing',durationSec:30,goal:216,allowTap:true,startsAt:Date.now(),endsAt:Date.now()+30000,myPlayerId:'practice'});
+    const p=newPlayer('practice',$('landing-name-input').value.trim()||'練習選手');state.players.practice=p;setupPlayerView(p);setPlayerProgress(0,'#1');badge('單機練習・30 秒','local');showToast('練習開始！30 秒，可按或搖');
+};
+function scheduleFlush(delay=400){
+    if(state.flushTimer||state.inFlight||state.transport!=='cloud')return;
+    state.flushTimer=setTimeout(()=>{state.flushTimer=null;flushPlayerProgress();},delay);
+}
+async function flushPlayerProgress(){
+    if(state.mode!=='player'||state.transport!=='cloud'||state.inFlight||state.score<=state.committed)return;
+    if(state.status==='finished'||state.status==='closed'||Date.now()>state.endsAt+SYNC_GRACE)return;
+    const token=state.operation, rid=state.roomId, round=state.roundId, ref=playerRef(state.myPlayerId), r=roomRef();
+    const target=state.score, finish=state.finishTime;state.inFlight=true;
+    try{
+        // A monotonic absolute score makes repeated submissions idempotent. A room+round
+        // transaction prevents stale requests from a previous round affecting a new round.
+        const committed=await withTimeout(sdk.runTransaction(db,async t=>{
+            const room=await t.get(r), player=await t.get(ref);
+            if(!room.exists()||!player.exists())throw Error('房間或選手不存在');
+            const info=room.data(), p=player.data(), now=Date.now();
+            if(info.roomId!==rid||info.roundId!==round||p.roomId!==rid||p.roundId!==round||
+               !['countdown','racing'].includes(info.status)||now<info.startsAt||now>info.endsAt+SYNC_GRACE||
+               !info.rosterIds?.includes(ref.id))return null;
+            const next=Math.max(Number(p.progress)||0,target);
+            const patch={progress:Math.min(100,next)};
+            if(next>=100&&!p.finishTime)patch.finishTime=Math.max(1,Math.min(info.endsAt-info.startsAt,finish||now-info.startsAt));
+            t.update(ref,patch);return next;
+        }),4500);
+        if(token!==state.operation||round!==state.roundId)return;
+        if(committed!==null){state.committed=Math.max(state.committed,committed);badge('雲端即時連線','ok');}
+        else{state.committed=state.score;showToast('本局計分已截止，請查看正式結果');}
+    }catch(e){if(token===state.operation&&round===state.roundId){badge('進度待同步・請保持連線','bad',true);console.warn(e);}}
+    finally{
+        if(token===state.operation&&round===state.roundId){state.inFlight=false;if(state.score>state.committed&&Date.now()<=state.endsAt+SYNC_GRACE)scheduleFlush(650);}
+    }
+}
+function triggerPlayerBoost(source){
+    if(state.mode!=='player'||playerPhase()!=='racing'||state.score>=100)return;
+    if(source==='tap'&&!state.allowTap){notice('此局僅限搖晃，點擊不計分');return;}
+    state.score=Math.min(100,state.score+2.1/state.goal*100);state.scoreCount++;
+    if(state.score>=100&&!state.finishTime)state.finishTime=Math.max(1,Date.now()-state.startsAt);
+    $('player-tap-counter').textContent=String(state.scoreCount);
+    setPlayerProgress(state.score);renderPlayerRank();
+    const btn=$('player-shake-btn');btn.classList.add('pressed');setTimeout(()=>btn.classList.remove('pressed'),70);sfx.playGallopTick();
+    if(state.transport==='cloud')scheduleFlush();
+}
+window.handlePlayerPointer=e=>{if(e?.button!==undefined&&e.button!==0)return;if(e?.pointerType)e.preventDefault();triggerPlayerBoost('tap');};
+function motionMessage(s){$('motion-status-pill').textContent=s;}
+function installMotion(){
+    window.removeEventListener('devicemotion',onDeviceMotion);window.addEventListener('devicemotion',onDeviceMotion,{passive:true});
+    $('ios-motion-btn').classList.add('hidden');motionMessage('📲 已啟用搖晃事件，請握穩手機適度搖晃');
+    clearTimeout(motionWatch);motionWatch=setTimeout(()=>{if(!motionSamples&&state.mode==='player'){motionMessage('⚠️ 尚未收到感應資料；請使用手機 Safari / Chrome 的 HTTPS 網頁，檢查感應權限。');if(typeof window.DeviceMotionEvent?.requestPermission==='function')$('ios-motion-btn').classList.remove('hidden');}},3500);
+}
+function setupShakeDetection(){
+    lastAcc=null;lastShakeTime=0;motionSamples=0;stopMotion();
+    if(!window.isSecureContext){$('ios-motion-btn').classList.add('hidden');motionMessage('⚠️ 搖晃感應需要 HTTPS 網頁；請使用公開網址或單機點擊練習。');return;}
+    if(typeof window.DeviceMotionEvent==='undefined'){motionMessage('⚠️ 此裝置不支援搖晃感應。180 秒模式可點擊；電腦可用主持端模擬器。');return;}
+    if(typeof window.DeviceMotionEvent.requestPermission==='function'&&!motionGranted){$('ios-motion-btn').classList.remove('hidden');motionMessage('👆 請點上方按鈕授權 iPhone 動作與方向感應');}
+    else installMotion();
+}
+function requestMotionEarly(){
+    if(typeof window.DeviceMotionEvent?.requestPermission==='function'&&!motionGranted){
+        window.DeviceMotionEvent.requestPermission().then(v=>{motionGranted=v==='granted';if(motionGranted&&state.mode==='player')installMotion();}).catch(()=>{});
+    }
+}
+window.requestMotionPermission=async()=>{
+    if(!window.isSecureContext){notice('手機感應需要 HTTPS 網頁');return;}
+    try{
+        if(typeof window.DeviceMotionEvent?.requestPermission==='function'){
+            motionGranted=(await window.DeviceMotionEvent.requestPermission())==='granted';
+            if(!motionGranted){motionMessage('尚未授權感應；請在瀏覽器設定允許動作感應後再試。');return;}
+        }
+        installMotion();
+    }catch(e){motionMessage('無法開啟感應，請以 Safari / Chrome 開啟 HTTPS 網頁再授權');}
+};
+function onDeviceMotion(e){
+    if(state.mode!=='player')return;
+    const a=e.acceleration, g=e.accelerationIncludingGravity;
+    const valid=v=>v&&['x','y','z'].some(k=>typeof v[k]==='number'&&Number.isFinite(v[k]));
+    let intensity=0;
+    if(valid(a)){intensity=Math.hypot(a.x||0,a.y||0,a.z||0);motionSamples++;}
+    if(valid(g)){
+        const v={x:g.x||0,y:g.y||0,z:g.z||0};
+        if(lastAcc){const diff=Math.hypot(v.x-lastAcc.x,v.y-lastAcc.y,v.z-lastAcc.z);intensity=Math.max(intensity,diff*1.15);}
+        lastAcc=v;motionSamples++;
+    }
+    $('shake-meter-bar').style.width=Math.min(100,Math.round(intensity/16*100))+'%';
+    const now=performance.now();if(intensity>9&&now-lastShakeTime>=100){lastShakeTime=now;triggerPlayerBoost('shake');}
+}
+window.retryConnection=async()=>{
+    if(state.busy||state.ending)return;
+    if(state.transport!=='cloud'||state.mode==='landing'){if(retryAction)retryAction();else badge('選擇遊戲模式');return;}
+    state.busy=true;badge('重新連線中…','wait');
+    try{
+        await initFirebase();
+        if(state.mode==='host'){
+            if(state.status==='finished'&&state.roomData?.status!=='finished'){await finalizeCloud();}
+            else{
+                const snap=await withTimeout(sdk.getDocFromServer(roomRef()));if(!snap.exists()||snap.data().roomId!==state.roomId)throw Error('房間不存在');
+                let info=snap.data();
+                if(state.status==='waiting'&&['preparing','countdown','racing'].includes(info.status)){
+                    await withTimeout(hostRoomPatch({status:'waiting',startsAt:0,endsAt:0,rosterIds:null,prepareId:null}));
+                    info={...info,status:'waiting',startsAt:0,endsAt:0,rosterIds:null};
                 }
+                if(info.status==='waiting'&&['waiting','finished'].includes(state.status)){syncRoomLocal(info);state.status='waiting';state.finalPlayers=null;showHostSubStage('lobby');sfx.startBgm('lobby');}
+                subscribeHost();badge('雲端即時連線','ok');
             }
-        }
+        }else{subscribePlayer();scheduleFlush(0);badge('正在恢復房間監聽…','wait');}
+    }catch(e){cloudFailure(e);}
+    finally{state.busy=false;}
+};
+window.addEventListener('offline',()=>{if(state.transport==='cloud'){badge('網路已中斷・等待重連','bad',true);notice('網路已中斷。本局計時仍會繼續，未同步成績可能無法計入。');}});
+window.addEventListener('online',()=>{if(state.transport==='cloud'){badge('網路恢復・正在重連','wait',true);window.retryConnection();}});
+$('race-goal-select').addEventListener('change',()=>{if(state.mode==='host'&&state.status==='waiting'&&!state.busy)Object.assign(state,roomSettings());});
+$('landing-room-input').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4));
+$('landing-name-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.joinFromLanding();});
+try{$('custom-public-url-input').value=localStorage.getItem('hci-game-public-url')||'';}catch{}
+const roomParam=new URLSearchParams(location.search).get('room');
+if(roomParam&&/^[A-Z0-9]{4}$/i.test(roomParam)){ $('landing-room-input').value=roomParam.toUpperCase();$('auto-room-badge').classList.remove('hidden');showToast('已自動帶入房號 '+roomParam.toUpperCase()+'，請輸入暱稱加入'); }
+badge('選擇遊戲模式');
 
-        let tapCount = 0;
-        let motionGranted = false;
-
-        window.handlePlayerTouch = (e) => {
-            if (e) e.preventDefault();
-            const touches = e.changedTouches ? e.changedTouches.length : 1;
-            for (let i = 0; i < touches; i++) triggerPlayerBoost();
-        };
-
-        window.handlePlayerMouse = () => {
-            triggerPlayerBoost();
-        };
-
-        function triggerPlayerBoost() {
-            sfx.init();
-            if (!screenKeepAwake.active) screenKeepAwake.enable();
-            if (navigator.vibrate) navigator.vibrate(35);
-
-            tapCount++;
-            document.getElementById('player-tap-counter').textContent = tapCount;
-            sfx.playGallopTick();
-
-            const btn = document.getElementById('player-shake-btn');
-            btn.classList.add('pressed');
-            setTimeout(() => btn.classList.remove('pressed'), 70);
-
-            const stepPct = (2.1 / (state.goal || 260)) * 100;
-            state.localProgressBuffer += stepPct;
-
-            if (!state.flushTimer) {
-                state.flushTimer = setTimeout(flushPlayerProgress, 140);
-            }
-        }
-
-        async function flushPlayerProgress() {
-            state.flushTimer = null;
-            const delta = state.localProgressBuffer;
-            state.localProgressBuffer = 0;
-
-            if (delta <= 0 || !state.myPlayerId) return;
-
-            if (useCloudSync && currentUser && state.roomCode) {
-                try {
-                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, state.myPlayerId);
-                    await updateDoc(pRef, { progress: increment(delta) });
-                } catch (err) {
-                    console.warn('同步玩家進度失敗:', err);
-                }
-            }
-        }
-
-        let lastShakeTime = 0;
-        let lastAcc = { x: null, y: null, z: null };
-
-        function setupShakeDetection() {
-            lastAcc = { x: null, y: null, z: null };
-            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-                if (motionGranted) {
-                    window.removeEventListener('devicemotion', onDeviceMotion);
-                    window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
-                    document.getElementById('ios-motion-btn').classList.add('hidden');
-                    document.getElementById('motion-status-pill').textContent = '✅ iPhone 搖一搖感應已自動開啟！快用力搖！';
-                } else {
-                    document.getElementById('ios-motion-btn').classList.remove('hidden');
-                    document.getElementById('motion-status-pill').textContent = '👆 請點上方藍色按鈕開啟 iPhone 搖晃感應！';
-                }
-            } else if ('ondevicemotion' in window || window.DeviceMotionEvent) {
-                window.removeEventListener('devicemotion', onDeviceMotion);
-                window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
-                motionGranted = true;
-                document.getElementById('motion-status-pill').textContent = '📲 搖一搖感應已啟動！用力搖動手機衝刺！';
-            } else {
-                document.getElementById('motion-status-pill').textContent = '⚠️ 此裝置未偵測到搖晃感應器，無法參加搖一搖賽局';
-            }
-        }
-
-        window.requestMotionPermission = async (silent = false) => {
-            try {
-                if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-                    const permission = await DeviceMotionEvent.requestPermission();
-                    if (permission === 'granted') {
-                        window.removeEventListener('devicemotion', onDeviceMotion);
-                        window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
-                        motionGranted = true;
-                        document.getElementById('ios-motion-btn').classList.add('hidden');
-                        document.getElementById('motion-status-pill').textContent = '✅ iPhone 搖一搖感應已開啟！快用力搖！';
-                        showToast('📲 已成功啟用搖一搖感應！');
-                    } else if (!silent) {
-                        showToast('未授權動作感應，請直接雙手狂點下方大按鈕加速！', 'error');
-                    }
-                }
-            } catch (err) {
-                if (!silent) showToast('請點擊上方藍色按鈕以開啟 iPhone 搖一搖感應！');
-            }
-        };
-
-        function onDeviceMotion(event) {
-            const pureAcc = event.acceleration;
-            const gravAcc = event.accelerationIncludingGravity;
-            let shakeIntensity = 0;
-
-            if (pureAcc && (pureAcc.x !== null || pureAcc.y !== null || pureAcc.z !== null)) {
-                shakeIntensity = Math.abs(pureAcc.x || 0) + Math.abs(pureAcc.y || 0) + Math.abs(pureAcc.z || 0);
-            } else if (gravAcc) {
-                const x = gravAcc.x || 0;
-                const y = gravAcc.y || 0;
-                const z = gravAcc.z || 0;
-                if (lastAcc.x !== null) {
-                    shakeIntensity = Math.abs(x - lastAcc.x) + Math.abs(y - lastAcc.y) + Math.abs(z - lastAcc.z);
-                }
-                lastAcc = { x, y, z };
-            }
-
-            const meter = document.getElementById('shake-meter-bar');
-            if (meter) {
-                meter.style.width = `${Math.min(100, Math.round((shakeIntensity / 14) * 100))}%`;
-            }
-
-            const now = Date.now();
-            if (shakeIntensity > 9.5 && (now - lastShakeTime) > 95) {
-                lastShakeTime = now;
-                triggerPlayerBoost();
-            }
-        }
-
-        window.leavePlayerMode = () => {
-            if (state.unsubscribeRoom) state.unsubscribeRoom();
-            if (state.unsubscribePlayers) state.unsubscribePlayers();
-            window.removeEventListener('devicemotion', onDeviceMotion);
-            screenKeepAwake.disable();
-            switchView('landing');
-        };
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[m]);
-        }
-
-        window.addEventListener('DOMContentLoaded', async () => {
-            await initFirebase();
-            const params = new URLSearchParams(window.location.search);
-            const roomParam = params.get('room');
-            if (roomParam) {
-                const cleanCode = roomParam.trim().toUpperCase().slice(0, 4);
-                document.getElementById('landing-room-input').value = cleanCode;
-                document.getElementById('auto-room-badge').classList.remove('hidden');
-                const joinCard = document.getElementById('player-join-card');
-                joinCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                setTimeout(() => {
-                    document.getElementById('landing-name-input').focus();
-                }, 300);
-                showToast(`✨ 已自動帶入房號 ${cleanCode}，請輸入暱稱立即參戰！`);
-            }
-        });
-    </script>
+</script>
 </body>
 </html>
