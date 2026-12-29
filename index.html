@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>華慶羊王爭霸戰｜HCi 年度盛典互動遊戲</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: 尊榮晚宴字體組合 (思源宋體主標 + 思源黑體內文 + Montserrat 精品數字) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+    <script>
+        window.handleQrLoadError = function() {
+            var img = document.getElementById('host-qr-img');
+            var fallback = document.getElementById('host-qr-fallback');
+            if (!img || !img.getAttribute('src')) return;
+            img.classList.add('hidden');
+            if (fallback) fallback.classList.remove('hidden');
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-royal: #4a060b;
+            --bg-card: rgba(74, 10, 16, 0.78);
+            --gold-light: #fff3b0;
+            --gold-main: #f5c542;
+            --gold-deep: #b8860b;
+            --hci-blue: #14238a;
+            --crimson-accent: #e11d48;
+        }
+
+        html, body {
+            overscroll-behavior-y: none;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-royal);
+            color: #f8fafc;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .font-display {
+            font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .font-title-fancy {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+        }
+
+        /* 喜氣皇家紅尾牙舞台背景 + 香檳金聚光燈光暈 */
+        .party-bg {
+            background-color: #5a080f;
+            background-image:
+                radial-gradient(ellipse 85% 55% at 50% -10%, rgba(255, 215, 0, 0.28) 0%, transparent 65%),
+                radial-gradient(circle at 12% 28%, rgba(220, 38, 38, 0.55) 0%, transparent 52%),
+                radial-gradient(circle at 88% 75%, rgba(245, 158, 11, 0.24) 0%, transparent 50%),
+                linear-gradient(180deg, #7a0c16 0%, #52060d 55%, #3a0409 100%);
+        }
+
+        /* 香檳金箔文字質感 */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #fff8d6 0%, #ffd700 35%, #f59e0b 70%, #fff0a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 12px rgba(245, 197, 66, 0.35));
+        }
+
+        /* 琉璃磨砂卡片與香檳金細邊 (深酒紅質感) */
+        .gala-card {
+            background: linear-gradient(160deg, rgba(108, 14, 24, 0.84) 0%, rgba(56, 6, 12, 0.92) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 197, 66, 0.42);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 180, 0.16);
+        }
+
+        .gala-card-accent {
+            background: linear-gradient(160deg, rgba(126, 18, 34, 0.86) 0%, rgba(64, 7, 15, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.48);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 180, 0.18);
+        }
+
+        /* 皇家綠茵草皮賽道 */
+        .race-track-lane {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 100%),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(16, 185, 129, 0.10) 0px,
+                    rgba(16, 185, 129, 0.10) 48px,
+                    rgba(6, 95, 70, 0.16) 48px,
+                    rgba(6, 95, 70, 0.16) 96px
+                );
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .race-track-lane.is-racing {
+            animation: trackScroll 0.7s linear infinite;
+        }
+        @keyframes trackScroll {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 0 0, -96px 0; }
+        }
+
+        /* 終點線黑白方格與金框 */
+        .finish-line {
+            background-image: linear-gradient(45deg, #fff 25%, transparent 25%),
+                              linear-gradient(-45deg, #fff 25%, transparent 25%),
+                              linear-gradient(45deg, transparent 75%, #fff 75%),
+                              linear-gradient(-45deg, transparent 75%, #fff 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #0f172a;
+            border-left: 2px solid #f5c542;
+            border-right: 2px solid #f5c542;
+        }
+
+        /* 奔跑彈跳動畫 */
+        @keyframes horseGallop {
+            0%, 100% { transform: translateY(0) rotate(-3deg) scaleX(-1); }
+            25% { transform: translateY(-7px) rotate(4deg) scaleX(-1); }
+            50% { transform: translateY(-2px) rotate(-2deg) scaleX(-1); }
+            75% { transform: translateY(-8px) rotate(5deg) scaleX(-1); }
+        }
+        .horse-sprite {
+            display: inline-block;
+            transform: scaleX(-1);
+            transition: transform 0.1s;
+        }
+        .horse-galloping {
+            animation: horseGallop 0.3s infinite ease-in-out;
+        }
+
+        /* 塵土粒子動畫 */
+        @keyframes dustPuff {
+            0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; }
+            100% { transform: translate(-30px, -12px) scale(1.7); opacity: 0; }
+        }
+        .dust-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(253, 230, 138, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: dustPuff 0.45s ease-out forwards;
+        }
+
+        /* 手機搖一搖巨無霸按鈕 (尊爵金紅立體質感) */
+        .shake-btn {
+            background: linear-gradient(145deg, #fde047 0%, #f59e0b 48%, #dc2626 100%);
+            box-shadow: 0 12px 0 #7f1d1d, 0 20px 40px rgba(245, 158, 11, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.65);
+            border: 2px solid rgba(254, 240, 138, 0.85);
+            transition: transform 0.05s, box-shadow 0.05s;
+        }
+        .shake-btn:active, .shake-btn.pressed {
+            transform: translateY(9px) scale(0.96);
+            box-shadow: 0 3px 0 #7f1d1d, 0 8px 18px rgba(245, 158, 11, 0.65);
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            100% { transform: scale(1.32); opacity: 0; }
+        }
+        .pulse-ring {
+            animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        @keyframes podiumRise {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .podium-card {
+            animation: podiumRise 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+        ::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.35); border-radius: 99px; }
+    </style>
+</head>
+<body class="party-bg min-h-screen flex flex-col">
+
+    <!-- 頂部尊榮晚宴導覽列 -->
+    <header class="w-full px-4 sm:px-6 py-3 bg-[#45060b]/85 backdrop-blur-xl border-b border-amber-400/30 flex items-center justify-between z-30 sticky top-0 shadow-lg">
+        <div class="flex items-center gap-3.5 cursor-pointer group" onclick="returnToLanding()">
+            <div class="bg-white px-2.5 py-1.5 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.4)] shrink-0 flex items-center justify-center transition-transform group-hover:scale-[1.02]">
+                <svg class="h-8 sm:h-10 w-auto aspect-[620/150] block" viewBox="0 0 620 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="華慶工業 HWA CHING iNDUSTRY LOGO">
+                    <rect x="4" y="4" width="114" height="142" rx="18" stroke="#14238a" stroke-width="2.5" fill="#ffffff"/>
+                    <path d="M23 22 H47 V53 C53 53 56 50 57 43 V28 C57 23 61 22 68 22 H97 V90 H68 C61 90 57 89 57 84 V69 C56 62 53 59 47 59 V90 H23 V22 Z" fill="#14238a"/>
+                    <path d="M4 111 Q17 103 30 111 T56 111 T82 111 T108 111 L118 111 V128 C118 138 110 146 100 146 H22 C12 146 4 138 4 128 Z" fill="#14238a"/>
+                    <text x="61" y="136" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" letter-spacing="3">FOAM</text>
+                    <g transform="translate(148, 0)">
+                        <text x="0" y="96" fill="#1f2e33" font-family="'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-weight="900" font-size="94" letter-spacing="14" textLength="456" lengthAdjust="spacingAndGlyphs">華慶工業</text>
+                        <text x="2" y="139" fill="#1f2e33" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="29" letter-spacing="2.2" textLength="452" lengthAdjust="spacingAndGlyphs">HWA CHING iNDUSTRY</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="h-8 w-[1px] bg-gradient-to-b from-transparent via-amber-400/50 to-transparent hidden md:block"></div>
+            <div>
+                <h1 class="font-title-fancy text-lg sm:text-2xl gold-foil-text leading-tight">
+                    華慶羊王爭霸戰
+                </h1>
+                <p class="font-display text-[10px] sm:text-xs text-amber-200/75 tracking-[0.2em] hidden sm:block">
+                    HCi YEAR-END PARTY SHEEP RACE
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <span id="connection-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                <span id="connection-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="connection-text">連線初始化...</span>
+            </span>
+
+            <button id="toggle-sim-btn" onclick="toggleSimDrawer()" class="hidden px-3.5 py-1.5 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-lg border border-rose-300/40 transition flex items-center gap-1.5">
+                <span>📱</span>
+                <span class="hidden md:inline">模擬手機控制器</span>
+                <span class="md:hidden">模擬搖晃</span>
+            </button>
+
+            <button id="sound-toggle-btn" onclick="toggleMute()" class="p-2 rounded-xl bg-white/5 hover:bg-amber-400/15 border border-amber-400/25 text-amber-300 transition" title="切換音效">
+                <span id="sound-icon" class="text-lg">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 全域提示訊息 Toast -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+    <!-- 視圖 1：首頁模式選擇 -->
+    <main id="view-landing" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
+        <div class="max-w-5xl w-full text-center space-y-6 sm:space-y-8">
+            <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-yellow-400/20 to-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-bold tracking-[0.18em] shadow-md">
+                <span>✨</span>
+                <span>華慶年度尾牙盛會・全場互動巔峰對決</span>
+                <span>✨</span>
+            </div>
+
+            <div class="space-y-3">
+                <h2 class="leading-tight">
+                    <span class="font-title-fancy text-4xl sm:text-6xl md:text-7xl gold-foil-text inline-block tracking-wider">
+                        華慶羊王爭霸戰
+                    </span>
+                </h2>
+                <div class="flex items-center justify-center gap-3 text-slate-300">
+                    <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-transparent to-amber-400/60"></span>
+                    <span class="text-base sm:text-2xl font-bold tracking-[0.2em] text-amber-100/90">
+                        快手爭鋒 限時挑戰賽
+                    </span>
+                    <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-l from-transparent to-amber-400/60"></span>
+                </div>
+            </div>
+
+            <div class="inline-block px-6 sm:px-10 py-3 rounded-2xl bg-gradient-to-r from-[#14238a]/50 via-amber-500/15 to-[#14238a]/50 border border-amber-400/35 shadow-xl">
+                <p class="font-title-fancy text-xl sm:text-3xl text-amber-200 tracking-[0.14em]">
+                    🐑 華慶集團 群羊奔騰創高峰！ 🐑
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto pt-2">
+                <!-- 大螢幕主持端卡片 -->
+                <div class="gala-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-amber-400/70 transition-all duration-300 group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 flex items-center justify-center text-3xl border border-amber-400/40 shadow-inner">
+                                🖥️
+                            </div>
+                            <span class="text-[11px] font-display tracking-widest text-amber-300/75 uppercase">Stage Host</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-amber-200 mb-2.5 tracking-wide">建立大螢幕賽局</h3>
+                        <p class="text-slate-300 text-sm mb-8 leading-relaxed">
+                            適用於舞台大螢幕投影開局，自動產生專屬房號與 QR Code，邀集全場同仁一同爭奪冠軍榮耀！
+                        </p>
+                    </div>
+                    <button onclick="initHostMode()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-[0_10px_25px_rgba(245,197,66,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
+                        <span>🚀</span>
+                        <span>開啟大螢幕主持端</span>
+                    </button>
+                </div>
+
+                <!-- 手機玩家端卡片 -->
+                <div id="player-join-card" class="gala-card-accent rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-left hover:border-rose-400/75 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/25 to-pink-600/10 flex items-center justify-center text-3xl border border-rose-400/40 shadow-inner">
+                                🐑
+                            </div>
+                            <span id="auto-room-badge" class="hidden px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">
+                                ✨ 已自動帶入房號
+                            </span>
+                            <span class="text-[11px] font-display tracking-widest text-rose-300/75 uppercase">Player Pass</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-rose-300 mb-2 tracking-wide">手機玩家參賽入口</h3>
+                        <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                            輸入大螢幕上的 4 碼房號與您的霸氣暱稱，快手爭鋒駕馭神羊衝刺奪冠！
+                        </p>
+                        <div class="space-y-3.5 mb-6">
+                            <div>
+                                <label class="text-xs font-bold text-amber-200/80 ml-1 tracking-wider">4 碼房間號碼</label>
+                                <input id="landing-room-input" type="text" maxlength="4" placeholder="A8K2"
+                                    class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-950/70 border border-amber-400/30 text-amber-300 placeholder-slate-500 font-display text-2xl text-center tracking-[0.25em] uppercase focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-amber-200/80 ml-1 tracking-wider">您的參賽暱稱</label>
+                                <input id="landing-name-input" type="text" maxlength="10" placeholder="例如：業務部戰神"
+                                    class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-950/70 border border-rose-400/30 text-white placeholder-slate-500 font-bold text-lg text-center focus:outline-none focus:border-rose-400 transition">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="joinFromLanding()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-600 to-rose-600 hover:brightness-110 text-white font-black text-lg shadow-[0_10px_25px_rgba(225,29,72,0.35)] transition transform active:scale-95 flex items-center justify-center gap-2">
+                        <span>🐑</span>
+                        <span>立即加入戰局</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 視圖 2：大螢幕主持端 -->
+    <section id="view-host" class="hidden flex-1 flex flex-col p-3 sm:p-6 max-w-7xl w-full mx-auto gap-5">
+        <!-- 階段 A：大廳等待室 -->
+        <div id="host-lobby" class="flex-1 flex flex-col lg:flex-row gap-6 items-stretch">
+            <div class="lg:w-1/3 gala-card rounded-3xl p-6 flex flex-col items-center justify-between text-center">
+                <div class="w-full">
+                    <span class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-xs font-bold tracking-wider">
+                        掃描 QR Code 或輸入房號
+                    </span>
+                    <h2 class="font-title-fancy text-2xl sm:text-3xl mt-2.5 gold-foil-text">加入華慶羊王爭霸戰</h2>
+                </div>
+
+                <div class="w-full bg-slate-950/75 rounded-2xl p-4 my-3 border border-amber-400/45 shadow-inner">
+                    <p class="text-[11px] font-display text-amber-200/80 font-bold tracking-[0.25em]">ROOM CODE</p>
+                    <div class="flex items-center justify-center gap-3 mt-1">
+                        <span id="host-room-code" class="font-display text-5xl sm:text-6xl tracking-[0.15em] gold-foil-text">----</span>
+                    </div>
+                </div>
+
+                <div class="my-2 p-3.5 bg-white rounded-2xl shadow-[0_12px_30px_rgba(0,0,0,0.5)] border-2 border-amber-300/60 flex flex-col items-center justify-center min-w-[200px] min-h-[200px]">
+                    <img id="host-qr-img" alt="掃描加入賽局 QR Code" class="w-44 h-44 object-contain rounded-lg" onerror="window.handleQrLoadError && window.handleQrLoadError()">
+                    <div id="host-qr-fallback" class="hidden text-slate-900 p-3 text-center">
+                        <p class="text-xs font-bold text-slate-500">請直接輸入房號加入</p>
+                        <p id="fallback-code-text" class="font-display text-4xl text-[#14238a] mt-1">----</p>
+                    </div>
+                </div>
+
+                <div class="w-full space-y-2.5 mt-2 text-left">
+                    <div id="sandbox-warning-box" class="bg-amber-500/10 border border-amber-400/40 rounded-xl p-2.5 text-[11px] text-amber-200 leading-relaxed">
+                        <div class="font-black text-amber-300 flex items-center justify-between">
+                            <span>⚠️ 目前處於預覽沙盒環境</span>
+                            <button onclick="downloadStandaloneHtml()" class="underline text-cyan-300 hover:text-white font-bold">
+                                ⬇️ 下載網頁檔
+                            </button>
+                        </div>
+                        <p class="mt-1 opacity-90">預覽網址僅限本機瀏覽，手機直接掃描會顯示 404。若要讓全場手機掃碼連線，請先點擊「下載網頁檔」上傳至免費空間，再於下方貼上公開網址：</p>
+                        <div class="flex items-center gap-1 mt-1.5">
+                            <input id="custom-public-url-input" type="url" placeholder="貼上公開網址 (例: https://xxx.netlify.app)"
+                                class="flex-1 bg-slate-950/70 border border-white/20 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                            <button onclick="applyCustomPublicUrl()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] whitespace-nowrap">
+                                更新 QR
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-slate-950/60 p-1.5 rounded-xl border border-white/10">
+                        <input id="host-share-url" type="text" readonly class="flex-1 bg-transparent text-[11px] text-slate-300 px-2 focus:outline-none truncate" value="">
+                        <button onclick="copyJoinUrl()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black whitespace-nowrap transition active:scale-95">
+                            📋 複製連結
+                        </button>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-white/10 space-y-2 text-center">
+                        <p class="text-xs text-amber-200/80 font-bold">🛠️ 舞台暖場 / 單機測試工具</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addSimulatedBots(4)" class="py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold transition">
+                                🤖 +4 位 AI 機器人
+                            </button>
+                            <button onclick="toggleSimDrawer()" class="py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold transition">
+                                📱 開啟模擬控制器
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-2/3 gala-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-amber-400/20">
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-xl sm:text-2xl font-black text-white tracking-wide">參賽選手名單</h3>
+                            <span id="lobby-player-count" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white font-black text-sm shadow">
+                                0 人已就緒
+                            </span>
+                        </div>
+                        <button onclick="clearAllPlayers()" class="text-xs text-slate-400 hover:text-rose-400 underline transition">
+                            清空名單
+                        </button>
+                    </div>
+
+                    <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 py-5 max-h-[420px] overflow-y-auto">
+                    </div>
+                </div>
+
+                <div class="pt-5 border-t border-amber-400/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-sm text-slate-200">
+                        <label class="font-bold text-amber-200">挑戰時間與模式：</label>
+                        <select id="race-goal-select" class="bg-slate-950/80 border border-amber-400/40 rounded-xl px-3.5 py-2.5 text-amber-300 font-bold focus:outline-none">
+                            <option value="30">30 秒極速賽（僅限搖晃）</option>
+                            <option value="45" selected>45 秒標準賽（僅限搖晃）</option>
+                            <option value="65">65 秒耐力賽（僅限搖晃）</option>
+                            <option value="90">90 秒馬拉松（僅限搖晃）</option>
+                            <option value="180">🏆 180 秒世紀爭霸（可按＋可搖）</option>
+                        </select>
+                    </div>
+
+                    <button onclick="startCountdown()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:brightness-105 text-slate-950 font-black text-xl shadow-[0_10px_25px_rgba(16,185,129,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
+                        <span>🏁</span>
+                        <span>全員就位・開始比賽！</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 階段 B：進行中 -->
+        <div id="host-race-arena" class="hidden flex-1 flex flex-col gap-4">
+            <div class="gala-card rounded-2xl p-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                    <div class="bg-slate-950/80 px-4 py-1.5 rounded-xl border border-amber-400/35">
+                        <span class="text-[10px] font-display text-amber-200/75 block tracking-widest">ROOM</span>
+                        <span id="race-room-badge" class="font-display text-2xl text-amber-300">----</span>
+                    </div>
+                    <div>
+                        <div class="text-xs text-rose-400 font-bold tracking-wider">🔥 目前領先羊王</div>
+                        <div id="live-leader-text" class="text-lg sm:text-2xl font-black text-white">準備起跑...</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5">
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block">剩餘倒數時間</span>
+                        <span id="race-timer-text" class="font-display text-2xl sm:text-3xl text-amber-300">45.0s</span>
+                    </div>
+                    <button onclick="forceFinishRace()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold transition">
+                        提前結束
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex-1 bg-[#2a0407] rounded-3xl border-2 border-amber-400/40 overflow-hidden flex flex-col justify-center min-h-[430px] shadow-[0_25px_60px_rgba(0,0,0,0.75)]">
+                <div class="absolute left-12 sm:left-16 top-0 bottom-0 w-1 bg-amber-300/45 z-10 flex flex-col justify-between py-2">
+                    <span class="font-display text-[10px] text-amber-200/80 -ml-3.5 bg-slate-950/80 px-1 rounded">START</span>
+                </div>
+
+                <div class="absolute right-8 sm:right-14 top-0 bottom-0 w-4 finish-line z-10 shadow-[0_0_25px_rgba(245,197,66,0.65)]">
+                    <div class="bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 font-display font-black text-[10px] px-1.5 py-0.5 rounded -ml-2.5 mt-2 text-center shadow">
+                        GOAL
+                    </div>
+                </div>
+
+                <div id="race-tracks-container" class="w-full flex flex-col divide-y divide-white/10 z-20 py-2">
+                </div>
+
+                <div id="countdown-overlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-md z-40 flex items-center justify-center">
+                    <div id="countdown-number" class="font-display text-8xl sm:text-9xl gold-foil-text transform scale-100 transition-all">
+                        3
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 階段 C：榮耀頒獎台 -->
+        <div id="host-podium" class="hidden flex-1 flex flex-col items-center justify-center gala-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 font-bold text-sm mb-3 tracking-wider">
+                <span>🏆</span>
+                <span>FINAL RESULTS・榮耀時刻</span>
+                <span>🏆</span>
+            </div>
+            <h2 class="font-title-fancy text-3xl sm:text-5xl gold-foil-text mb-8">
+                華慶羊王爭霸戰榮耀榜
+            </h2>
+
+            <div id="podium-top3-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full max-w-4xl items-end mb-8">
+            </div>
+
+            <div id="podium-others-container" class="w-full max-w-2xl bg-slate-950/50 border border-white/10 rounded-2xl p-4 mb-6 max-h-40 overflow-y-auto text-left">
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="resetToLobby()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-xl transition active:scale-95">
+                    🔄 再來一局（保留玩家）
+                </button>
+                <button onclick="returnToLanding()" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-white/15 transition">
+                    返回首頁
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 視圖 3：手機玩家端 -->
+    <section id="view-player" class="hidden flex-1 flex flex-col justify-between p-4 max-w-md w-full mx-auto">
+        <div id="player-header-card" class="gala-card rounded-2xl p-4 border-2 border-amber-400/50 flex items-center justify-between shadow-lg">
+            <div class="flex items-center gap-3">
+                <div id="player-avatar-badge" class="w-14 h-14 rounded-2xl bg-amber-400/15 border-2 border-amber-400 flex items-center justify-center text-3xl shadow-md">
+                    🐑
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="player-display-name" class="font-black text-xl text-white">玩家</span>
+                        <span id="player-room-tag" class="text-xs px-2 py-0.5 rounded bg-[#14238a] text-amber-300 font-display tracking-wider border border-amber-400/30">#----</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span id="player-horse-title" class="text-xs font-bold text-amber-300">黃金領頭羊</span>
+                        <span class="text-white/25">|</span>
+                        <span id="player-lane-tag" class="text-xs font-bold text-sky-300">第 1 跑道</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="text-[10px] text-slate-400 block">目前名次</span>
+                <span id="player-rank-display" class="font-display text-3xl gold-foil-text">-</span>
+            </div>
+        </div>
+
+        <div id="player-status-banner" class="my-2.5 bg-slate-900/80 border border-amber-400/25 rounded-2xl px-4 py-2.5 text-center shadow">
+            <p id="player-status-text" class="text-sm text-emerald-300 font-black">✅ 準備好了！等待主持人開跑...</p>
+        </div>
+
+        <div class="mb-2 bg-slate-950/65 rounded-2xl p-3 border border-white/10">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-300">即時衝刺進度</span>
+                <span id="player-progress-pct" class="text-amber-300 font-display text-sm">0%</span>
+            </div>
+            <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden p-0.5">
+                <div id="player-progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-yellow-300 rounded-full transition-all duration-150" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div id="player-active-arena" class="flex-1 flex flex-col items-center justify-center my-1 relative">
+            <button id="ios-motion-btn" onclick="requestMotionPermission()" class="hidden mb-3 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 hover:brightness-110 text-slate-950 font-black text-base shadow-lg animate-bounce flex items-center justify-center gap-2">
+                <span>📳</span>
+                <span>點擊開啟手機搖一搖感應</span>
+            </button>
+
+            <div id="motion-status-pill" class="mb-3 px-3.5 py-1 rounded-full bg-white/10 border border-white/10 text-xs text-amber-100 font-bold text-center">
+                💡 請用力搖晃手機加速！（30/45秒純搖晃模式）
+            </div>
+
+            <div class="relative w-full flex-1 min-h-[240px] max-h-[340px] flex items-center justify-center">
+                <div class="absolute inset-4 rounded-3xl bg-amber-400/20 pulse-ring pointer-events-none"></div>
+                <div id="player-shake-btn" ontouchstart="handlePlayerTouch(event)" onmousedown="handlePlayerMouse(event)"
+                    class="shake-btn relative w-full h-full rounded-3xl flex flex-col items-center justify-center text-slate-950 select-none z-10 p-4">
+                    <span class="text-6xl sm:text-7xl mb-2 drop-shadow">🔥🐑🔥</span>
+                    <span id="player-btn-main-text" class="text-3xl sm:text-4xl font-black tracking-wider text-center leading-tight">
+                        用力搖晃手機衝刺！
+                    </span>
+                    <span id="player-btn-sub-text" class="text-xs sm:text-sm font-extrabold bg-slate-950/35 text-amber-100 px-4 py-1 rounded-full mt-3">
+                        純搖一搖模式・點擊無效
+                    </span>
+                </div>
+            </div>
+
+            <div class="mt-3 w-full flex flex-col items-center gap-1.5">
+                <div class="w-48 h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div id="shake-meter-bar" class="h-full bg-gradient-to-r from-amber-300 to-rose-500 transition-all duration-75" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-xs text-slate-300 font-bold">累計加速爆發：</span>
+                    <span id="player-tap-counter" class="font-display text-2xl text-amber-300">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="player-finish-arena" class="hidden flex-1 flex flex-col items-center justify-center gala-card rounded-3xl p-6 text-center my-2">
+            <div id="player-finish-medal" class="text-7xl mb-2 animate-bounce">🏆</div>
+            <h3 class="text-2xl font-black text-amber-300 mb-1">衝線完賽！</h3>
+            <p class="text-sm text-slate-300 mb-4">您的最終榮耀名次</p>
+            <div id="player-final-rank" class="font-display text-6xl gold-foil-text mb-4">#1</div>
+            <p class="text-xs text-amber-200 font-bold bg-slate-950/60 border border-amber-400/25 px-4 py-2 rounded-xl">
+                請抬頭看大螢幕頒獎台！等待主持人開啟下一局
+            </p>
+        </div>
+
+        <div class="text-center pt-1">
+            <button onclick="leavePlayerMode()" class="text-xs text-slate-400 hover:text-white underline py-2">
+                離開目前賽局
+            </button>
+        </div>
+    </section>
+
+    <!-- 側邊模擬手機控制器抽屜 -->
+    <aside id="sim-drawer" class="fixed bottom-4 right-4 z-40 w-80 gala-card-accent rounded-3xl p-4 shadow-2xl transition-all duration-300 translate-y-[120%] opacity-0 pointer-events-none">
+        <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/15">
+            <div class="flex items-center gap-2">
+                <span class="text-lg">📱</span>
+                <span class="font-black text-sm text-rose-300">本機模擬控制器</span>
+            </div>
+            <button onclick="toggleSimDrawer()" class="text-slate-300 hover:text-white text-sm font-bold px-2">✕</button>
+        </div>
+
+        <div id="sim-join-box" class="space-y-2">
+            <p class="text-xs text-slate-300">在電腦上直接模擬一隻手機加入大螢幕賽局：</p>
+            <div class="flex gap-2">
+                <input id="sim-name-input" type="text" value="我自己(測試)" maxlength="10" class="flex-1 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/20 text-xs text-white font-bold">
+                <button onclick="joinSimPlayer()" class="px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-black">
+                    加入
+                </button>
+            </div>
+        </div>
+
+        <div id="sim-control-box" class="hidden flex flex-col items-center py-2">
+            <div class="w-full flex justify-between text-xs mb-2">
+                <span id="sim-player-label" class="font-bold text-amber-300">🐑 我自己</span>
+                <span id="sim-player-pct" class="font-display font-bold text-sky-300">0%</span>
+            </div>
+            <button onpointerdown="handleSimTap()" class="shake-btn w-full py-5 rounded-2xl flex flex-col items-center justify-center text-slate-950 font-black active:scale-95">
+                <span class="text-2xl">⚡ 狂點模擬搖一搖！</span>
+                <span class="text-[11px] text-amber-100 bg-slate-950/40 px-2.5 py-0.5 rounded-full mt-1">也可按鍵盤 [空白鍵 Space] 連發</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 核心邏輯與 Firebase 雲端即時同步 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const CUSTOM_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyD6M93uSE-vdBYm8JPcF-XVy63esYi1w_4",
+            authDomain: "hci-game-b8b29.firebaseapp.com",
+            projectId: "hci-game-b8b29",
+            storageBucket: "hci-game-b8b29.firebasestorage.app",
+            messagingSenderId: "712651636339",
+            appId: "1:712651636339:web:62865c0d4b4aced8573406"
+        };
+
+        const sfx = {
+            ctx: null,
+            muted: false,
+            bgmTimer: null,
+            bgmMode: 'none',
+            bgmStep: 0,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playTone(freq, type = 'sine', duration = 0.12, vol = 0.25) {
+                if (this.muted || !this.ctx || !freq) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            },
+            startBgm(mode = 'lobby') {
+                this.init();
+                if (this.bgmMode === mode && this.bgmTimer) return;
+                this.stopBgm();
+                this.bgmMode = mode;
+                this.bgmStep = 0;
+
+                const lobbyNotes = [523.25, 0, 659.25, 0, 783.99, 659.25, 587.33, 0, 659.25, 0, 523.25, 0, 392.00, 0, 440.00, 493.88];
+                const lobbyBass  = [130.81, 0, 196.00, 0, 164.81, 0, 196.00, 0, 146.83, 0, 196.00, 0, 130.81, 0, 196.00, 0];
+
+                const raceNotes  = [
+                    392.00, 392.00, 523.25, 523.25, 659.25, 523.25, 587.33, 659.25,
+                    523.25, 392.00, 523.25, 659.25, 783.99, 0,      659.25, 523.25,
+                    587.33, 587.33, 698.46, 698.46, 880.00, 698.46, 659.25, 587.33,
+                    523.25, 659.25, 587.33, 493.88, 523.25, 0,      392.00, 0
+                ];
+                const raceBass   = [
+                    130.81, 196.00, 130.81, 196.00, 130.81, 196.00, 130.81, 196.00,
+                    130.81, 196.00, 130.81, 196.00, 130.81, 196.00, 130.81, 196.00,
+                    146.83, 220.00, 146.83, 220.00, 146.83, 220.00, 146.83, 220.00,
+                    196.00, 246.94, 196.00, 246.94, 130.81, 196.00, 130.81, 0
+                ];
+
+                const intervalMs = mode === 'racing' ? 145 : 240;
+
+                this.bgmTimer = setInterval(() => {
+                    if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+                    if (this.bgmMode === 'racing') {
+                        const idx = this.bgmStep % raceNotes.length;
+                        if (raceNotes[idx]) this.playTone(raceNotes[idx], 'square', 0.13, 0.09);
+                        if (raceBass[idx])  this.playTone(raceBass[idx], 'triangle', 0.14, 0.14);
+                    } else if (this.bgmMode === 'lobby') {
+                        const idx = this.bgmStep % lobbyNotes.length;
+                        if (lobbyNotes[idx]) this.playTone(lobbyNotes[idx], 'sine', 0.22, 0.09);
+                        if (lobbyBass[idx])  this.playTone(lobbyBass[idx], 'triangle', 0.22, 0.11);
+                    }
+                    this.bgmStep++;
+                }, intervalMs);
+            },
+            stopBgm() {
+                if (this.bgmTimer) {
+                    clearInterval(this.bgmTimer);
+                    this.bgmTimer = null;
+                }
+                this.bgmMode = 'none';
+            },
+            playJoinPop() {
+                this.init();
+                this.playTone(523.25, 'triangle', 0.12, 0.25);
+                setTimeout(() => this.playTone(783.99, 'triangle', 0.16, 0.25), 80);
+            },
+            playCountdownBeep(isGo) {
+                this.init();
+                if (isGo) {
+                    this.playTone(880, 'square', 0.35, 0.3);
+                    setTimeout(() => this.playTone(1174.66, 'square', 0.45, 0.3), 100);
+                } else {
+                    this.playTone(440, 'sine', 0.22, 0.28);
+                }
+            },
+            playGallopTick() {
+                this.init();
+                const pitch = 140 + Math.random() * 90;
+                this.playTone(pitch, 'triangle', 0.06, 0.18);
+            },
+            playVictoryFanfare() {
+                this.init();
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => this.playTone(n, 'triangle', 0.25, 0.32), idx * 140);
+                });
+            }
+        };
+
+        const screenKeepAwake = {
+            wakeLock: null,
+            active: false,
+            fallbackVideo: null,
+            async enable() {
+                this.active = true;
+                if ('wakeLock' in navigator) {
+                    try {
+                        if (!this.wakeLock) {
+                            this.wakeLock = await navigator.wakeLock.request('screen');
+                            this.wakeLock.addEventListener('release', () => { this.wakeLock = null; });
+                        }
+                    } catch (err) {}
+                }
+                try {
+                    if (!this.fallbackVideo) {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 16;
+                        canvas.height = 16;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#4a060b';
+                        ctx.fillRect(0, 0, 16, 16);
+                        if (canvas.captureStream) {
+                            const stream = canvas.captureStream(1);
+                            const video = document.createElement('video');
+                            video.setAttribute('playsinline', '');
+                            video.setAttribute('muted', '');
+                            video.muted = true;
+                            video.loop = true;
+                            video.srcObject = stream;
+                            video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;';
+                            document.body.appendChild(video);
+                            this.fallbackVideo = video;
+                        }
+                    }
+                    if (this.fallbackVideo && this.fallbackVideo.paused) {
+                        await this.fallbackVideo.play().catch(() => {});
+                    }
+                } catch (e) {}
+            },
+            async disable() {
+                this.active = false;
+                if (this.wakeLock) {
+                    try { await this.wakeLock.release(); } catch (e) {}
+                    this.wakeLock = null;
+                }
+                if (this.fallbackVideo && !this.fallbackVideo.paused) {
+                    this.fallbackVideo.pause();
+                }
+            }
+        };
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && screenKeepAwake.active) {
+                screenKeepAwake.enable();
+            }
+        });
+
+        window.toggleMute = () => {
+            sfx.muted = !sfx.muted;
+            if (!sfx.muted) sfx.init();
+            document.getElementById('sound-icon').textContent = sfx.muted ? '🔇' : '🔊';
+            showToast(sfx.muted ? '🔇 背景音樂與音效已靜音' : '🔊 背景音樂與音效已開啟');
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useCloudSync = false;
+        let appId = 'party-horse-race-v1';
+
+        const HORSE_STYLES = [
+            { title: '黃金領頭羊', color: '#f5c542', emoji: '🐑', bg: 'bg-amber-500/15', border: 'border-amber-400/40' },
+            { title: '烈焰大角羊', color: '#fb7185', emoji: '🐏', bg: 'bg-rose-500/15', border: 'border-rose-400/40' },
+            { title: '閃電飛天羊', color: '#38bdf8', emoji: '🐑', bg: 'bg-sky-500/15', border: 'border-sky-400/40' },
+            { title: '紫電霸王羊', color: '#c084fc', emoji: '🐏', bg: 'bg-purple-500/15', border: 'border-purple-400/40' },
+            { title: '翡翠神力羊', color: '#34d399', emoji: '🐑', bg: 'bg-emerald-500/15', border: 'border-emerald-400/40' },
+            { title: '烈日金毛羊', color: '#fb923c', emoji: '🐏', bg: 'bg-orange-500/15', border: 'border-orange-400/40' }
+        ];
+
+        const BOT_NAMES = ['業務部戰神', '財務小天后', '工程師阿宅', '行銷創意王', '人資甜心', '董事長特助', '全場最速羊', '尾牙大獎得主'];
+
+        const state = {
+            mode: 'landing',
+            roomCode: '',
+            status: 'waiting',
+            durationSec: 45,
+            allowTap: false,
+            goal: 320,
+            players: {},
+            myPlayerId: null,
+            simPlayerId: null,
+            raceStartTime: 0,
+            botInterval: null,
+            timerInterval: null,
+            unsubscribeRoom: null,
+            unsubscribePlayers: null,
+            localProgressBuffer: 0,
+            flushTimer: null
+        };
+
+        async function initFirebase() {
+            if (useCloudSync && currentUser) return true;
+            const badge = document.getElementById('connection-badge');
+            const dot = document.getElementById('connection-dot');
+            const text = document.getElementById('connection-text');
+
+            try {
+                let config = CUSTOM_FIREBASE_CONFIG;
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    config = JSON.parse(__firebase_config);
+                }
+                if (typeof __app_id !== 'undefined' && __app_id) {
+                    appId = __app_id;
+                }
+
+                if (!config || !config.apiKey || config.apiKey.includes('PASTE_')) {
+                    throw new Error('尚未設定 Firebase 金鑰');
+                }
+
+                if (!auth || !db) {
+                    const app = initializeApp(config);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+                }
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                useCloudSync = true;
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                text.textContent = '雲端多人即時連線中';
+                return true;
+            } catch (err) {
+                console.warn('切換為本機展示模式:', err);
+                useCloudSync = false;
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                text.textContent = '本機單機展示模式';
+                return false;
+            }
+        }
+
+        function switchView(viewName) {
+            state.mode = viewName;
+            ['view-landing', 'view-host', 'view-player'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            const simBtn = document.getElementById('toggle-sim-btn');
+            if (viewName === 'host') {
+                simBtn.classList.remove('hidden');
+            } else {
+                simBtn.classList.add('hidden');
+                closeSimDrawer();
+            }
+        }
+
+        window.returnToLanding = () => {
+            cleanupTimers();
+            sfx.stopBgm();
+            if (state.unsubscribeRoom) state.unsubscribeRoom();
+            if (state.unsubscribePlayers) state.unsubscribePlayers();
+            screenKeepAwake.disable();
+            switchView('landing');
+        };
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-600/95 border-rose-300 text-white'
+                : 'bg-slate-900/95 border-amber-400/60 text-amber-200';
+            el.className = `px-4 py-2.5 rounded-2xl border ${colors} text-xs sm:text-sm font-bold shadow-2xl text-center backdrop-blur-md transition-all duration-300`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-10px)';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        function getCleanShareUrl(code) {
+            const customInput = document.getElementById('custom-public-url-input');
+            const customVal = customInput ? customInput.value.trim() : '';
+            let baseUrl = '';
+
+            if (customVal && /^https?:\/\//i.test(customVal)) {
+                baseUrl = customVal.split('?')[0].split('#')[0];
+            } else {
+                const loc = window.location;
+                const isSandbox = loc.protocol === 'blob:' || loc.protocol === 'about:' || loc.href.includes('scf.usercontent.goog');
+                if (!isSandbox && loc.origin && loc.origin !== 'null') {
+                    baseUrl = `${loc.origin}${loc.pathname}`;
+                } else {
+                    baseUrl = 'https://your-party-race.netlify.app/';
+                }
+            }
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            return `${baseUrl}${sep}room=${encodeURIComponent(code)}`;
+        }
+
+        function updateHostQrDisplay(code) {
+            const shareUrl = getCleanShareUrl(code);
+            document.getElementById('host-share-url').value = shareUrl;
+
+            const isSandbox = window.location.href.includes('scf.usercontent.goog') || window.location.protocol === 'blob:';
+            const warnBox = document.getElementById('sandbox-warning-box');
+            if (warnBox) {
+                if (isSandbox) warnBox.classList.remove('hidden');
+                else warnBox.classList.add('hidden');
+            }
+
+            const qrImg = document.getElementById('host-qr-img');
+            const qrFallback = document.getElementById('host-qr-fallback');
+            if (qrFallback) qrFallback.classList.add('hidden');
+            if (qrImg) {
+                qrImg.classList.remove('hidden');
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(shareUrl)}`;
+            }
+        }
+
+        window.applyCustomPublicUrl = () => {
+            const val = document.getElementById('custom-public-url-input').value.trim();
+            if (!val || !/^https?:\/\//i.test(val)) {
+                showToast('請輸入以 https:// 開頭的完整公開網址！', 'error');
+                return;
+            }
+            updateHostQrDisplay(state.roomCode);
+            showToast('✅ 已更新 QR Code 公開連線網址！');
+        };
+
+        window.downloadStandaloneHtml = () => {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('⬇️ 已下載 index.html！請放進資料夾拖入 Netlify 上線');
+            } catch (e) {
+                showToast('下載失敗，請直接全選複製右側程式碼儲存為 index.html', 'error');
+            }
+        };
+
+        // 大螢幕主持端邏輯
+        window.initHostMode = async () => {
+            sfx.init();
+            sfx.startBgm('lobby');
+            screenKeepAwake.enable();
+            const code = generateRoomCode();
+            state.roomCode = code;
+            state.status = 'waiting';
+            state.players = {};
+            state.durationSec = parseInt(document.getElementById('race-goal-select').value, 10) || 45;
+            state.allowTap = state.durationSec >= 180;
+            state.goal = Math.round(state.durationSec * 7.2);
+
+            document.getElementById('host-room-code').textContent = code;
+            document.getElementById('race-room-badge').textContent = code;
+            document.getElementById('fallback-code-text').textContent = code;
+            document.getElementById('race-timer-text').textContent = `${state.durationSec.toFixed(1)}s`;
+
+            updateHostQrDisplay(code);
+            switchView('host');
+            showHostSubStage('lobby');
+            renderLobbyPlayers();
+
+            await initFirebase();
+            if (useCloudSync && currentUser) {
+                try {
+                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+                    await setDoc(roomRef, {
+                        roomCode: code,
+                        status: 'waiting',
+                        durationSec: state.durationSec,
+                        allowTap: state.allowTap,
+                        goal: state.goal,
+                        createdAt: Date.now()
+                    });
+                    subscribeRoomAsHost(code);
+                    showToast(`✅ 雲端房間 ${code} 已建立！請掃碼或輸入房號加入`);
+                } catch (err) {
+                    console.warn('建立雲端房間失敗:', err);
+                    showToast(`❌ 雲端房間建立失敗：${err.message || err.code}`, 'error');
+                }
+            } else {
+                showToast(`⚠️ 目前為本機模式（手機無法連線）`, 'error');
+            }
+        };
+
+        function subscribeRoomAsHost(code) {
+            if (!useCloudSync || !currentUser) return;
+            const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${code}_players`);
+            state.unsubscribePlayers = onSnapshot(playersCol, (snapshot) => {
+                let hasNew = false;
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === 'added') hasNew = true;
+                });
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    state.players[docSnap.id] = data;
+                });
+                const currentIds = new Set(snapshot.docs.map(d => d.id));
+                Object.keys(state.players).forEach(id => {
+                    if (!currentIds.has(id)) delete state.players[id];
+                });
+
+                if (hasNew && state.status === 'waiting') {
+                    sfx.playJoinPop();
+                }
+
+                if (state.status === 'waiting') {
+                    renderLobbyPlayers();
+                } else if (state.status === 'racing') {
+                    updateRaceVisuals();
+                }
+            }, (err) => console.error('監聽玩家失敗:', err));
+        }
+
+        function showHostSubStage(stage) {
+            ['host-lobby', 'host-race-arena', 'host-podium'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            if (stage === 'lobby') document.getElementById('host-lobby').classList.remove('hidden');
+            if (stage === 'racing') document.getElementById('host-race-arena').classList.remove('hidden');
+            if (stage === 'podium') document.getElementById('host-podium').classList.remove('hidden');
+        }
+
+        window.copyJoinUrl = () => {
+            const urlInput = document.getElementById('host-share-url');
+            urlInput.select();
+            urlInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast(`📋 已複製連結！房號：${state.roomCode}`);
+        };
+
+        window.addSimulatedBots = async (count = 4) => {
+            sfx.playJoinPop();
+            const existingNames = new Set(Object.values(state.players).map(p => p.name));
+            let added = 0;
+
+            for (let i = 0; i < count; i++) {
+                const availableNames = BOT_NAMES.filter(n => !existingNames.has(n));
+                const name = availableNames.length > 0
+                    ? availableNames[Math.floor(Math.random() * availableNames.length)]
+                    : `黑羊選手#${Object.keys(state.players).length + 1}`;
+                existingNames.add(name);
+
+                const botId = `bot_${Date.now()}_${i}`;
+                const styleIndex = Object.keys(state.players).length % HORSE_STYLES.length;
+                const style = HORSE_STYLES[styleIndex];
+                const botData = {
+                    id: botId,
+                    name,
+                    progress: 0,
+                    horseColor: style.color,
+                    horseEmoji: style.emoji,
+                    styleIndex,
+                    isBot: true,
+                    finishTime: null
+                };
+
+                state.players[botId] = botData;
+                if (useCloudSync && currentUser) {
+                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, botId);
+                    await setDoc(pRef, botData).catch(() => {});
+                }
+                added++;
+            }
+            renderLobbyPlayers();
+            showToast(`🤖 已加入 ${added} 位 AI 機器人選手！`);
+        };
+
+        window.clearAllPlayers = async () => {
+            const ids = Object.keys(state.players);
+            state.players = {};
+            state.simPlayerId = null;
+            document.getElementById('sim-join-box').classList.remove('hidden');
+            document.getElementById('sim-control-box').classList.add('hidden');
+            renderLobbyPlayers();
+
+            if (useCloudSync && currentUser) {
+                for (const id of ids) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, id)).catch(() => {});
+                }
+            }
+            showToast('已清空參賽名單');
+        };
+
+        window.removePlayer = async (playerId) => {
+            const p = state.players[playerId];
+            if (!p) return;
+            const removedName = p.name;
+
+            delete state.players[playerId];
+            if (state.simPlayerId === playerId) {
+                state.simPlayerId = null;
+                document.getElementById('sim-join-box').classList.remove('hidden');
+                document.getElementById('sim-control-box').classList.add('hidden');
+            }
+            renderLobbyPlayers();
+
+            if (useCloudSync && currentUser) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, playerId));
+                } catch (err) {
+                    console.warn('移除玩家雲端資料失敗:', err);
+                }
+            }
+            showToast(`已移除選手「${removedName}」`);
+        };
+
+        function renderLobbyPlayers() {
+            const list = Object.values(state.players);
+            document.getElementById('lobby-player-count').textContent = `${list.length} 人已就緒`;
+            const grid = document.getElementById('lobby-players-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-slate-300/80 space-y-2">
+                        <div class="text-4xl">🐑💨</div>
+                        <p class="font-bold">等待玩家掃碼或輸入房號 <span class="text-amber-300 font-display text-lg">${state.roomCode}</span> 加入中...</p>
+                        <p class="text-xs text-slate-400">若只有一台裝置，可點擊左側「+4 位 AI 機器人」與「開啟模擬控制器」立即體驗！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const style = HORSE_STYLES[(p.styleIndex || 0) % HORSE_STYLES.length];
+                const safeId = escapeHtml(p.id);
+                return `
+                    <div class="relative ${style.bg} border ${style.border} rounded-2xl p-3 pr-8 flex items-center gap-2.5 shadow-md transform transition hover:scale-105 group">
+                        <button onclick="removePlayer('${safeId}')" title="移除此選手"
+                            class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-950/70 hover:bg-rose-600 text-slate-300 hover:text-white border border-white/15 flex items-center justify-center text-xs font-bold transition shadow">
+                            ✕
+                        </button>
+                        <span class="text-3xl">${p.horseEmoji || style.emoji}</span>
+                        <div class="overflow-hidden">
+                            <div class="font-black text-white text-sm truncate">${escapeHtml(p.name)}</div>
+                            <div class="text-[10px] text-slate-300 flex items-center gap-1">
+                                <span class="inline-block w-2 h-2 rounded-full" style="background:${p.horseColor || style.color}"></span>
+                                <span>${p.isBot ? 'AI 機器人' : '真人玩家'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.startCountdown = async () => {
+            const playerList = Object.values(state.players);
+            if (playerList.length === 0) {
+                showToast('請先加入至少 1 位玩家或 AI 機器人！', 'error');
+                return;
+            }
+
+            sfx.init();
+            sfx.stopBgm();
+            state.durationSec = parseInt(document.getElementById('race-goal-select').value, 10) || 45;
+            state.allowTap = state.durationSec >= 180;
+            state.goal = Math.round(state.durationSec * 7.2);
+            state.status = 'countdown';
+            document.getElementById('race-timer-text').textContent = `${state.durationSec.toFixed(1)}s`;
+
+            for (const p of playerList) {
+                p.progress = 0;
+                p.finishTime = null;
+                if (useCloudSync && currentUser) {
+                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
+                    await updateDoc(pRef, { progress: 0, finishTime: null }).catch(() => {});
+                }
+            }
+
+            if (useCloudSync && currentUser) {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+                await updateDoc(roomRef, {
+                    status: 'countdown',
+                    durationSec: state.durationSec,
+                    allowTap: state.allowTap,
+                    goal: state.goal
+                }).catch(() => {});
+            }
+
+            showHostSubStage('racing');
+            buildRaceTracks();
+
+            const overlay = document.getElementById('countdown-overlay');
+            const numEl = document.getElementById('countdown-number');
+            overlay.classList.remove('hidden');
+
+            let count = 3;
+            numEl.textContent = count;
+            sfx.playCountdownBeep(false);
+
+            const cdTimer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = count;
+                    numEl.classList.add('scale-125');
+                    setTimeout(() => numEl.classList.remove('scale-125'), 150);
+                    sfx.playCountdownBeep(false);
+                } else if (count === 0) {
+                    numEl.textContent = 'GO!';
+                    numEl.classList.add('scale-125');
+                    sfx.playCountdownBeep(true);
+                } else {
+                    clearInterval(cdTimer);
+                    overlay.classList.add('hidden');
+                    numEl.classList.remove('scale-125');
+                    beginRaceLoop();
+                }
+            }, 900);
+        };
+
+        function buildRaceTracks() {
+            const container = document.getElementById('race-tracks-container');
+            const players = Object.values(state.players);
+
+            container.innerHTML = players.map((p, idx) => {
+                const style = HORSE_STYLES[(p.styleIndex || 0) % HORSE_STYLES.length];
+                return `
+                    <div id="lane-${p.id}" class="race-track-lane relative h-14 sm:h-16 flex items-center px-3">
+                        <div class="w-7 h-7 rounded-full bg-slate-950/80 border border-amber-400/40 flex items-center justify-center font-display text-xs text-amber-200 z-10 shadow">
+                            ${idx + 1}
+                        </div>
+                        <div class="relative flex-1 h-full mx-3">
+                            <div id="runner-${p.id}" class="absolute top-1/2 -translate-y-1/2 left-0 flex items-center gap-1.5 transition-all duration-150 ease-out" style="left: 0%;">
+                                <span id="sprite-${p.id}" class="horse-sprite text-3xl sm:text-4xl drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                                    ${p.horseEmoji || style.emoji}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-slate-950/85 border text-white font-black text-xs whitespace-nowrap shadow-md" style="border-color: ${p.horseColor || style.color}">
+                                    ${escapeHtml(p.name)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function beginRaceLoop() {
+            state.status = 'racing';
+            state.raceStartTime = performance.now();
+            sfx.startBgm('racing');
+
+            if (useCloudSync && currentUser) {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+                await updateDoc(roomRef, { status: 'racing' }).catch(() => {});
+            }
+
+            document.querySelectorAll('.race-track-lane').forEach(el => el.classList.add('is-racing'));
+            document.querySelectorAll('.horse-sprite').forEach(el => el.classList.add('horse-galloping'));
+
+            state.timerInterval = setInterval(() => {
+                const elapsedSec = (performance.now() - state.raceStartTime) / 1000;
+                const remaining = Math.max(0, state.durationSec - elapsedSec);
+                document.getElementById('race-timer-text').textContent = `${remaining.toFixed(1)}s`;
+                if (remaining <= 0) {
+                    finishRace();
+                }
+            }, 100);
+
+            const speedScale = 100 / Math.max(100, state.goal);
+            state.botInterval = setInterval(async () => {
+                if (state.status !== 'racing') return;
+                const bots = Object.values(state.players).filter(p => p.isBot);
+                for (const bot of bots) {
+                    const rawBurst = Math.random() < 0.22 ? (2.8 + Math.random() * 3.8) : (1.1 + Math.random() * 2.2);
+                    const deltaPct = rawBurst * speedScale;
+                    bot.progress = (bot.progress || 0) + deltaPct;
+                    if (useCloudSync && currentUser) {
+                        const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, bot.id);
+                        updateDoc(pRef, { progress: bot.progress }).catch(() => {});
+                    }
+                }
+                updateRaceVisuals();
+            }, 280);
+        }
+
+        function updateRaceVisuals() {
+            if (state.status !== 'racing') return;
+            const players = Object.values(state.players);
+            if (players.length === 0) return;
+
+            const sorted = [...players].sort((a, b) => (b.progress || 0) - (a.progress || 0));
+
+            const leader = sorted[0];
+            const leaderStyle = HORSE_STYLES[(leader.styleIndex || 0) % HORSE_STYLES.length];
+            document.getElementById('live-leader-text').innerHTML = `${leader.horseEmoji || leaderStyle.emoji} ${escapeHtml(leader.name)}`;
+
+            const maxProg = Math.max(100, leader.progress || 0);
+            sorted.forEach((p) => {
+                const prog = p.progress || 0;
+                const visualLeft = Math.min(92, (prog / maxProg) * 92);
+                const runnerEl = document.getElementById(`runner-${p.id}`);
+                if (runnerEl) {
+                    const prevLeft = parseFloat(runnerEl.style.left) || 0;
+                    runnerEl.style.left = `${visualLeft}%`;
+                    if (visualLeft - prevLeft > 0.7) {
+                        spawnDustEffect(runnerEl);
+                    }
+                }
+            });
+
+            if (state.simPlayerId && state.players[state.simPlayerId]) {
+                const simPct = Math.round(state.players[state.simPlayerId].progress || 0);
+                document.getElementById('sim-player-pct').textContent = `${simPct}分`;
+            }
+        }
+
+        function spawnDustEffect(runnerEl) {
+            const dust = document.createElement('div');
+            dust.className = 'dust-particle';
+            dust.style.left = '8px';
+            dust.style.bottom = '2px';
+            runnerEl.appendChild(dust);
+            setTimeout(() => dust.remove(), 450);
+        }
+
+        window.forceFinishRace = () => {
+            if (state.status === 'racing') finishRace();
+        };
+
+        async function finishRace() {
+            if (state.status === 'finished') return;
+            state.status = 'finished';
+            cleanupTimers();
+            sfx.stopBgm();
+
+            document.querySelectorAll('.race-track-lane').forEach(el => el.classList.remove('is-racing'));
+            document.querySelectorAll('.horse-sprite').forEach(el => el.classList.remove('horse-galloping'));
+
+            if (useCloudSync && currentUser) {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+                await updateDoc(roomRef, { status: 'finished' }).catch(() => {});
+            }
+
+            sfx.playVictoryFanfare();
+            renderPodium();
+            showHostSubStage('podium');
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 130, spread: 85, origin: { y: 0.6 } });
+                setTimeout(() => {
+                    confetti({ particleCount: 90, angle: 60, spread: 60, origin: { x: 0 } });
+                    confetti({ particleCount: 90, angle: 120, spread: 60, origin: { x: 1 } });
+                }, 400);
+            }
+        }
+
+        function renderPodium() {
+            const players = Object.values(state.players).sort((a, b) => {
+                if (a.finishTime && b.finishTime) return a.finishTime - b.finishTime;
+                if (a.finishTime) return -1;
+                if (b.finishTime) return 1;
+                return (b.progress || 0) - (a.progress || 0);
+            });
+
+            const top3 = players.slice(0, 3);
+            const others = players.slice(3);
+
+            const podiumOrder = [
+                { data: top3[1], rank: 2, medal: '🥈', height: 'h-36', border: 'border-slate-300', bg: 'from-slate-300/25 to-slate-600/20', label: '亞軍' },
+                { data: top3[0], rank: 1, medal: '👑', height: 'h-48', border: 'border-amber-400', bg: 'from-amber-400/35 to-yellow-600/20', label: '總冠軍' },
+                { data: top3[2], rank: 3, medal: '🥉', height: 'h-28', border: 'border-amber-600', bg: 'from-amber-700/30 to-orange-900/20', label: '季軍' }
+            ];
+
+            document.getElementById('podium-top3-container').innerHTML = podiumOrder.map(slot => {
+                if (!slot.data) return `<div class="hidden md:block"></div>`;
+                const style = HORSE_STYLES[(slot.data.styleIndex || 0) % HORSE_STYLES.length];
+                const timeStr = slot.data.finishTime ? `${(slot.data.finishTime / 1000).toFixed(2)}s` : `${Math.round(slot.data.progress || 0)}%`;
+                return `
+                    <div class="podium-card flex flex-col items-center ${slot.rank === 1 ? 'order-first md:order-none' : ''}">
+                        <div class="text-4xl mb-1">${slot.medal}</div>
+                        <div class="text-5xl mb-2 drop-shadow-lg">${slot.data.horseEmoji || style.emoji}</div>
+                        <div class="font-black text-lg sm:text-xl text-white mb-1">${escapeHtml(slot.data.name)}</div>
+                        <div class="text-xs text-amber-300 font-bold mb-3">成績：${timeStr}</div>
+                        <div class="w-full ${slot.height} rounded-t-2xl bg-gradient-to-b ${slot.bg} border-t-4 ${slot.border} flex flex-col items-center justify-center shadow-xl">
+                            <span class="font-display text-3xl text-white">#${slot.rank}</span>
+                            <span class="text-xs font-bold text-amber-100">${slot.label}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const othersContainer = document.getElementById('podium-others-container');
+            if (others.length === 0) {
+                othersContainer.classList.add('hidden');
+            } else {
+                othersContainer.classList.remove('hidden');
+                othersContainer.innerHTML = others.map((p, idx) => {
+                    const style = HORSE_STYLES[(p.styleIndex || 0) % HORSE_STYLES.length];
+                    const pct = Math.min(100, Math.round(p.progress || 0));
+                    return `
+                        <div class="flex items-center justify-between py-2 px-3 border-b border-white/10 last:border-0 text-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="font-display text-amber-300 w-6">#${idx + 4}</span>
+                                <span>${p.horseEmoji || style.emoji}</span>
+                                <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+                            </div>
+                            <span class="text-xs text-sky-300 font-bold">進度 ${pct}%</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        window.resetToLobby = async () => {
+            cleanupTimers();
+            sfx.startBgm('lobby');
+            state.status = 'waiting';
+            for (const p of Object.values(state.players)) {
+                p.progress = 0;
+                p.finishTime = null;
+                if (useCloudSync && currentUser) {
+                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
+                    await updateDoc(pRef, { progress: 0, finishTime: null }).catch(() => {});
+                }
+            }
+            if (useCloudSync && currentUser) {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', state.roomCode);
+                await updateDoc(roomRef, { status: 'waiting' }).catch(() => {});
+            }
+            renderLobbyPlayers();
+            showHostSubStage('lobby');
+        };
+
+        function cleanupTimers() {
+            if (state.botInterval) clearInterval(state.botInterval);
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.botInterval = null;
+            state.timerInterval = null;
+        }
+
+        let simDrawerOpen = false;
+        window.toggleSimDrawer = () => {
+            simDrawerOpen = !simDrawerOpen;
+            const drawer = document.getElementById('sim-drawer');
+            if (simDrawerOpen) {
+                drawer.classList.remove('translate-y-[120%]', 'opacity-0', 'pointer-events-none');
+            } else {
+                closeSimDrawer();
+            }
+        };
+
+        function closeSimDrawer() {
+            simDrawerOpen = false;
+            const drawer = document.getElementById('sim-drawer');
+            drawer.classList.add('translate-y-[120%]', 'opacity-0', 'pointer-events-none');
+        }
+
+        window.joinSimPlayer = async () => {
+            sfx.init();
+            const rawName = document.getElementById('sim-name-input').value.trim() || '我自己(測試)';
+            const simId = `sim_${Date.now()}`;
+            const styleIndex = Object.keys(state.players).length % HORSE_STYLES.length;
+            const style = HORSE_STYLES[styleIndex];
+            const playerObj = {
+                id: simId,
+                name: rawName,
+                progress: 0,
+                horseColor: style.color,
+                horseEmoji: style.emoji,
+                styleIndex,
+                isBot: false,
+                finishTime: null
+            };
+
+            state.simPlayerId = simId;
+            state.players[simId] = playerObj;
+
+            if (useCloudSync && currentUser) {
+                const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, simId);
+                await setDoc(pRef, playerObj).catch(() => {});
+            }
+
+            sfx.playJoinPop();
+            renderLobbyPlayers();
+            document.getElementById('sim-join-box').classList.add('hidden');
+            document.getElementById('sim-control-box').classList.remove('hidden');
+            document.getElementById('sim-player-label').textContent = `${style.emoji} ${rawName}`;
+            showToast(`📱 模擬手機「${rawName}」已加入！`);
+        };
+
+        window.handleSimTap = () => {
+            if (!state.simPlayerId || !state.players[state.simPlayerId]) return;
+            if (state.status !== 'racing') {
+                showToast('⏳ 請先點擊「開始比賽！」後再狂點加速喔！');
+                return;
+            }
+            sfx.playGallopTick();
+            const p = state.players[state.simPlayerId];
+            const step = (2.5 / state.goal) * 100;
+            p.progress = Math.min(100, (p.progress || 0) + step);
+            if (p.progress >= 100 && !p.finishTime) {
+                p.finishTime = performance.now() - state.raceStartTime;
+            }
+            if (useCloudSync && currentUser) {
+                const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, p.id);
+                updateDoc(pRef, { progress: p.progress, finishTime: p.finishTime }).catch(() => {});
+            }
+            updateRaceVisuals();
+        };
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && state.mode === 'host' && simDrawerOpen && state.simPlayerId) {
+                e.preventDefault();
+                handleSimTap();
+            }
+        });
+
+        // 手機玩家端邏輯
+        window.joinFromLanding = async () => {
+            const roomInput = document.getElementById('landing-room-input').value.trim().toUpperCase();
+            const nameInput = document.getElementById('landing-name-input').value.trim();
+
+            if (!roomInput || roomInput.length < 4) {
+                showToast('請輸入大螢幕上的 4 碼房間號碼！', 'error');
+                return;
+            }
+            if (!nameInput) {
+                showToast('請輸入您的參賽暱稱！', 'error');
+                return;
+            }
+
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+            document.getElementById('landing-room-input').blur();
+            document.getElementById('landing-name-input').blur();
+
+            sfx.init();
+            screenKeepAwake.enable();
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                try {
+                    const permission = await DeviceMotionEvent.requestPermission();
+                    if (permission === 'granted') motionGranted = true;
+                } catch (err) {}
+            }
+
+            await enterPlayerMode(roomInput, nameInput);
+        };
+
+        async function enterPlayerMode(roomCode, playerName) {
+            state.roomCode = roomCode;
+            await initFirebase();
+            const playerId = currentUser ? currentUser.uid : `player_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+            state.myPlayerId = playerId;
+            const styleIndex = Math.floor(Math.random() * HORSE_STYLES.length);
+            const style = HORSE_STYLES[styleIndex];
+
+            const playerData = {
+                id: playerId,
+                name: playerName,
+                progress: 0,
+                horseColor: style.color,
+                horseEmoji: style.emoji,
+                styleIndex,
+                isBot: false,
+                finishTime: null
+            };
+
+            if (useCloudSync && currentUser) {
+                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomCode);
+                let roomSnap = null;
+                let lastErr = null;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    try {
+                        roomSnap = await getDoc(roomRef);
+                        if (roomSnap.exists()) break;
+                    } catch (e) {
+                        lastErr = e;
+                    }
+                    await new Promise(r => setTimeout(r, 500));
+                }
+
+                if (!roomSnap || !roomSnap.exists()) {
+                    if (lastErr) {
+                        showToast(`連線讀取房號失敗，請檢查網路或重新掃碼`, 'error');
+                    } else {
+                        showToast(`找不到房號 ${roomCode}，請確認大螢幕與手機開啟同一網址！`, 'error');
+                    }
+                    return;
+                }
+
+                const roomInfo = roomSnap.data();
+                state.durationSec = roomInfo.durationSec || 45;
+                state.allowTap = !!roomInfo.allowTap || state.durationSec >= 180;
+                state.goal = roomInfo.goal || Math.round(state.durationSec * 7.2);
+                state.status = roomInfo.status || 'waiting';
+
+                const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_players`, playerId);
+                await setDoc(pRef, playerData);
+
+                state.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data();
+                    state.status = data.status;
+                    state.durationSec = data.durationSec || 45;
+                    state.allowTap = !!data.allowTap || state.durationSec >= 180;
+                    state.goal = data.goal || Math.round(state.durationSec * 7.2);
+                    updatePlayerUIStatus();
+                }, (err) => console.error(err));
+
+                const allPlayersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_players`);
+                state.unsubscribePlayers = onSnapshot(allPlayersCol, (snap) => {
+                    const rawList = [];
+                    snap.forEach(d => rawList.push(d.data()));
+
+                    const laneIdx = rawList.findIndex(x => x.id === playerId);
+                    if (laneIdx >= 0) {
+                        document.getElementById('player-lane-tag').textContent = `第 ${laneIdx + 1} 跑道`;
+                    }
+
+                    const sorted = [...rawList].sort((a, b) => {
+                        if (a.finishTime && b.finishTime) return a.finishTime - b.finishTime;
+                        if (a.finishTime) return -1;
+                        if (b.finishTime) return 1;
+                        return (b.progress || 0) - (a.progress || 0);
+                    });
+
+                    const myIdx = sorted.findIndex(x => x.id === playerId);
+                    const me = sorted[myIdx];
+                    if (me) {
+                        const pct = Math.min(100, Math.round(me.progress || 0));
+                        document.getElementById('player-progress-bar').style.width = `${pct}%`;
+                        document.getElementById('player-progress-pct').textContent = `${pct}%`;
+                        const rankStr = myIdx >= 0 ? `#${myIdx + 1}` : '-';
+                        document.getElementById('player-rank-display').textContent = rankStr;
+                        document.getElementById('player-final-rank').textContent = rankStr;
+                        if (myIdx === 0) document.getElementById('player-finish-medal').textContent = '👑';
+                        else if (myIdx === 1) document.getElementById('player-finish-medal').textContent = '🥈';
+                        else if (myIdx === 2) document.getElementById('player-finish-medal').textContent = '🥉';
+                        else document.getElementById('player-finish-medal').textContent = '🏅';
+                    }
+                }, (err) => console.error(err));
+            } else {
+                state.status = 'racing';
+                state.goal = 260;
+            }
+
+            const avatarBadge = document.getElementById('player-avatar-badge');
+            avatarBadge.textContent = style.emoji;
+            avatarBadge.style.borderColor = style.color;
+            document.getElementById('player-header-card').style.borderColor = style.color;
+            document.getElementById('player-display-name').textContent = playerName;
+            document.getElementById('player-horse-title').textContent = style.title;
+            document.getElementById('player-horse-title').style.color = style.color;
+            document.getElementById('player-room-tag').textContent = `#${roomCode}`;
+
+            tapCount = 0;
+            document.getElementById('player-tap-counter').textContent = '0';
+            updatePlayerUIStatus();
+            setupShakeDetection();
+            switchView('player');
+            sfx.playJoinPop();
+            showToast(`🐑 歡迎 ${playerName} 加入賽局！`);
+        }
+
+        function updatePlayerUIStatus() {
+            const statusEl = document.getElementById('player-status-text');
+            const activeArena = document.getElementById('player-active-arena');
+            const finishArena = document.getElementById('player-finish-arena');
+            const btnMain = document.getElementById('player-btn-main-text');
+            const btnSub = document.getElementById('player-btn-sub-text');
+
+            if (state.allowTap) {
+                btnMain.textContent = '狂按或搖晃手機衝刺！';
+                btnSub.textContent = '180秒雙模式・可按＋可搖加速';
+            } else {
+                btnMain.textContent = '用力搖晃手機衝刺！';
+                btnSub.textContent = '純搖一搖模式・點擊無效';
+            }
+
+            if (state.status === 'waiting') {
+                activeArena.classList.remove('hidden');
+                finishArena.classList.add('hidden');
+                statusEl.textContent = '✅ 準備好了！等待主持人開跑...';
+                statusEl.className = 'text-sm text-emerald-300 font-black';
+            } else if (state.status === 'countdown') {
+                activeArena.classList.remove('hidden');
+                finishArena.classList.add('hidden');
+                statusEl.textContent = state.allowTap ? '⏱️ 預備備！準備狂按或搖晃手機！' : '⏱️ 預備備！準備瘋狂搖晃手機！';
+                statusEl.className = 'text-sm text-amber-300 font-black animate-pulse';
+            } else if (state.status === 'racing') {
+                activeArena.classList.remove('hidden');
+                finishArena.classList.add('hidden');
+                statusEl.textContent = state.allowTap ? '🔥 比賽進行中！快搖晃或狂點衝刺！' : '🔥 比賽進行中！快用力搖晃手機！';
+                statusEl.className = 'text-sm text-rose-400 font-black animate-bounce';
+            } else if (state.status === 'finished') {
+                activeArena.classList.add('hidden');
+                finishArena.classList.remove('hidden');
+                statusEl.textContent = '🏆 比賽結束！恭喜完賽！';
+                statusEl.className = 'text-sm text-sky-300 font-black';
+                sfx.playVictoryFanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+                }
+            }
+        }
+
+        let tapCount = 0;
+        let motionGranted = false;
+
+        window.handlePlayerTouch = (e) => {
+            if (!state.allowTap) {
+                if (e) e.preventDefault();
+                return;
+            }
+            if (e) e.preventDefault();
+            const touches = e.changedTouches ? e.changedTouches.length : 1;
+            for (let i = 0; i < touches; i++) triggerPlayerBoost();
+        };
+
+        window.handlePlayerMouse = () => {
+            if (!state.allowTap) return;
+            triggerPlayerBoost();
+        };
+
+        function triggerPlayerBoost() {
+            sfx.init();
+            if (!screenKeepAwake.active) screenKeepAwake.enable();
+            if (navigator.vibrate) navigator.vibrate(35);
+
+            tapCount++;
+            document.getElementById('player-tap-counter').textContent = tapCount;
+            sfx.playGallopTick();
+
+            const btn = document.getElementById('player-shake-btn');
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 70);
+
+            if (state.status !== 'racing' && useCloudSync) return;
+
+            const stepPct = (2.1 / (state.goal || 260)) * 100;
+            state.localProgressBuffer += stepPct;
+
+            if (!state.flushTimer) {
+                state.flushTimer = setTimeout(flushPlayerProgress, 140);
+            }
+        }
+
+        async function flushPlayerProgress() {
+            state.flushTimer = null;
+            const delta = state.localProgressBuffer;
+            state.localProgressBuffer = 0;
+
+            if (delta <= 0 || !state.myPlayerId) return;
+
+            if (useCloudSync && currentUser && state.roomCode) {
+                try {
+                    const pRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_players`, state.myPlayerId);
+                    await updateDoc(pRef, { progress: increment(delta) });
+                } catch (err) {
+                    console.warn('同步玩家進度失敗:', err);
+                }
+            }
+        }
+
+        let lastShakeTime = 0;
+        let lastAcc = { x: null, y: null, z: null };
+
+        function setupShakeDetection() {
+            lastAcc = { x: null, y: null, z: null };
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                if (motionGranted) {
+                    window.removeEventListener('devicemotion', onDeviceMotion);
+                    window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
+                    document.getElementById('ios-motion-btn').classList.add('hidden');
+                    document.getElementById('motion-status-pill').textContent = '✅ iPhone 搖一搖感應已自動開啟！快用力搖！';
+                } else {
+                    document.getElementById('ios-motion-btn').classList.remove('hidden');
+                    document.getElementById('motion-status-pill').textContent = '👆 請點上方藍色按鈕開啟 iPhone 搖晃感應！';
+                }
+            } else if ('ondevicemotion' in window || window.DeviceMotionEvent) {
+                window.removeEventListener('devicemotion', onDeviceMotion);
+                window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
+                motionGranted = true;
+                document.getElementById('motion-status-pill').textContent = '📲 搖一搖感應已啟動！用力搖動手機衝刺！';
+            } else {
+                document.getElementById('motion-status-pill').textContent = '⚠️ 此裝置未偵測到搖晃感應器，無法參加搖一搖賽局';
+            }
+        }
+
+        window.requestMotionPermission = async (silent = false) => {
+            try {
+                if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                    const permission = await DeviceMotionEvent.requestPermission();
+                    if (permission === 'granted') {
+                        window.removeEventListener('devicemotion', onDeviceMotion);
+                        window.addEventListener('devicemotion', onDeviceMotion, { passive: true });
+                        motionGranted = true;
+                        document.getElementById('ios-motion-btn').classList.add('hidden');
+                        document.getElementById('motion-status-pill').textContent = '✅ iPhone 搖一搖感應已開啟！快用力搖！';
+                        showToast('📲 已成功啟用搖一搖感應！');
+                    } else if (!silent) {
+                        showToast('未授權動作感應，請直接雙手狂點下方大按鈕加速！', 'error');
+                    }
+                }
+            } catch (err) {
+                if (!silent) showToast('請點擊上方藍色按鈕以開啟 iPhone 搖一搖感應！');
+            }
+        };
+
+        function onDeviceMotion(event) {
+            const pureAcc = event.acceleration;
+            const gravAcc = event.accelerationIncludingGravity;
+            let shakeIntensity = 0;
+
+            if (pureAcc && (pureAcc.x !== null || pureAcc.y !== null || pureAcc.z !== null)) {
+                shakeIntensity = Math.abs(pureAcc.x || 0) + Math.abs(pureAcc.y || 0) + Math.abs(pureAcc.z || 0);
+            } else if (gravAcc) {
+                const x = gravAcc.x || 0;
+                const y = gravAcc.y || 0;
+                const z = gravAcc.z || 0;
+                if (lastAcc.x !== null) {
+                    shakeIntensity = Math.abs(x - lastAcc.x) + Math.abs(y - lastAcc.y) + Math.abs(z - lastAcc.z);
+                }
+                lastAcc = { x, y, z };
+            }
+
+            const meter = document.getElementById('shake-meter-bar');
+            if (meter) {
+                meter.style.width = `${Math.min(100, Math.round((shakeIntensity / 14) * 100))}%`;
+            }
+
+            const now = Date.now();
+            if (shakeIntensity > 9.5 && (now - lastShakeTime) > 95) {
+                lastShakeTime = now;
+                triggerPlayerBoost();
+            }
+        }
+
+        window.leavePlayerMode = () => {
+            if (state.unsubscribeRoom) state.unsubscribeRoom();
+            if (state.unsubscribePlayers) state.unsubscribePlayers();
+            window.removeEventListener('devicemotion', onDeviceMotion);
+            screenKeepAwake.disable();
+            switchView('landing');
+        };
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            await initFirebase();
+            const params = new URLSearchParams(window.location.search);
+            const roomParam = params.get('room');
+            if (roomParam) {
+                const cleanCode = roomParam.trim().toUpperCase().slice(0, 4);
+                document.getElementById('landing-room-input').value = cleanCode;
+                document.getElementById('auto-room-badge').classList.remove('hidden');
+                const joinCard = document.getElementById('player-join-card');
+                joinCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    document.getElementById('landing-name-input').focus();
+                }, 300);
+                showToast(`✨ 已自動帶入房號 ${cleanCode}，請輸入暱稱立即參戰！`);
+            }
+        });
+    </script>
+</body>
+</html>
