@@ -366,9 +366,9 @@
                                 ⬇️ 下載網頁檔
                             </button>
                         </div>
-                        <p class="mt-1 opacity-90">預覽網址僅限本機瀏覽，手機直接掃描會顯示 404。若要讓全場手機掃碼連線，請先點擊「下載網頁檔」上傳至免費空間，再於下方貼上公開網址：</p>
+                        <p class="mt-1 opacity-90">預覽網址僅限本機瀏覽，手機直接掃描會顯示 404。若要讓全場手機掃碼連線，請先點擊「下載網頁檔」上傳至 GitHub Pages，再於下方貼上公開網址：</p>
                         <div class="flex items-center gap-1 mt-1.5">
-                            <input id="custom-public-url-input" type="url" placeholder="貼上公開網址 (例: https://xxx.netlify.app)"
+                            <input id="custom-public-url-input" type="url" placeholder="貼上公開網址 (例: https://justin57833.github.io/sheep-race/)"
                                 class="flex-1 bg-slate-950/70 border border-white/20 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
                             <button onclick="applyCustomPublicUrl()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] whitespace-nowrap">
                                 更新 QR
@@ -955,7 +955,7 @@
                 if (!isSandbox && loc.origin && loc.origin !== 'null') {
                     baseUrl = `${loc.origin}${loc.pathname}`;
                 } else {
-                    baseUrl = 'https://your-party-race.netlify.app/';
+                    baseUrl = 'https://justin57833.github.io/sheep-race/';
                 }
             }
             const sep = baseUrl.includes('?') ? '&' : '?';
@@ -1004,7 +1004,7 @@
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                showToast('⬇️ 已下載 index.html！請放進資料夾拖入 Netlify 上線');
+                showToast('⬇️ 已下載 index.html！請上傳覆蓋至 GitHub Pages');
             } catch (e) {
                 showToast('下載失敗，請直接全選複製右側程式碼儲存為 index.html', 'error');
             }
@@ -1390,7 +1390,7 @@
         }
 
         window.forceFinishRace = () => {
-            if (state.status === 'racing') finishRace();
+            finishRace();
         };
 
         async function finishRace() {
@@ -1805,8 +1805,6 @@
             const btn = document.getElementById('player-shake-btn');
             btn.classList.add('pressed');
             setTimeout(() => btn.classList.remove('pressed'), 70);
-
-            if (state.status !== 'racing' && useCloudSync) return;
 
             const stepPct = (2.1 / (state.goal || 260)) * 100;
             state.localProgressBuffer += stepPct;
