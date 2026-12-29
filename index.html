@@ -1742,13 +1742,8 @@
             const btnMain = document.getElementById('player-btn-main-text');
             const btnSub = document.getElementById('player-btn-sub-text');
 
-            if (state.allowTap) {
-                btnMain.textContent = '狂按或搖晃手機衝刺！';
-                btnSub.textContent = '180秒雙模式・可按＋可搖加速';
-            } else {
-                btnMain.textContent = '用力搖晃手機衝刺！';
-                btnSub.textContent = '純搖一搖模式・點擊無效';
-            }
+            btnMain.textContent = '狂按或搖晃手機衝刺！';
+            btnSub.textContent = '雙模式・可按＋可搖加速';
 
             if (state.status === 'waiting') {
                 activeArena.classList.remove('hidden');
@@ -1781,17 +1776,12 @@
         let motionGranted = false;
 
         window.handlePlayerTouch = (e) => {
-            if (!state.allowTap) {
-                if (e) e.preventDefault();
-                return;
-            }
             if (e) e.preventDefault();
             const touches = e.changedTouches ? e.changedTouches.length : 1;
             for (let i = 0; i < touches; i++) triggerPlayerBoost();
         };
 
         window.handlePlayerMouse = () => {
-            if (!state.allowTap) return;
             triggerPlayerBoost();
         };
 
