@@ -575,18 +575,6 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
             100% { background-position: 0 0, -96px 0; }
         }
 
-        /* 終點線黑白方格與金框 */
-        .finish-line {
-            background-image: linear-gradient(45deg, #fff 25%, transparent 25%),
-                              linear-gradient(-45deg, #fff 25%, transparent 25%),
-                              linear-gradient(45deg, transparent 75%, #fff 75%),
-                              linear-gradient(-45deg, transparent 75%, #fff 75%);
-            background-size: 16px 16px;
-            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-            background-color: #0f172a;
-            border-left: 2px solid #f5c542;
-            border-right: 2px solid #f5c542;
-        }
 
         /* 奔跑彈跳動畫 */
         @keyframes horseGallop {
@@ -676,7 +664,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                     華慶羊王爭霸戰
                 </h1>
                 <p class="font-display text-[10px] sm:text-xs text-amber-200/75 tracking-[0.2em] hidden sm:block">
-                    HCi YEAR-END PARTY SHEEP RACE
+                    HCi YEAR-END PARTY SHEEP RACE · V6
                 </p>
             </div>
         </div>
@@ -745,14 +733,14 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                         </div>
                         <h3 class="text-2xl font-black text-amber-200 mb-2.5 tracking-wide">建立大螢幕賽局</h3>
                         <p class="text-slate-300 text-sm mb-8 leading-relaxed">
-                            適用於舞台大螢幕投影開局，自動產生專屬房號與 QR Code，邀集全場同仁一同爭奪冠軍榮耀！
+                            適用於舞台大螢幕投影開局，自動產生專屬房號與 QR Code，邀集全場同仁一同爭奪冠軍榮耀！百人限時競賽・時間到才結算，累積分數最高者獲勝，同分並列。建議每場不超過 150 人。
                         </p>
                     </div>
-                    <button onclick="initHostMode(false)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-[0_10px_25px_rgba(245,197,66,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <button onclick="initHostMode()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-[0_10px_25px_rgba(245,197,66,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
                         <span>🚀</span>
                         <span>建立雲端多人房間</span>
                     </button>
-                    <button onclick="initHostMode(true)" class="w-full mt-3 py-3 rounded-xl bg-white/10 border border-amber-400/40 text-amber-200 font-bold">單機試玩（不用網路）</button>
+
                 </div>
 
                 <!-- 手機玩家端卡片 -->
@@ -788,12 +776,19 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                         <span>🐑</span>
                         <span>立即加入戰局</span>
                     </button>
-                    <button onclick="startPractice()" class="w-full mt-3 py-3 rounded-xl bg-white/10 border border-rose-400/40 text-rose-300 font-bold">手機單機練習（可按＋可搖）</button>
+
+                    <button id="prewarm-btn" onclick="prewarmAuth()" class="w-full mt-3 py-3 rounded-xl bg-white/10 border border-amber-400/40 text-amber-200 font-bold">活動前預先連線（不加入房間）</button>
                 </div>
             </div>
         </div>
     </main>
 
+    <div id="large-qr-overlay" class="hidden fixed inset-0 bg-slate-950 flex flex-col items-center justify-center gap-3 p-4" style="z-index:9999" onclick="closeLargeQR()">
+        <div class="text-amber-200 font-bold text-2xl">華慶羊王爭霸戰・掃碼加入</div>
+        <img id="large-qr-img" alt="放大加入賽局 QR Code" class="bg-white rounded-xl p-3" style="width:min(65vh,75vw);height:min(65vh,75vw);image-rendering:pixelated;object-fit:contain">
+        <div id="large-qr-code" class="font-display text-5xl text-amber-300 tracking-widest"></div>
+        <button onclick="closeLargeQR()" class="px-5 py-2 rounded-xl border border-white/40 text-white">關閉放大 QR</button>
+    </div>
     <!-- 視圖 2：大螢幕主持端 -->
     <section id="view-host" class="hidden flex-1 flex flex-col p-3 sm:p-6 max-w-7xl w-full mx-auto gap-5">
         <!-- 階段 A：大廳等待室 -->
@@ -821,6 +816,10 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                     </div>
                 </div>
 
+                <div class="w-full flex gap-2 mt-1">
+                    <button onclick="showLargeQR()" class="flex-1 py-2 rounded-xl bg-white/10 border border-amber-400/40 text-amber-200 text-sm font-bold">放大 QR Code</button>
+                    <button onclick="returnToLanding()" class="flex-1 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-bold">返回首頁</button>
+                </div>
                 <div class="w-full space-y-2.5 mt-2 text-left">
                     <div id="sandbox-warning-box" class="bg-amber-500/10 border border-amber-400/40 rounded-xl p-2.5 text-[11px] text-amber-200 leading-relaxed">
                         <div class="font-black text-amber-300 flex items-center justify-between">
@@ -829,7 +828,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                                 ⬇️ 下載網頁檔
                             </button>
                         </div>
-                        <p class="mt-1 opacity-90">若為本機檔案或預覽，請先把本檔部署到公開 HTTPS 網站（例如 GitHub Pages），再貼上實際遊戲網址。單機房間不能跨裝置加入。</p>
+                        <p class="mt-1 opacity-90">若為本機檔案或預覽，請先把本檔部署到公開 HTTPS 網站（例如 GitHub Pages），再貼上實際遊戲網址。所有手機請使用相同的公開遊戲網址。</p>
                         <div class="flex items-center gap-1 mt-1.5">
                             <input id="custom-public-url-input" type="url" placeholder="貼上實際公開 HTTPS 網址"
                                 class="flex-1 bg-slate-950/70 border border-white/20 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
@@ -847,7 +846,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                     </div>
 
                     <div class="pt-2.5 border-t border-white/10 space-y-2 text-center">
-                        <p class="text-xs text-amber-200/80 font-bold">🛠️ 舞台暖場 / 單機測試工具</p>
+                        <p class="text-xs text-amber-200/80 font-bold">🛠️ 雲端暖場工具（AI／模擬玩家會加入名單）</p>
                         <div class="grid grid-cols-2 gap-2">
                             <button onclick="addSimulatedBots(4)" class="py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold transition">
                                 🤖 +4 位 AI 機器人
@@ -917,21 +916,13 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                         <span class="text-xs text-slate-400 block">剩餘倒數時間</span>
                         <span id="race-timer-text" class="font-display text-2xl sm:text-3xl text-amber-300">45.0s</span>
                     </div>
-                    <button onclick="forceFinishRace()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold transition">
-                        提前結束
-                    </button>
                 </div>
             </div>
 
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-sm text-amber-200"><span id="race-view-summary"></span><button id="race-view-toggle" onclick="toggleRaceTracks()" class="hidden px-3 py-1 rounded-lg bg-white/10 border border-amber-400/40 font-bold">顯示全部跑道</button></div>
             <div class="relative flex-1 bg-[#2a0407] rounded-3xl border-2 border-amber-400/40 overflow-hidden flex flex-col justify-center min-h-[430px] shadow-[0_25px_60px_rgba(0,0,0,0.75)]">
                 <div class="absolute left-12 sm:left-16 top-0 bottom-0 w-1 bg-amber-300/45 z-10 flex flex-col justify-between py-2">
-                    <span class="font-display text-[10px] text-amber-200/80 -ml-3.5 bg-slate-950/80 px-1 rounded">START</span>
-                </div>
-
-                <div class="absolute right-8 sm:right-14 top-0 bottom-0 w-4 finish-line z-10 shadow-[0_0_25px_rgba(245,197,66,0.65)]">
-                    <div class="bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 font-display font-black text-[10px] px-1.5 py-0.5 rounded -ml-2.5 mt-2 text-center shadow">
-                        GOAL
-                    </div>
+                    <span class="font-display text-[10px] text-amber-200/80 -ml-3.5 bg-slate-950/80 px-1 rounded">SCORE</span>
                 </div>
 
                 <div id="race-tracks-container" class="w-full flex flex-col divide-y divide-white/10 z-20 py-2">
@@ -956,6 +947,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                 華慶羊王爭霸戰榮耀榜
             </h2>
 
+            <div id="podium-champion-note" class="text-amber-200 text-lg font-bold mb-4"></div>
             <div id="podium-top3-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full max-w-4xl items-end mb-8">
             </div>
 
@@ -1004,9 +996,10 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
 
         <div class="mb-2 bg-slate-950/65 rounded-2xl p-3 border border-white/10">
             <div class="flex justify-between text-xs font-bold mb-1.5">
-                <span class="text-slate-300">即時衝刺進度</span>
-                <span id="player-progress-pct" class="text-amber-300 font-display text-sm">0%</span>
+                <span class="text-slate-300">累積得分</span>
+                <span id="player-progress-pct" class="text-amber-300 font-display text-sm">0 分</span>
             </div>
+            <div class="text-[10px] text-slate-400 mb-1">比賽時間進度（不是終點）</div>
             <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden p-0.5">
                 <div id="player-progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-yellow-300 rounded-full transition-all duration-150" style="width: 0%"></div>
             </div>
@@ -1041,7 +1034,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                     <div id="shake-meter-bar" class="h-full bg-gradient-to-r from-amber-300 to-rose-500 transition-all duration-75" style="width: 0%"></div>
                 </div>
                 <div class="flex items-center justify-center gap-2">
-                    <span class="text-xs text-slate-300 font-bold">累計加速爆發：</span>
+                    <span class="text-xs text-slate-300 font-bold">累積有效得分：</span>
                     <span id="player-tap-counter" class="font-display text-2xl text-amber-300">0</span>
                 </div>
             </div>
@@ -1049,11 +1042,12 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
 
         <div id="player-finish-arena" class="hidden flex-1 flex flex-col items-center justify-center gala-card rounded-3xl p-6 text-center my-2">
             <div id="player-finish-medal" class="text-7xl mb-2 animate-bounce">🏆</div>
-            <h3 class="text-2xl font-black text-amber-300 mb-1">衝線完賽！</h3>
+            <h3 class="text-2xl font-black text-amber-300 mb-1">時間到！比賽結束</h3>
             <p class="text-sm text-slate-300 mb-4">您的最終榮耀名次</p>
             <div id="player-final-rank" class="font-display text-6xl gold-foil-text mb-4">#1</div>
+            <p id="player-final-score" class="text-2xl text-amber-300 font-black mb-3">0 分</p>
             <p class="text-xs text-amber-200 font-bold bg-slate-950/60 border border-amber-400/25 px-4 py-2 rounded-xl">
-                正式賽請查看大螢幕頒獎台；練習模式可返回首頁再玩。
+                請查看大螢幕榮耀榜，同分並列名次。
             </p>
         </div>
 
@@ -1069,7 +1063,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
         <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/15">
             <div class="flex items-center gap-2">
                 <span class="text-lg">📱</span>
-                <span class="font-black text-sm text-rose-300">本機模擬控制器</span>
+                <span class="font-black text-sm text-rose-300">主持端模擬控制器</span>
             </div>
             <button onclick="toggleSimDrawer()" class="text-slate-300 hover:text-white text-sm font-bold px-2">✕</button>
         </div>
@@ -1087,7 +1081,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
         <div id="sim-control-box" class="hidden flex flex-col items-center py-2">
             <div class="w-full flex justify-between text-xs mb-2">
                 <span id="sim-player-label" class="font-bold text-amber-300">🐑 我自己</span>
-                <span id="sim-player-pct" class="font-display font-bold text-sky-300">0%</span>
+                <span id="sim-player-pct" class="font-display font-bold text-sky-300">0 分</span>
             </div>
             <button onpointerdown="handleSimTap()" class="shake-btn w-full py-5 rounded-2xl flex flex-col items-center justify-center text-slate-950 font-black active:scale-95">
                 <span class="text-2xl">⚡ 狂點模擬搖一搖！</span>
@@ -2547,7 +2541,7 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
                     <div class="col-span-full py-12 text-center text-slate-300/80 space-y-2">
                         <div class="text-4xl">🐑💨</div>
                         <p class="font-bold">等待玩家掃碼或輸入房號 <span class="text-amber-300 font-display text-lg">${state.roomCode}</span> 加入中...</p>
-                        <p class="text-xs text-slate-400">若只有一台裝置，可點擊左側「+4 位 AI 機器人」與「開啟模擬控制器」立即體驗！</p>
+                        <p class="text-xs text-slate-400">可先用 AI 機器人與模擬控制器測試；正式比賽前請移除測試玩家。</p>
                     </div>
                 `;
                 return;
@@ -2577,22 +2571,29 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
 
         function buildRaceTracks() {
             const container = document.getElementById('race-tracks-container');
-            const players = Object.values(state.players);
-
+            const all = Object.values(state.players);
+            const limited = all.length>20&&!state.showAllTracks;
+            const ranked=rankedPlayers(all);const positions=Object.fromEntries(ranked.map(p=>[p.id,p.rank]));
+            const players = limited?ranked.slice(0,12):all;
+            const trackScale=Math.max(24,(ranked[0]?.progress||0)*1.27);
+            state.trackSignature=players.map(p=>p.id).join(',');
+            $('race-view-summary').textContent=limited?'領先 12 位／共 '+all.length+' 位・限時計分':'共 '+all.length+' 位・限時計分';
+            $('race-view-toggle').classList.toggle('hidden',all.length<=20);
+            $('race-view-toggle').textContent=state.showAllTracks?'顯示領先 12 位':'顯示全部跑道';
             container.innerHTML = players.map((p, idx) => {
                 const style = HORSE_STYLES[(p.styleIndex || 0) % HORSE_STYLES.length];
                 return `
-                    <div id="lane-${p.id}" class="race-track-lane relative h-14 sm:h-16 flex items-center px-3">
-                        <div class="w-7 h-7 rounded-full bg-slate-950/80 border border-amber-400/40 flex items-center justify-center font-display text-xs text-amber-200 z-10 shadow">
-                            ${idx + 1}
+                    <div id="lane-${p.id}" class="race-track-lane ${state.status==='racing'?'is-racing':''} relative h-14 sm:h-16 flex items-center px-3">
+                        <div id="track-rank-${p.id}" class="w-7 h-7 rounded-full bg-slate-950/80 border border-amber-400/40 flex items-center justify-center font-display text-xs text-amber-200 z-10 shadow">
+                            ${positions[p.id]}
                         </div>
                         <div class="relative flex-1 h-full mx-3 track-inner">
-                            <div id="runner-${p.id}" class="absolute top-1/2 -translate-y-1/2 left-0 flex items-center gap-1.5 transition-all duration-150 ease-out race-runner" style="left: 0%;">
-                                <span id="sprite-${p.id}" class="horse-sprite text-3xl sm:text-4xl drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
+                            <div id="runner-${p.id}" class="absolute top-1/2 -translate-y-1/2 left-0 flex items-center gap-1.5 transition-all duration-150 ease-out race-runner" style="left: ${Math.min(79,(p.progress||0)/trackScale*100)}%;">
+                                <span id="sprite-${p.id}" class="horse-sprite ${state.status==='racing'?'horse-galloping':''} text-3xl sm:text-4xl drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
                                     ${p.horseEmoji || style.emoji}
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-950/85 border text-white font-black text-xs whitespace-nowrap shadow-md" style="border-color: ${p.horseColor || style.color}">
-                                    ${escapeHtml(p.name)}
+                                    ${escapeHtml(p.name)} <b id="track-score-${p.id}" class="text-amber-300">${cleanScore(p.progress)}分</b>
                                 </span>
                             </div>
                         </div>
@@ -2601,21 +2602,26 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
             }).join('');
         }
 
+        window.toggleRaceTracks=()=>{state.showAllTracks=!state.showAllTracks;buildRaceTracks();updateRaceVisuals();};
         function updateRaceVisuals() {
             if (!['racing','finished'].includes(state.status)) return;
             const players = Object.values(state.players);
             if (players.length === 0) return;
 
-            const sorted = rankPlayers(players);
+            const sorted = rankedPlayers(players);
+            if(players.length>20&&!state.showAllTracks&&sorted.slice(0,12).map(p=>p.id).join(',')!==state.trackSignature)buildRaceTracks();
 
             const leader = sorted[0];
             const leaderStyle = HORSE_STYLES[(leader.styleIndex || 0) % HORSE_STYLES.length];
-            document.getElementById('live-leader-text').innerHTML = `${leader.horseEmoji || leaderStyle.emoji} ${escapeHtml(leader.name)}`;
+            const tied=sorted.filter(p=>p.rank===1).length;
+            document.getElementById('live-leader-text').innerHTML=tied>1?'🐑 '+tied+' 位並列領先・'+leader.progress+' 分':`${leader.horseEmoji || leaderStyle.emoji} ${escapeHtml(leader.name)} ・ ${leader.progress} 分`;
 
-            const maxProg = 100;
+            const maxProg = Math.max(24,(sorted[0]?.progress||0)*1.27);
             sorted.forEach((p) => {
                 const prog = p.progress || 0;
-                const visualLeft = Math.min(100, (prog / maxProg) * 100);
+                const visualLeft = Math.min(79, (prog / maxProg) * 100);
+                const rankEl=$('track-rank-'+p.id),scoreEl=$('track-score-'+p.id);
+                if(rankEl)rankEl.textContent=p.rank;if(scoreEl)scoreEl.textContent=cleanScore(prog)+'分';
                 const runnerEl = document.getElementById(`runner-${p.id}`);
                 if (runnerEl) {
                     const prevLeft = parseFloat(runnerEl.style.left) || 0;
@@ -2628,7 +2634,7 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
 
             if (state.simPlayerId && state.players[state.simPlayerId]) {
                 const simPct = Math.round(state.players[state.simPlayerId].progress || 0);
-                document.getElementById('sim-player-pct').textContent = `${simPct}%`;
+                document.getElementById('sim-player-pct').textContent = `${simPct} 分`;
             }
         }
 
@@ -2642,73 +2648,63 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
         }
 
         function renderPodium() {
-            const players = state.finalPlayers || rankPlayers(Object.values(state.players));
-
-            const top3 = players.slice(0, 3);
-            const others = players.slice(3);
-
-            const podiumOrder = [
-                { data: top3[1], rank: 2, medal: '🥈', height: 'h-36', border: 'border-slate-300', bg: 'from-slate-300/25 to-slate-600/20', label: '亞軍' },
-                { data: top3[0], rank: 1, medal: '👑', height: 'h-48', border: 'border-amber-400', bg: 'from-amber-400/35 to-yellow-600/20', label: '總冠軍' },
-                { data: top3[2], rank: 3, medal: '🥉', height: 'h-28', border: 'border-amber-600', bg: 'from-amber-700/30 to-orange-900/20', label: '季軍' }
-            ];
-
-            document.getElementById('podium-top3-container').innerHTML = podiumOrder.map(slot => {
-                if (!slot.data) return `<div class="hidden md:block"></div>`;
-                const style = HORSE_STYLES[(slot.data.styleIndex || 0) % HORSE_STYLES.length];
-                const timeStr = slot.data.finishTime ? `${(slot.data.finishTime / 1000).toFixed(2)}s` : `${Math.round(slot.data.progress || 0)}%`;
-                return `
-                    <div class="podium-card flex flex-col items-center ${slot.rank === 1 ? 'order-first md:order-none' : ''}">
-                        <div class="text-4xl mb-1">${slot.medal}</div>
-                        <div class="text-5xl mb-2 drop-shadow-lg">${slot.data.horseEmoji || style.emoji}</div>
-                        <div class="font-black text-lg sm:text-xl text-white mb-1">${escapeHtml(slot.data.name)}</div>
-                        <div class="text-xs text-amber-300 font-bold mb-3">成績：${timeStr}</div>
-                        <div class="w-full ${slot.height} rounded-t-2xl bg-gradient-to-b ${slot.bg} border-t-4 ${slot.border} flex flex-col items-center justify-center shadow-xl">
-                            <span class="font-display text-3xl text-white">#${slot.rank}</span>
-                            <span class="text-xs font-bold text-amber-100">${slot.label}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const othersContainer = document.getElementById('podium-others-container');
-            if (others.length === 0) {
-                othersContainer.classList.add('hidden');
-            } else {
-                othersContainer.classList.remove('hidden');
-                othersContainer.innerHTML = others.map((p, idx) => {
-                    const style = HORSE_STYLES[(p.styleIndex || 0) % HORSE_STYLES.length];
-                    const pct = Math.min(100, Math.round(p.progress || 0));
-                    return `
-                        <div class="flex items-center justify-between py-2 px-3 border-b border-white/10 last:border-0 text-sm">
-                            <div class="flex items-center gap-2">
-                                <span class="font-display text-amber-300 w-6">#${idx + 4}</span>
-                                <span>${p.horseEmoji || style.emoji}</span>
-                                <span class="font-bold text-white">${escapeHtml(p.name)}</span>
-                            </div>
-                            <span class="text-xs text-sky-300 font-bold">進度 ${pct}%</span>
-                        </div>
-                    `;
-                }).join('');
+            const players=rankedPlayers(state.finalPlayers||Object.values(state.players));
+            const champions=players.filter(p=>p.rank===1);
+            $('podium-champion-note').textContent=champions.length>1?'🏆 '+champions.length+' 位並列冠軍・'+champions[0].progress+' 分':champions.length?'🏆 冠軍得分 '+champions[0].progress+' 分':'本局尚無成績';
+            if(state.resultsConfirmed===false)$('podium-champion-note').textContent='⚠️ 暫存成績・尚未確認，請重試連線後再頒獎';
+            const top3=players.slice(0,3), others=players.slice(3), slots=[top3[1],top3[0],top3[2]];
+            function theme(p){
+                if(p.rank===1)return {medal:'👑',height:'h-48',border:'border-amber-400',bg:'from-amber-400/35 to-yellow-600/20',label:champions.length>1?'並列冠軍':'總冠軍'};
+                if(p.rank===2)return {medal:'🥈',height:'h-36',border:'border-slate-300',bg:'from-slate-300/25 to-slate-600/20',label:'亞軍'};
+                if(p.rank===3)return {medal:'🥉',height:'h-28',border:'border-amber-600',bg:'from-amber-700/30 to-orange-900/20',label:'季軍'};
+                return {medal:'🏅',height:'h-28',border:'border-amber-600',bg:'from-amber-700/30 to-orange-900/20',label:'第 '+p.rank+' 名'};
             }
+            $('podium-top3-container').innerHTML=slots.map((p,i)=>{
+                if(!p)return '<div class="hidden md:block"></div>';
+                const slot=theme(p);
+                return `<div class="podium-card flex flex-col items-center ${i===1?'order-first md:order-none':''}">
+                    <div class="text-4xl mb-1">${slot.medal}</div>
+                    <div class="text-5xl mb-2 drop-shadow-lg">${p.horseEmoji}</div>
+                    <div class="font-black text-lg sm:text-xl text-white mb-1">${escapeHtml(p.name)}</div>
+                    <div class="text-sm text-amber-300 font-bold mb-3">成績：${p.progress} 分</div>
+                    <div class="w-full ${slot.height} rounded-t-2xl bg-gradient-to-b ${slot.bg} border-t-4 ${slot.border} flex flex-col items-center justify-center shadow-xl">
+                      <span class="font-display text-3xl text-white">#${p.rank}</span><span class="text-xs font-bold text-amber-100">${slot.label}</span>
+                    </div></div>`;
+            }).join('');
+            const list=$('podium-others-container');list.classList.toggle('hidden',!others.length);
+            list.innerHTML=others.map(p=>`<div class="flex items-center justify-between py-2 px-3 border-b border-white/10 last:border-0 text-sm">
+                <div class="flex items-center gap-2"><span class="font-display text-amber-300 w-6">#${p.rank}</span><span>${p.horseEmoji}</span><span class="font-bold text-white">${escapeHtml(p.name)}</span></div>
+                <span class="text-xs text-sky-300 font-bold">${p.progress} 分</span></div>`).join('');
         }
 
-
-/* Game engine v2 — the UI and original sound routines above are retained. */
+/* Game engine v6 TIMED SCORE — Firebase multiplayer only, low-read fanout; original visuals, audio, and controls preserved. */
 const $ = id => document.getElementById(id);
 const uid = () => globalThis.crypto?.randomUUID?.() || (Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
 const initialHtml = '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const state = {
     mode:'landing', transport:'none', roomCode:'', roomId:'', roundId:'', status:'waiting',
-    durationSec:45, allowTap:false, goal:324, startsAt:0, endsAt:0, players:Object.create(null),
+    durationSec:45, allowTap:false, goal:450, startsAt:0, endsAt:0, players:Object.create(null),
     myPlayerId:null, simPlayerId:null, finalPlayers:null, timer:null, botTimer:null,
-    roomUnsub:null, playersUnsub:null, syncGeneration:0, operation:0, busy:false,
-    authoritative:false, roomData:null, score:0, scoreCount:0, committed:0, finishTime:null,
-    inFlight:false, flushTimer:null, lastStatus:'', confirmed:false, ending:false, ownedPlayers:new Map()
+    roomUnsub:null, playersUnsub:null, rankUnsub:null, rankRound:'', leaderData:null, syncGeneration:0, operation:0, busy:false,
+    authoritative:false, roomData:null, score:0, scoreCount:0, committed:0, finishTime:null, clockOffset:0, lastInputAt:0, lastInputPerf:-Infinity, lastSimInput:-Infinity,
+    inFlight:false, flushTimer:null, lastStatus:'', quotaPaused:false, syncPaused:false, confirmed:false, ending:false, ownedPlayers:new Map()
 };
 let sdk, auth, db, currentUser, initPromise, motionGranted=false, lastShakeTime=0, lastAcc=null, motionSamples=0;
 let motionWatch=null, simDrawerOpen=false, lastNotice=0;
-const MAX_PLAYERS=200, SYNC_GRACE=3000;
+const MAX_PLAYERS=150, SYNC_GRACE=6500, INPUT_INTERVAL=100;
+const gameNow=()=>Date.now()+(state.clockOffset||0);
+const cleanScore=value=>Math.max(0,Math.min(100000,Math.floor(Number(value)||0)));
+const scoreLimitAt=(at,startsAt,endsAt)=>Math.max(0,Math.ceil((Math.min(at+1,endsAt)-startsAt)/INPUT_INTERVAL));
+// Score changes stay instantaneous on the phone. Batch network writes by race length.
+const rosterSize=()=>state.roomData?.rosterIds?.length||Object.keys(state.players).length;
+const largeRace=()=>rosterSize()>=80;
+const scoreSyncMs=(duration=state.durationSec)=>largeRace()?(duration<=45?3000:duration<=90?3500:5000):(duration<=45?1500:duration<=90?2400:3500);
+const leaderboardSyncMs=()=>largeRace()?4500:3000;
+const syncJitter=()=>largeRace()?Math.floor(Math.random()*450):0;
+function isAuthLimit(e){return /auth\/(too-many-requests|quota-exceeded)/i.test(String(e?.code||'')+' '+String(e?.message||''));}
+function isQuotaError(e){return !isAuthLimit(e)&&/resource[-_]exhausted|quota exceeded/i.test(String(e?.code||'')+' '+String(e?.message||''));}
+function isPermissionError(e){return /permission[-_]denied/i.test(String(e?.code||'')+' '+String(e?.message||''));}
+function runCloudTx(fn,maxAttempts=2){return sdk.runTransaction(db,fn,{maxAttempts});}
 function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function showToast(message,type='info'){
     const el=document.createElement('div');
@@ -2722,16 +2718,16 @@ function badge(message,kind='wait',retry=false){
     $('connection-badge').dataset.kind=kind;
     $('reconnect-btn').classList.toggle('hidden',!retry);
 }
-function errorText(e){const c=e?.code||e?.message||String(e);if(/permission-denied/i.test(c))return 'Firestore 權限不足（請檢查資料庫規則）';if(/operation-not-allowed/i.test(c))return 'Firebase 尚未開啟匿名登入';if(/api-key|apiKey/i.test(c))return 'Firebase 金鑰設定有誤';if(/network|unavailable|timeout|fetch|load/i.test(c))return '網路或 Firebase 無法連線（請重試）';return String(c).slice(0,140);}
+function errorText(e){if(isAuthLimit(e))return '匿名登入頻率受限，請換用行動網路或稍後再試（建議活動前預先連線）';if(isQuotaError(e))return 'Firestore 免費額度已用完，請等每日額度重設';const c=e?.code||e?.message||String(e);if(/permission-denied/i.test(c))return 'Firestore 權限不足（請檢查資料庫規則）';if(/operation-not-allowed/i.test(c))return 'Firebase 尚未開啟匿名登入';if(/api-key|apiKey/i.test(c))return 'Firebase 金鑰設定有誤';if(/network|unavailable|timeout|fetch|load/i.test(c))return '網路或 Firebase 無法連線（請重試）';return String(c).slice(0,140);}
 function withTimeout(p,ms=8500){let t;return Promise.race([Promise.resolve(p),new Promise((_,reject)=>t=setTimeout(()=>reject(new Error('timeout')),ms))]).finally(()=>clearTimeout(t));}
 function publicUrl(){try{const el=$('custom-public-url-input');const raw=el.value.trim();const url=new URL(raw||location.href);if(url.protocol!=='https:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(url.hostname)||/usercontent\.goog|chatgpt\.com|sandbox/.test(url.hostname))return null;url.hash='';url.search='';return url;}catch{return null;}}
-function shareUrl(){const url=publicUrl();if(!url||state.transport!=='cloud'||!state.confirmed)return '';url.searchParams.set('room',state.roomCode);return url.href;}
+function shareUrl(){const url=publicUrl();if(!url||state.transport!=='cloud'||!state.confirmed)return '';url.searchParams.set('room',state.roomCode);url.searchParams.set('v','6');return url.href;}
 function updateHostQrDisplay(){
     const url=shareUrl(), img=$('host-qr-img'), fallback=$('host-qr-fallback');
     $('host-share-url').value=url;
     $('fallback-code-text').textContent=state.roomCode;
     img.classList.add('hidden');fallback.classList.remove('hidden');
-    if(!url){img.removeAttribute('src');fallback.querySelector('p').textContent=state.transport==='local'?'單機試玩・不支援跨手機加入':'請部署公開 HTTPS 網址後更新 QR';return;}
+    if(!url){img.removeAttribute('src');fallback.querySelector('p').textContent='請部署公開 HTTPS 網址後更新 QR';return;}
     try{
         const qr=new QRCodeBundle(-1,0); qr.addData(url);qr.make();
         const n=qr.getModuleCount(), margin=4, canvas=document.createElement('canvas'), size=6;
@@ -2742,6 +2738,8 @@ function updateHostQrDisplay(){
     }catch(e){fallback.querySelector('p').textContent='QR 無法產生，請複製公開連結或輸入房號';console.warn(e);}
 }
 window.applyCustomPublicUrl=()=>{if(!publicUrl()){showToast('請輸入實際可由手機開啟的公開 HTTPS 網址','error');return;}try{localStorage.setItem('hci-game-public-url', $('custom-public-url-input').value.trim());}catch{}updateHostQrDisplay();showToast(state.transport==='cloud'?'已更新 QR Code':'網址已保存，正式雲端房間建立後才可掃碼');};
+window.showLargeQR=()=>{const url=shareUrl(),src=$('host-qr-img').src;if(!url||!src){notice('目前沒有可放大的 QR Code');return;}$('large-qr-img').src=src;$('large-qr-code').textContent=state.roomCode;$('large-qr-overlay').classList.remove('hidden');};
+window.closeLargeQR=()=>$('large-qr-overlay').classList.add('hidden');
 window.copyJoinUrl=async()=>{const url=shareUrl();if(!url){showToast('目前沒有可供手機加入的公開房間網址','error');return;}try{await navigator.clipboard.writeText(url);}catch{const input=$('host-share-url');input.select();try{if(!document.execCommand('copy'))throw Error();}catch{showToast('請手動複製連結','error');return;}}showToast('已複製加入連結');};
 window.downloadStandaloneHtml=()=>{const url=URL.createObjectURL(new Blob([initialHtml],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 window.toggleMute=()=>{sfx.muted=!sfx.muted;if(!sfx.muted)sfx.init();$('sound-icon').textContent=sfx.muted?'🔇':'🔊';showToast(sfx.muted?'音效已靜音':'音效已開啟');};
@@ -2758,7 +2756,7 @@ async function initFirebase(){
             auth=authM.getAuth(app);db=fsM.getFirestore(app);sdk={...authM,...fsM};
         }
         if(!currentUser){
-            await withTimeout(sdk.setPersistence(auth,sdk.browserSessionPersistence).catch(()=>{}),4000);
+            await withTimeout(sdk.setPersistence(auth,sdk.browserLocalPersistence).catch(()=>sdk.setPersistence(auth,sdk.browserSessionPersistence)).catch(()=>{}),4000);
             await withTimeout(auth.authStateReady(),4500);
             currentUser=auth.currentUser||(await withTimeout(sdk.signInAnonymously(auth),8500)).user;
         }
@@ -2766,56 +2764,69 @@ async function initFirebase(){
     })().finally(()=>{initPromise=null;});
     return initPromise;
 }
-const appId='party-horse-race-v1';
+const appId='party-horse-race-v6-timed'; // isolates old clients that listen to the entire roster
+const leaderboardRef=(code=state.roomCode,round=state.roundId)=>sdk.doc(db,'artifacts',appId,'public','data','leaderboards',code+'_'+round);
 const roomRef=(code=state.roomCode)=>sdk.doc(db,'artifacts',appId,'public','data','rooms',code);
 const playersCol=(code=state.roomCode)=>sdk.collection(db,'artifacts',appId,'public','data','room_'+code+'_players');
 const playerRef=(id,code=state.roomCode)=>sdk.doc(db,'artifacts',appId,'public','data','room_'+code+'_players',id);
+function clockProbe(){return typeof sdk?.serverTimestamp==='function'?{clockProbe:sdk.serverTimestamp()}:{};}
+async function calibrateClock(ref,sendAt,ackAt,op){
+    if(typeof sdk?.serverTimestamp!=='function')return;
+    try{
+        const snap=await withTimeout(sdk.getDocFromServer(ref),3000);
+        const millis=snap.data()?.clockProbe?.toMillis?.();
+        if(op!==state.operation||!Number.isFinite(millis))return;
+        // The commit timestamp occurs before its acknowledgement. Use a bounded network-delay estimate.
+        const estimate=millis-ackAt+Math.min(250,Math.max(0,ackAt-sendAt)/4);
+        if(Math.abs(estimate)>300)state.clockOffset=estimate;
+    }catch(e){console.warn('時鐘校正略過',e);}
+}
 function generateRoomCode(){return Array.from({length:4},()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');}
 function roomSettings(){
     const durationSec=Number($('race-goal-select').value)||45;
-    return {durationSec,allowTap:durationSec===180,goal:Math.round(durationSec*7.2)};
+    return {durationSec,allowTap:durationSec===180,goal:durationSec*10};
 }
 function normalizePlayer(data,id){
     const styleIndex=Math.max(0,Math.min(HORSE_STYLES.length-1,Math.floor(Number(data.styleIndex)||0))), style=HORSE_STYLES[styleIndex];
     return {id:String(id),name:String(data.name||'羊選手').slice(0,20),styleIndex,horseEmoji:style.emoji,horseColor:style.color,isBot:!!data.isBot,
-        roomId:data.roomId||'',roundId:data.roundId||'',progress:Math.max(0,Math.min(100,Number(data.progress)||0)),finishTime:Number(data.finishTime)>0?Number(data.finishTime):null,joinedAt:Number(data.joinedAt)||0};
+        roomId:data.roomId||'',roundId:data.roundId||'',progress:cleanScore(data.progress),finishTime:null,joinedAt:Number(data.joinedAt)||0};
 }
 function newPlayer(id,name,isBot=false){
     return normalizePlayer({name,styleIndex:Object.keys(state.players).length%HORSE_STYLES.length,isBot,roomId:state.roomId,roundId:state.roundId,progress:0,finishTime:null,joinedAt:Date.now()},id);
 }
-function rankPlayers(list){return [...list].sort((a,b)=>{
-    if(a.finishTime&&b.finishTime&&a.finishTime!==b.finishTime)return a.finishTime-b.finishTime;
-    if(!!a.finishTime!==!!b.finishTime)return a.finishTime?-1:1;
-    return b.progress-a.progress||a.joinedAt-b.joinedAt||a.id.localeCompare(b.id);
-});}
+function rankPlayers(list){return [...list].sort((a,b)=>cleanScore(b.progress)-cleanScore(a.progress)||a.joinedAt-b.joinedAt||a.id.localeCompare(b.id));}
+function rankedPlayers(list){
+    const sorted=rankPlayers(list);let previousScore=null,rank=0;
+    return sorted.map((p,i)=>{const points=cleanScore(p.progress);if(points!==previousScore){rank=i+1;previousScore=points;}return {...p,progress:points,rank};});
+}
 function currentRoster(){
     const ids=state.roomData?.rosterIds;
     return Object.values(state.players).filter(p=>p.roomId===state.roomId&&(!ids||ids.includes(p.id)));
 }
-function resetPlayerScore(){state.score=0;state.committed=0;state.scoreCount=0;state.finishTime=null;state.inFlight=false;clearTimeout(state.flushTimer);state.flushTimer=null;$('player-tap-counter').textContent='0';setPlayerProgress(0,'-');}
+function resetPlayerScore(){state.syncPaused=state.quotaPaused;state.score=0;state.committed=0;state.scoreCount=0;state.finishTime=null;state.lastInputAt=0;state.lastInputPerf=-Infinity;state.inFlight=false;clearTimeout(state.flushTimer);state.flushTimer=null;$('player-tap-counter').textContent='0';setPlayerProgress(0,'-');}
 function cleanupTimers(){clearInterval(state.timer);clearInterval(state.botTimer);clearTimeout(state.flushTimer);clearTimeout(motionWatch);state.timer=state.botTimer=state.flushTimer=motionWatch=null;$('countdown-overlay').classList.add('hidden');}
-function detach(){state.syncGeneration++;state.roomUnsub?.();state.playersUnsub?.();state.roomUnsub=state.playersUnsub=null;}
+function detach(){state.syncGeneration++;state.roomUnsub?.();state.playersUnsub?.();state.rankUnsub?.();state.roomUnsub=state.playersUnsub=state.rankUnsub=null;state.rankRound='';state.leaderData=null;}
 function switchView(viewName){
     state.mode=viewName;['landing','host','player'].forEach(name=>$('view-'+name).classList.toggle('hidden',name!==viewName));
     $('toggle-sim-btn').classList.toggle('hidden',viewName!=='host');if(viewName!=='host')closeSimDrawer();
 }
 function stopMotion(){window.removeEventListener('devicemotion',onDeviceMotion);clearTimeout(motionWatch);motionWatch=null;}
 function clearSession(){
-    state.operation++;detach();cleanupTimers();stopMotion();sfx.stopBgm();screenKeepAwake.disable();state.players=Object.create(null);state.ownedPlayers.clear();
-    Object.assign(state,{transport:'none',roomCode:'',roomId:'',roundId:'',status:'waiting',startsAt:0,endsAt:0,myPlayerId:null,simPlayerId:null,finalPlayers:null,roomData:null,confirmed:false,authoritative:false,ending:false,busy:false,lastStatus:''});
-    resetPlayerScore();$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');$('sim-player-pct').textContent='0%';
+    window.closeLargeQR();state.operation++;detach();cleanupTimers();stopMotion();sfx.stopBgm();screenKeepAwake.disable();state.players=Object.create(null);state.ownedPlayers.clear();
+    Object.assign(state,{transport:'none',roomCode:'',roomId:'',roundId:'',status:'waiting',startsAt:0,endsAt:0,myPlayerId:null,simPlayerId:null,finalPlayers:null,roomData:null,confirmed:false,authoritative:false,ending:false,busy:false,lastStatus:'',quotaPaused:false,syncPaused:false,leaderData:null,clockOffset:0,lastSimInput:-Infinity});
+    resetPlayerScore();$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');$('sim-player-pct').textContent='0 分';
 }
 window.returnToLanding=()=>{
     if(state.busy||state.ending){notice('正在處理，請稍候再離開');return;}
     if(state.mode==='host'&&state.transport==='cloud'&&state.confirmed){
         if(!confirm('離開將關閉目前雲端房間，確定？'))return;
         const ref=roomRef(), rid=state.roomId;
-        sdk.runTransaction(db,async t=>{const snap=await t.get(ref);if(snap.exists()&&snap.data().roomId===rid)t.update(ref,{status:'closed',endedAt:Date.now()});}).catch(e=>console.warn('關房失敗',e));
+        runCloudTx(async t=>{const snap=await t.get(ref);if(snap.exists()&&snap.data().roomId===rid)t.update(ref,{status:'closed',endedAt:Date.now()});}).catch(e=>console.warn('關房失敗',e));
     }else if(state.mode==='player'&&state.transport==='cloud'&&state.status==='waiting'&&state.myPlayerId){
         const ref=playerRef(state.myPlayerId), r=roomRef(), rid=state.roomId;
-        sdk.runTransaction(db,async t=>{const snap=await t.get(r);if(snap.exists()&&snap.data().roomId===rid&&snap.data().status==='waiting')t.delete(ref);}).catch(()=>{});
+        runCloudTx(async t=>{const snap=await t.get(r);if(snap.exists()&&snap.data().roomId===rid&&snap.data().status==='waiting')t.delete(ref);}).catch(()=>{});
     }
-    clearSession();switchView('landing');badge('選擇遊戲模式');
+    clearSession();switchView('landing');badge('V6 限時積分版・選擇遊戲模式');
 };
 window.leavePlayerMode=window.returnToLanding;
 function showHostSubStage(stage){['lobby','race-arena','podium'].forEach((id,i)=>$('host-'+id).classList.toggle('hidden',id!==({lobby:'lobby',racing:'race-arena',podium:'podium'}[stage])));}
@@ -2825,35 +2836,54 @@ function setupHostView(){
     renderLobbyPlayers();showHostSubStage('lobby');switchView('host');updateHostQrDisplay();sfx.startBgm('lobby');screenKeepAwake.enable();
 }
 let retryAction=null;
+window.prewarmAuth=async()=>{
+    if(state.mode!=='landing'||state.busy)return;
+    state.busy=true;retryAction=window.prewarmAuth;badge('正在預先連線…','wait');
+    try{
+        await initFirebase();
+        badge('匿名登入完成・可在同一瀏覽器參賽','ok');
+        $('prewarm-btn').textContent='✓ 已預先連線（請使用同一瀏覽器）';
+        showToast('匿名登入完成！請保留瀏覽器資料，活動時掃碼或輸入房號即可。');
+    }catch(e){cloudFailure(e);}
+    finally{state.busy=false;}
+};
 function cloudFailure(e,retry=true){
-    console.warn(e);badge('連線異常：'+errorText(e),'bad',retry);
+    console.warn(e);
+    if(isQuotaError(e)){
+        state.quotaPaused=true;state.syncPaused=true;
+        clearTimeout(state.flushTimer);state.flushTimer=null;
+        badge('免費額度用完・暫停雲端連線','bad',true);
+        showToast('Firebase 配額已耗盡；請停止重複連線，等待每日額度重設後再重試。','error');
+        return;
+    }
+    badge('連線異常：'+errorText(e),'bad',retry);
     notice('雲端連線異常：'+errorText(e));
 }
-window.initHostMode=async(local=false)=>{
+window.initHostMode=async()=>{
     if(state.busy)return;clearSession();const token=state.operation;state.busy=true;sfx.init();
-    Object.assign(state,roomSettings(),{transport:local?'local':'cloud',roomId:uid(),roundId:uid(),status:'waiting'});
-    if(local){state.roomCode=generateRoomCode();state.confirmed=true;state.busy=false;setupHostView();badge('單機模式・不跨裝置','local');return;}
-    retryAction=()=>window.initHostMode(false);badge('正在建立雲端房間…','wait');
+    Object.assign(state,roomSettings(),{transport:'cloud',roomId:uid(),roundId:uid(),status:'waiting'});
+    retryAction=()=>window.initHostMode();badge('正在建立雲端房間…','wait');
     try{
         await initFirebase();if(token!==state.operation)return;
         let created=false;
         for(let n=0;n<5&&!created;n++){
             const code=generateRoomCode(), ref=roomRef(code);
-            const data={roomCode:code,roomId:state.roomId,roundId:state.roundId,ownerId:currentUser.uid,status:'waiting',durationSec:state.durationSec,allowTap:state.allowTap,goal:state.goal,createdAt:Date.now(),startsAt:0,endsAt:0,rosterIds:null,results:null};
-            created=await withTimeout(sdk.runTransaction(db,async t=>{const old=await t.get(ref);if(old.exists())return false;t.set(ref,data);return true;}));
-            if(created){state.roomCode=code;state.roomData=data;}
+            const data={roomCode:code,roomId:state.roomId,roundId:state.roundId,ownerId:currentUser.uid,status:'waiting',durationSec:state.durationSec,allowTap:state.allowTap,goal:state.goal,createdAt:Date.now(),startsAt:0,endsAt:0,rosterIds:null,results:null,...clockProbe()};
+            const sentAt=Date.now();
+            created=await withTimeout(runCloudTx(async t=>{const old=await t.get(ref);if(old.exists())return false;t.set(ref,data);return true;},1));
+            if(created){state.roomCode=code;state.roomData=data;await calibrateClock(ref,sentAt,Date.now(),token);}
         }
         if(!created)throw Error('房號生成失敗，請重試');
         if(token!==state.operation)return;
         state.confirmed=true;setupHostView();subscribeHost();badge('雲端房間已建立','ok');showToast('房間 '+state.roomCode+' 已建立；請由同一公開 HTTPS 網站加入');
-    }catch(e){if(token===state.operation){state.transport='none';cloudFailure(e);showToast('可按「重試連線」或選擇單機試玩。','error');}}
-    finally{if(token===state.operation)state.busy=false;}
+    }catch(e){if(token===state.operation){state.transport='none';cloudFailure(e);showToast('可在確認網路或免費額度後按「重試連線」。','error');}}
+    finally{if(token===state.operation){state.busy=false;}}
 };
 function subscribeHost(){
     detach();const gen=state.syncGeneration, rid=state.roomId;
     state.playersUnsub=sdk.onSnapshot(playersCol(),{includeMetadataChanges:true},snap=>{
         if(gen!==state.syncGeneration||state.roomId!==rid)return;
-        if(snap.metadata.fromCache){badge('雲端玩家資料暫離線','bad',true);return;}
+        if(snap.metadata.fromCache){state.authoritative=false;if(!state.quotaPaused)badge('雲端玩家資料暫離線','bad',true);return;}
         state.authoritative=true;
         const fresh=Object.create(null);
         snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId!==rid)return;
@@ -2865,19 +2895,19 @@ function subscribeHost(){
         if(state.status!=='waiting'&&state.roomData?.rosterIds){for(const id of Object.keys(fresh))if(!state.roomData.rosterIds.includes(id))delete fresh[id];}
         state.players=fresh;
         if(state.simPlayerId&&!fresh[state.simPlayerId]&&state.status==='waiting')resetSim();
-        if(state.status==='waiting')renderLobbyPlayers();else if(state.status==='racing')updateRaceVisuals();
-        if(!state.ending&&!state.busy)badge('雲端即時連線','ok');
+        if(state.status==='waiting'){renderLobbyPlayers();}else if(state.status==='racing'&&!largeRace())updateRaceVisuals();
+        if(!state.ending&&!state.busy&&!state.quotaPaused)badge('雲端即時連線・省流量','ok');
     },e=>{if(gen===state.syncGeneration){state.authoritative=false;cloudFailure(e);}});
 }
 function resetSim(){state.simPlayerId=null;$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');}
 function syncOwned(p){if(state.transport==='cloud')state.ownedPlayers.set(p.id,{...p});}
 async function saveOwned(){
-    if(state.transport!=='cloud'||!state.ownedPlayers.size)return;
+    if(state.transport!=='cloud'||!state.ownedPlayers.size||state.quotaPaused)return;
     const rid=state.roomId, round=state.roundId, code=state.roomCode;
     const pending=[...state.ownedPlayers.values()].filter(p=>p.roundId===round);
     if(!pending.length)return;
     const r=roomRef(code), refs=pending.map(p=>playerRef(p.id,code));
-    await withTimeout(sdk.runTransaction(db,async t=>{
+    await withTimeout(runCloudTx(async t=>{
         const room=await t.get(r);
         if(!room.exists()||room.data().roomId!==rid||room.data().roundId!==round||!['countdown','racing','settling'].includes(room.data().status))return;
         const docs=await Promise.all(refs.map(ref=>t.get(ref)));
@@ -2890,10 +2920,10 @@ async function saveOwned(){
     if(state.roomId===rid&&state.roundId===round){for(const p of pending){const latest=state.ownedPlayers.get(p.id);if(latest&&latest.progress===p.progress)state.ownedPlayers.delete(p.id);}}
 }
 async function mutateLobby(fn){
-    if(state.mode!=='host'||state.status!=='waiting'||state.busy)return;
+    if(state.mode!=='host'||state.status!=='waiting'||state.busy||state.quotaPaused)return;
     state.busy=true;const token=state.operation;
     try{await fn();}catch(e){if(token===state.operation)cloudFailure(e);}
-    finally{if(token===state.operation)state.busy=false;}
+    finally{if(token===state.operation){state.busy=false;}}
 }
 window.addSimulatedBots=(count=4)=>mutateLobby(async()=>{
     const names=new Set(Object.values(state.players).map(p=>p.name));const list=[];
@@ -2921,18 +2951,24 @@ window.joinSimPlayer=()=>mutateLobby(async()=>{
     if(state.simPlayerId||Object.keys(state.players).length>=MAX_PLAYERS)return;
     const p=newPlayer('sim_'+uid(),$('sim-name-input').value.trim()||'我自己(測試)');
     if(state.transport==='cloud')await withTimeout(sdk.setDoc(playerRef(p.id),p));
-    state.players[p.id]=p;state.simPlayerId=p.id;renderLobbyPlayers();$('sim-player-label').textContent=p.horseEmoji+' '+p.name;$('sim-player-pct').textContent='0%';$('sim-join-box').classList.add('hidden');$('sim-control-box').classList.remove('hidden');sfx.playJoinPop();showToast('模擬手機已加入');
+    state.players[p.id]=p;state.simPlayerId=p.id;renderLobbyPlayers();$('sim-player-label').textContent=p.horseEmoji+' '+p.name;$('sim-player-pct').textContent='0 分';$('sim-join-box').classList.add('hidden');$('sim-control-box').classList.remove('hidden');sfx.playJoinPop();showToast('模擬手機已加入');
 });
 function boostOwned(p,delta){
-    if(p.progress>=100||state.status!=='racing'||Date.now()>=state.endsAt)return;
-    p.progress=Math.min(100,p.progress+delta);if(p.progress>=100)p.finishTime=Math.max(1,Date.now()-state.startsAt);syncOwned(p);
+    const now=gameNow();
+    if(state.status!=='racing'||now<state.startsAt||now>=state.endsAt)return;
+    const next=Math.min(scoreLimitAt(now,state.startsAt,state.endsAt),cleanScore(p.progress)+Math.max(0,Math.floor(delta)));
+    if(next>p.progress){p.progress=next;p.finishTime=null;syncOwned(p);}
 }
-window.handleSimTap=()=>{if(state.mode!=='host'||state.status!=='racing'||!state.players[state.simPlayerId]){notice('請先開始比賽再模擬搖晃');return;}boostOwned(state.players[state.simPlayerId],2.1/state.goal*100);sfx.playGallopTick();updateRaceVisuals();};
+window.handleSimTap=()=>{
+    if(state.mode!=='host'||state.status!=='racing'||!state.players[state.simPlayerId]){notice('請先開始比賽再模擬搖晃');return;}
+    const now=performance.now();if(now-state.lastSimInput<INPUT_INTERVAL)return;state.lastSimInput=now;
+    boostOwned(state.players[state.simPlayerId],1);sfx.playGallopTick();updateRaceVisuals();
+};
 window.addEventListener('keydown',e=>{if(e.code==='Space'&&state.mode==='host'&&simDrawerOpen&&state.simPlayerId&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)){e.preventDefault();window.handleSimTap();}});
-function hostRoomPatch(patch){const ref=roomRef(),rid=state.roomId,owner=currentUser.uid;return sdk.runTransaction(db,async t=>{const s=await t.get(ref);if(!s.exists()||s.data().roomId!==rid||s.data().ownerId!==owner)throw Error('房間已失效');t.update(ref,patch);});}
+function hostRoomPatch(patch){const ref=roomRef(),rid=state.roomId,owner=currentUser.uid;return runCloudTx(async t=>{const s=await t.get(ref);if(!s.exists()||s.data().roomId!==rid||s.data().ownerId!==owner)throw Error('房間已失效');t.update(ref,patch);});}
 function syncRoomLocal(data){state.roomData=data;Object.assign(state,{roundId:data.roundId,durationSec:data.durationSec,allowTap:data.allowTap,goal:data.goal,startsAt:data.startsAt||0,endsAt:data.endsAt||0});}
 window.startCountdown=async()=>{
-    if(state.mode!=='host'||state.status!=='waiting'||state.busy)return;
+    if(state.mode!=='host'||state.status!=='waiting'||state.busy||state.quotaPaused)return;
     if(!Object.keys(state.players).length){notice('請先加入至少 1 位玩家或 AI 機器人');return;}
     state.busy=true;const token=state.operation;const config=roomSettings(), roundId=uid();
     try{
@@ -2945,68 +2981,91 @@ window.startCountdown=async()=>{
             state.players=fresh;
         }
         if(token!==state.operation)return;
-        const startsAt=Date.now()+3000;
+        const startsAt=gameNow()+3000;
         let data={...config,roundId,status:'countdown',startsAt,endsAt:startsAt+config.durationSec*1000,rosterIds:Object.keys(state.players),results:null,prepareId:roundId};
         if(state.transport==='cloud'){
             const ref=roomRef(),rid=state.roomId,refs=data.rosterIds.map(id=>playerRef(id));
-            data=await withTimeout(sdk.runTransaction(db,async t=>{
+            data=await withTimeout(runCloudTx(async t=>{
                 const room=await t.get(ref);if(!room.exists()||room.data().roomId!==rid||room.data().prepareId!==roundId||room.data().status!=='preparing')throw Error('開始指令已失效');
-                const docs=await Promise.all(refs.map(r=>t.get(r)));
-                if(docs.some(d=>!d.exists()||d.data().roomId!==rid))throw Error('參賽名單已變更，請重新開始');
-                const start=Date.now()+5500,patch={...data,startsAt:start,endsAt:start+config.durationSec*1000};
+                // With the roster locked, batch updates use the server roster snapshot.
+                const start=gameNow()+(refs.length>=80?8000:5500),patch={...data,startsAt:start,endsAt:start+config.durationSec*1000};
                 for(const r of refs)t.update(r,{roundId,progress:0,finishTime:null});
                 t.update(ref,patch);return patch;
-            }),8500);
-            if(Date.now()>=data.startsAt)throw Error('同步倒數超時，請重新開始');
+            }),12000);
+            if(gameNow()>=data.startsAt)throw Error('同步倒數超時，請重新開始');
         }
         if(token!==state.operation)return;
-        state.ownedPlayers.clear();
+        state.ownedPlayers.clear();state.lastSimInput=-Infinity;
         Object.values(state.players).forEach(p=>Object.assign(p,{roundId,progress:0,finishTime:null}));
         syncRoomLocal({...state.roomData,...data});state.status='countdown';state.finalPlayers=null;state.ending=false;
-        $('sim-player-pct').textContent='0%';$('live-leader-text').textContent='準備起跑...';$('race-timer-text').textContent=config.durationSec.toFixed(1)+'s';
-        sfx.stopBgm();buildRaceTracks();showHostSubStage('racing');$('countdown-overlay').classList.remove('hidden');
+        $('sim-player-pct').textContent='0 分';$('live-leader-text').textContent='準備起跑...';$('race-timer-text').textContent=config.durationSec.toFixed(1)+'s';
+        sfx.stopBgm();state.showAllTracks=false;state.trackSignature='';buildRaceTracks();showHostSubStage('racing');$('countdown-overlay').classList.remove('hidden');
         if(state.transport==='cloud')badge('雲端倒數已同步','ok');
         let previous='';const tick=()=>{
             if(state.mode!=='host')return;
-            const now=Date.now();
+            const now=gameNow();
             if(state.status==='countdown'){
                 const remaining=state.startsAt-now;
                 const num=remaining>0?String(Math.ceil(remaining/1000)):'GO!';
                 if(num!==previous){previous=num;$('countdown-number').textContent=num;sfx.playCountdownBeep(num==='GO!');}
-                if(remaining<=0){state.status='racing';if(state.transport==='cloud'){const ref=roomRef(),id=state.roomId,round=state.roundId;sdk.runTransaction(db,async t=>{const snap=await t.get(ref);if(snap.exists()&&snap.data().roomId===id&&snap.data().roundId===round&&snap.data().status==='countdown')t.update(ref,{status:'racing'});}).catch(e=>console.warn('起跑狀態延後同步',e));}setTimeout(()=>$('countdown-overlay').classList.add('hidden'),350);sfx.startBgm('racing');document.querySelectorAll('.race-track-lane').forEach(el=>el.classList.add('is-racing'));document.querySelectorAll('.horse-sprite').forEach(el=>el.classList.add('horse-galloping'));startBots();}
+                if(remaining<=0){state.status='racing';setTimeout(()=>$('countdown-overlay').classList.add('hidden'),350);sfx.startBgm('racing');document.querySelectorAll('.race-track-lane').forEach(el=>el.classList.add('is-racing'));document.querySelectorAll('.horse-sprite').forEach(el=>el.classList.add('horse-galloping'));startBots();}
             }
             if(state.status==='racing'){
                 $('race-timer-text').textContent=Math.max(0,(state.endsAt-now)/1000).toFixed(1)+'s';
-                if(now>=state.endsAt)finishRace(false);
+                if(now>=state.endsAt)finishRace();
             }
         };tick();state.timer=setInterval(tick,80);
     }catch(e){
         if(token===state.operation){cloudFailure(e);if(state.transport==='cloud'){
             const r=roomRef(),rid=state.roomId;
-            await withTimeout(sdk.runTransaction(db,async t=>{
+            await withTimeout(runCloudTx(async t=>{
                 const room=await t.get(r);if(room.exists()&&room.data().roomId===rid&&room.data().prepareId===roundId&&['preparing','countdown'].includes(room.data().status))t.update(r,{status:'waiting',startsAt:0,endsAt:0,rosterIds:null,prepareId:null});
             }),4000).catch(()=>{});subscribeHost();
         }showToast('尚未開始比賽，請確認連線後重新開始','error');}
     }finally{if(token===state.operation)state.busy=false;}
 };
 let ownedSaving=null;
+let rankSaving=null, lastRankSignature='', lastRankAttempt=0;
+function publishLeaderboard(force=false){
+    if(state.mode!=='host'||state.transport!=='cloud'||state.status!=='racing'||state.quotaPaused||!navigator.onLine||rankSaving)return Promise.resolve(false);
+    const now=Date.now();if(!force&&now-lastRankAttempt<leaderboardSyncMs())return Promise.resolve(false);
+    const roster=rankedPlayers(currentRoster()), ranks=Object.fromEntries(roster.map(p=>[p.id,p.rank])), signature=state.roundId+':'+roster.map(p=>p.id+'='+p.rank).join(',');
+    // Most ticks have no change in order; skip identical snapshots.
+    if(signature===lastRankSignature)return Promise.resolve(false);
+    lastRankAttempt=now;
+    const ref=leaderboardRef(), token=state.operation, round=state.roundId, rid=state.roomId;
+    const data={roomId:rid,roundId:round,ranks,count:roster.length,updatedAt:now};
+    const promise=sdk.setDoc(ref,data).then(()=>{
+        if(token===state.operation&&round===state.roundId)lastRankSignature=signature;
+        return true;
+    }).catch(e=>{
+        if(token===state.operation&&round===state.roundId){
+            if(isQuotaError(e))cloudFailure(e);else console.warn('名次摘要未能同步',e);
+        }
+        return false;
+    }).finally(()=>{if(rankSaving===promise)rankSaving=null;});
+    rankSaving=promise;return promise;
+}
 function startBots(){
     clearInterval(state.botTimer);
-    let lastSync=0;
+    let lastSync=0;lastRankSignature='';lastRankAttempt=0;
     state.botTimer=setInterval(()=>{
-        if(state.status!=='racing'||Date.now()>=state.endsAt)return;
-        for(const p of Object.values(state.players))if(p.isBot)boostOwned(p,(Math.random()<.22?2.8+Math.random()*3.8:1.1+Math.random()*2.2)*100/state.goal);
+        if(state.status!=='racing'||gameNow()>=state.endsAt)return;
+        for(const p of Object.values(state.players))if(p.isBot)boostOwned(p,1+Math.floor(Math.random()*3));
         updateRaceVisuals();
-        if(state.transport==='cloud'&&!ownedSaving&&Date.now()-lastSync>=900){
-            lastSync=Date.now();ownedSaving=saveOwned().catch(cloudFailure).finally(()=>ownedSaving=null);
+        if(state.transport==='cloud'&&!state.quotaPaused&&navigator.onLine){
+            if(!ownedSaving&&Date.now()-lastSync>=Math.max(2000,scoreSyncMs())){
+                lastSync=Date.now();ownedSaving=saveOwned().catch(e=>cloudFailure(e)).finally(()=>ownedSaving=null);
+            }
+            publishLeaderboard();
         }
     },280);
+    publishLeaderboard(true);
 }
-window.forceFinishRace=()=>{if(state.status==='countdown'||state.status==='racing')finishRace(true);};
 function displayResults(list,confirmed){
-    state.finalPlayers=rankPlayers(list);state.status='finished';state.ending=false;cleanupTimers();sfx.stopBgm();
+    state.finalPlayers=rankedPlayers(list);state.resultsConfirmed=confirmed;state.status='finished';state.ending=false;cleanupTimers();sfx.stopBgm();
     renderPodium();showHostSubStage('podium');
-    if(confirmed||state.transport==='local'){sfx.playVictoryFanfare();celebrate();badge(state.transport==='local'?'單機結果':'雲端成績已確認',state.transport==='local'?'local':'ok');}
+    if(confirmed){sfx.playVictoryFanfare();celebrate();badge('雲端成績已確認','ok');}
     else badge('暫存結果・請重試確認','bad',true);
 }
 function celebrate(){
@@ -3027,6 +3086,8 @@ function celebrate(){
 }
 async function finalizeCloud(){
     const token=state.operation,rid=state.roomId,round=state.roundId;
+    if(gameNow()<state.endsAt)throw Error('比賽時間尚未結束');
+    if(state.quotaPaused)throw Object.assign(Error('resource-exhausted'),{code:'resource-exhausted'});
     // Close scoring first: the transaction checks the round on every player update.
     if(ownedSaving)await ownedSaving;
     await saveOwned();
@@ -3035,65 +3096,68 @@ async function finalizeCloud(){
     const snap=await withTimeout(sdk.getDocsFromServer(playersCol()),6000);
     const list=[];snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId===rid&&p.roundId===round&&state.roomData.rosterIds.includes(p.id))list.push(p);});
     if(token!==state.operation)return;
-    const results=rankPlayers(list).map(p=>({id:p.id,progress:p.progress,finishTime:p.finishTime}));
+    if(list.length!==state.roomData.rosterIds.length)throw Error('正式成績名單不完整，請重試確認');
+    const results=rankedPlayers(list).map(p=>({id:p.id,progress:p.progress,rank:p.rank}));
     await withTimeout(hostRoomPatch({status:'finished',results,endsAt:state.endsAt}),6000);
     if(token!==state.operation)return;
     state.roomData={...state.roomData,status:'finished',results};state.ownedPlayers.clear();displayResults(list,true);
 }
-async function finishRace(force=false){
-    if(state.mode!=='host'||state.ending||!['countdown','racing'].includes(state.status))return;
+async function finishRace(){
+    if(state.mode!=='host'||state.ending||state.status!=='racing'||gameNow()<state.endsAt)return;
     state.ending=true;state.status='settling';clearInterval(state.timer);clearInterval(state.botTimer);$('countdown-overlay').classList.add('hidden');sfx.stopBgm();
     document.querySelectorAll('.is-racing,.horse-galloping').forEach(e=>e.classList.remove('is-racing','horse-galloping'));
-    if(force)state.endsAt=Math.min(state.endsAt,Date.now());
     $('race-timer-text').textContent='0.0s';$('live-leader-text').textContent='成績結算中…';
-    if(state.transport==='local'){displayResults(currentRoster(),true);return;}
     const token=state.operation;
     try{
-        // Stop clients at once on an early end, then allow already recorded inputs to flush.
-        if(force)await withTimeout(hostRoomPatch({endsAt:state.endsAt}),4500);
+        // The deadline is fixed. Allow only already recorded inputs to finish syncing.
         await new Promise(r=>setTimeout(r,SYNC_GRACE));if(token!==state.operation)return;
         await finalizeCloud();
     }catch(e){if(token===state.operation){console.warn(e);displayResults(currentRoster(),false);showToast('雲端成績尚未核實，請恢復網路後按重試連線。','error');}}
 }
 window.resetToLobby=async()=>{
-    if(state.mode!=='host'||state.status!=='finished'||state.busy)return;
+    if(state.mode!=='host'||state.status!=='finished'||state.busy||state.quotaPaused)return;
     if(state.transport==='cloud'&&state.roomData?.status!=='finished'){showToast('請先重試確認雲端成績，再開下一局','error');return;}
     state.busy=true;const token=state.operation, round=uid();
     try{
         const data={...roomSettings(),roundId:round,status:'waiting',startsAt:0,endsAt:0,rosterIds:null,results:null};
         if(state.transport==='cloud'){
             const snap=await withTimeout(sdk.getDocsFromServer(playersCol()));
-            const ref=roomRef(),rid=state.roomId,prev=state.roundId,refs=snap.docs.filter(d=>d.data().roomId===rid).map(d=>d.ref);
-            const fresh=await withTimeout(sdk.runTransaction(db,async t=>{
+            const ref=roomRef(),rid=state.roomId,prev=state.roundId,docs=snap.docs.filter(d=>d.data().roomId===rid);
+            const fresh=await withTimeout(runCloudTx(async t=>{
                 const r=await t.get(ref);if(!r.exists()||r.data().roomId!==rid||r.data().roundId!==prev||r.data().status!=='finished')throw Error('房間狀態已變更，請重試連線');
-                const docs=await Promise.all(refs.map(r=>t.get(r))),out=Object.create(null);
-                for(let i=0;i<docs.length;i++){const d=docs[i];if(d.exists()&&d.data().roomId===rid){t.update(refs[i],{roundId:round,progress:0,finishTime:null});out[d.id]=normalizePlayer({...d.data(),roundId:round,progress:0,finishTime:null},d.id);}}
+                const out=Object.create(null);
+                for(const d of docs){t.update(d.ref,{roundId:round,progress:0,finishTime:null});out[d.id]=normalizePlayer({...d.data(),roundId:round,progress:0,finishTime:null},d.id);}
                 t.update(ref,{...data,prepareId:null});return out;
             }));state.players=fresh;
         }
         if(token!==state.operation)return;
         cleanupTimers();state.ownedPlayers.clear();state.status='waiting';state.finalPlayers=null;state.ending=false;syncRoomLocal({...state.roomData,...data});
         Object.values(state.players).forEach(p=>Object.assign(p,{progress:0,finishTime:null,roundId:round}));
-        $('sim-player-pct').textContent='0%';showHostSubStage('lobby');renderLobbyPlayers();sfx.startBgm('lobby');if(state.transport==='cloud')subscribeHost();
+        $('sim-player-pct').textContent='0 分';showHostSubStage('lobby');renderLobbyPlayers();sfx.startBgm('lobby');if(state.transport==='cloud')subscribeHost();
     }catch(e){if(token===state.operation)cloudFailure(e);}
     finally{if(token===state.operation)state.busy=false;}
 };
-function setPlayerProgress(pct,rank){
-    pct=Math.max(0,Math.min(100,Number(pct)||0));
-    $('player-progress-bar').style.width=pct+'%';$('player-progress-pct').textContent=Math.floor(pct)+'%';
+function setPlayerProgress(points,rank){
+    points=cleanScore(points);
+    $('player-progress-pct').textContent=points+' 分';
+    $('player-tap-counter').textContent=String(points);
+    $('player-final-score').textContent=points+' 分';
     if(rank!==undefined){$('player-rank-display').textContent=rank;$('player-final-rank').textContent=rank;const medals={'#1':'👑','#2':'🥈','#3':'🥉'};$('player-finish-medal').textContent=medals[rank]||'🏅';}
 }
+function updatePhoneTimeBar(phase){
+    const fraction=phase==='waiting'||phase==='countdown'?0:phase==='finished'||phase==='settling'?1:Math.max(0,Math.min(1,(gameNow()-state.startsAt)/Math.max(1,state.endsAt-state.startsAt)));
+    $('player-progress-bar').style.width=(fraction*100)+'%';
+}
 function playerPhase(){
-    if(state.transport==='practice')return Date.now()>=state.endsAt?'finished':'racing';
     const data=state.roomData;if(!data)return 'waiting';
     if(data.status==='closed'||data.status==='finished'||data.status==='settling')return data.status;
     if(data.status==='waiting')return 'waiting';if(data.status==='preparing')return 'countdown';
-    if(!data.startsAt||Date.now()<data.startsAt)return 'countdown';
-    return Date.now()>=data.endsAt?'settling':'racing';
+    if(!data.startsAt||gameNow()<data.startsAt)return 'countdown';
+    return gameNow()>=data.endsAt?'settling':'racing';
 }
 function refreshPlayer(){
     if(state.mode!=='player')return;
-    const phase=playerPhase();state.status=phase;
+    const phase=playerPhase();state.status=phase;updatePhoneTimeBar(phase);
     const text=$('player-status-text'), button=$('player-shake-btn'), previous=state.lastStatus;
     const finished=phase==='finished'||phase==='closed';
     $('player-active-arena').classList.toggle('hidden',finished);$('player-finish-arena').classList.toggle('hidden',!finished);
@@ -3102,14 +3166,15 @@ function refreshPlayer(){
     button.setAttribute('aria-disabled',String(phase!=='racing'||!state.allowTap));
     let label='';
     if(phase==='waiting')label='✅ 已就緒！等待主持人開跑';
-    if(phase==='countdown')label=state.startsAt>Date.now()?'⏱️ 預備！'+Math.ceil((state.startsAt-Date.now())/1000)+' 秒後開始':'⏱️ 主持人準備開跑…';
-    if(phase==='racing')label=state.score>=100?'🏁 已衝線！等待其他選手':('🔥 比賽進行中！ '+Math.max(0,Math.ceil((state.endsAt-Date.now())/1000))+' 秒');
+    if(phase==='countdown')label=state.startsAt>gameNow()?'⏱️ 預備！'+Math.ceil((state.startsAt-gameNow())/1000)+' 秒後開始':'⏱️ 主持人準備開跑…';
+    if(phase==='racing')label='🔥 比賽進行中！ 剩餘 '+Math.max(0,Math.ceil((state.endsAt-gameNow())/1000))+' 秒';
     if(phase==='settling')label='🏁 成績結算中，請保持網路連線…';
     if(phase==='finished')label='🏆 比賽結束！';
     if(phase==='closed')label='房間已關閉，請返回首頁';
+    if(phase==='settling'&&previous!==phase&&state.transport==='cloud'&&state.score>state.committed)forceFlush();
     text.textContent=label;
     text.className='text-sm font-black '+(phase==='racing'?'text-rose-400':phase==='waiting'?'text-emerald-300':'text-amber-300');
-    if(finished&&previous!==phase&&phase==='finished'){sfx.playVictoryFanfare();celebrate();if(state.transport==='practice'){setPlayerProgress(state.score,'#1');badge('單機練習已完成','local');}}
+    if(finished&&previous!==phase&&phase==='finished'){sfx.playVictoryFanfare();celebrate();}
     if(phase==='closed'&&previous!==phase){setPlayerProgress(state.score,'-');badge('房間已關閉','bad');}
     state.lastStatus=phase;
 }
@@ -3117,50 +3182,63 @@ function renderPlayerRank(){
     const me=state.myPlayerId, room=state.roomData;
     if(room?.status==='finished'&&Array.isArray(room.results)){
         const ix=room.results.findIndex(p=>p.id===me), result=room.results[ix];
-        setPlayerProgress(result?.progress||0,ix<0?'-':'#'+(ix+1));return;
+        state.score=state.committed=cleanScore(result?.progress);state.scoreCount=state.score;
+        setPlayerProgress(state.score,ix<0?'-':'#'+(result.rank||ix+1));return;
     }
-    const roster=room?.rosterIds;
-    const list=Object.values(state.players).filter(p=>(!roster||roster.includes(p.id))&&p.roundId===state.roundId);
-    const mine=list.find(p=>p.id===me);
-    if(mine){
+    const mine=state.players[me];
+    if(mine&&mine.roundId===state.roundId){
         if(mine.progress>state.committed)state.committed=mine.progress;
-        state.score=Math.max(state.score,mine.progress);if(mine.finishTime)state.finishTime=mine.finishTime;
-        const rank=rankPlayers(list.map(p=>p.id===me?{...p,progress:state.score,finishTime:state.finishTime}:p)).findIndex(p=>p.id===me);
-        setPlayerProgress(state.score,rank<0?'-':'#'+(rank+1));$('player-lane-tag').textContent='第 '+((roster?roster.indexOf(me):list.findIndex(p=>p.id===me))+1)+' 跑道';
+        state.score=Math.max(state.score,mine.progress);state.scoreCount=state.score;
     }
+    const lane=room?.rosterIds?.indexOf(me)??-1;
+    $('player-lane-tag').textContent=lane>=0?'第 '+(lane+1)+' 跑道':'等待分配跑道';
+    const summary=state.leaderData;
+    const rank=summary?.roomId===state.roomId&&summary?.roundId===state.roundId?summary.ranks?.[me]:null;
+    setPlayerProgress(state.score,Number.isInteger(rank)&&rank>0?'#'+rank:'-');
+}
+function syncRankSubscription(){
+    const round=state.roundId, phase=state.roomData?.status;
+    const needed=state.mode==='player'&&state.transport==='cloud'&&['countdown','racing','settling'].includes(phase);
+    if(!needed){state.rankUnsub?.();state.rankUnsub=null;state.rankRound='';state.leaderData=null;return;}
+    if(state.rankRound===round&&state.rankUnsub)return;
+    state.rankUnsub?.();state.leaderData=null;state.rankRound=round;
+    const gen=state.syncGeneration;
+    state.rankUnsub=sdk.onSnapshot(leaderboardRef(state.roomCode,round),{includeMetadataChanges:true},snap=>{
+        if(gen!==state.syncGeneration||round!==state.roundId||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+        if(snap.exists()&&snap.data().roomId===state.roomId&&snap.data().roundId===round){state.leaderData=snap.data();renderPlayerRank();}
+    },e=>{if(gen===state.syncGeneration&&round===state.roundId){if(isQuotaError(e))cloudFailure(e);else console.warn('排名暫未同步',e);}});
 }
 function applyPlayerRoom(data){
-    if(data.roomId!==state.roomId||data.status==='closed'){state.roomData={...data,status:'closed'};refreshPlayer();return;}
-    if(data.roundId!==state.roundId){resetPlayerScore();state.lastStatus='';}
+    if(data.roomId!==state.roomId||data.status==='closed'){state.roomData={...data,status:'closed'};syncRankSubscription();refreshPlayer();return;}
+    if(data.roundId!==state.roundId){resetPlayerScore();state.lastStatus='';state.leaderData=null;}
     syncRoomLocal(data);
     if(data.rosterIds&&!data.rosterIds.includes(state.myPlayerId)){
         state.roomData={...data,status:'closed'};showToast('本局名單已鎖定，請等待下一局或重新加入','error');
     }
-    refreshPlayer();renderPlayerRank();
+    syncRankSubscription();refreshPlayer();renderPlayerRank();
 }
 function subscribePlayer(){
-    detach();let gen=state.syncGeneration, rid=state.roomId, seenMe=!!state.players[state.myPlayerId];
+    detach();const gen=state.syncGeneration, rid=state.roomId, id=state.myPlayerId;let seenMe=!!state.players[id];
     state.roomUnsub=sdk.onSnapshot(roomRef(),{includeMetadataChanges:true},snap=>{
         if(gen!==state.syncGeneration)return;
-        if(snap.metadata.fromCache){badge('離線・等待重新連線','bad',true);return;}
-        if(!snap.exists()||snap.data().roomId!==rid){state.roomData={status:'closed'};refreshPlayer();return;}
-        applyPlayerRoom(snap.data());badge('雲端即時連線','ok');
-        if(state.score>state.committed)scheduleFlush(0);
+        if(snap.metadata.fromCache){if(!state.quotaPaused)badge('離線・等待重新連線','bad',true);return;}
+        if(!snap.exists()||snap.data().roomId!==rid){state.roomData={status:'closed'};syncRankSubscription();refreshPlayer();return;}
+        applyPlayerRoom(snap.data());if(!state.quotaPaused&&!state.syncPaused)badge('雲端即時連線・省流量','ok');
+        if(state.score>state.committed&&!state.syncPaused)scheduleFlush();
     },e=>{if(gen===state.syncGeneration)cloudFailure(e);});
-    state.playersUnsub=sdk.onSnapshot(playersCol(),{includeMetadataChanges:true},snap=>{
-        if(gen!==state.syncGeneration)return;
-        if(snap.metadata.fromCache)return;
-        const fresh=Object.create(null);snap.forEach(d=>{const p=normalizePlayer(d.data(),d.id);if(p.roomId===rid)fresh[p.id]=p;});state.players=fresh;
-        if(fresh[state.myPlayerId])seenMe=true;
-        else if(seenMe){state.roomData={...state.roomData,status:'closed'};refreshPlayer();showToast('已被主持人移出房間','error');return;}
+    // This is one document, not a collection listener. Every contestant sees only their own score.
+    state.playersUnsub=sdk.onSnapshot(playerRef(id),{includeMetadataChanges:true},snap=>{
+        if(gen!==state.syncGeneration||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+        if(snap.exists()&&snap.data().roomId===rid){state.players[id]=normalizePlayer(snap.data(),id);seenMe=true;}
+        else if(seenMe){delete state.players[id];state.roomData={...state.roomData,status:'closed'};syncRankSubscription();refreshPlayer();showToast('已被主持人移出房間','error');return;}
         renderPlayerRank();
     },e=>{if(gen===state.syncGeneration)cloudFailure(e);});
 }
 function setupPlayerView(p){
     $('player-avatar-badge').textContent=p.horseEmoji;$('player-avatar-badge').style.borderColor=p.horseColor;$('player-header-card').style.borderColor=p.horseColor;
     $('player-display-name').textContent=p.name;$('player-horse-title').textContent=HORSE_STYLES[p.styleIndex].title;$('player-horse-title').style.color=p.horseColor;
-    $('player-room-tag').textContent=state.transport==='practice'?'單機練習':'#'+state.roomCode;$('player-lane-tag').textContent='第 1 跑道';
-    resetPlayerScore();state.score=state.committed=p.progress||0;state.finishTime=p.finishTime;setPlayerProgress(state.score,'-');
+    $('player-room-tag').textContent='#'+state.roomCode;$('player-lane-tag').textContent='第 1 跑道';
+    resetPlayerScore();state.score=state.committed=p.progress||0;state.scoreCount=state.score;setPlayerProgress(state.score,'-');
     switchView('player');refreshPlayer();setupShakeDetection();state.timer=setInterval(refreshPlayer,180);sfx.playJoinPop();screenKeepAwake.enable();
 }
 async function enterPlayerMode(roomCode,playerName){
@@ -3170,7 +3248,8 @@ async function enterPlayerMode(roomCode,playerName){
     try{
         await initFirebase();if(token!==state.operation)return;
         const r=roomRef(roomCode), id=currentUser.uid, ref=playerRef(id,roomCode);
-        const response=await withTimeout(sdk.runTransaction(db,async t=>{
+        const sentAt=Date.now();
+        const response=await withTimeout(runCloudTx(async t=>{
             const room=await t.get(r);if(!room.exists())throw Error('找不到房號 '+roomCode);
             const data=room.data();if(!data.roomId)throw Error('主持端版本過舊，請更新新版網頁後重新開房');
             const old=await t.get(ref);
@@ -3178,14 +3257,16 @@ async function enterPlayerMode(roomCode,playerName){
                 if(data.status==='closed')throw Error('房間已關閉');
                 if(data.rosterIds&&!data.rosterIds.includes(id))throw Error('本局已開始，請等下一局');
                 const p=normalizePlayer(old.data(),id);
-                if(data.status==='waiting'&&p.name!==playerName){p.name=playerName;t.update(ref,{name:playerName});}
+                if(data.status==='waiting'&&p.name!==playerName)p.name=playerName;
+                const probe=clockProbe();if(data.status==='waiting'||Object.keys(probe).length)t.update(ref,{...probe,name:p.name});
                 return {data,p};
             }
             if(data.status!=='waiting')throw Error('本局已開始，請等待下一局');
             const p=normalizePlayer({name:playerName,roomId:data.roomId,roundId:data.roundId,styleIndex:Math.floor(Math.random()*HORSE_STYLES.length),progress:0,finishTime:null,joinedAt:Date.now()},id);
-            t.set(ref,p);return {data,p};
-        }),8500);
+            t.set(ref,{...p,...clockProbe()});return {data,p};
+        }),14000);
         if(token!==state.operation)return;
+        await calibrateClock(ref,sentAt,Date.now(),token);if(token!==state.operation)return;
         const {data,p}=response;Object.assign(state,{transport:'cloud',confirmed:true,roomCode,roomId:data.roomId,myPlayerId:id});syncRoomLocal(data);
         state.players[id]=p;setupPlayerView(p);subscribePlayer();badge('已加入雲端房間','ok');showToast('歡迎 '+p.name+' 加入賽局！');
     }catch(e){if(token===state.operation){cloudFailure(e);showToast('尚未加入房間：'+errorText(e),'error');}}
@@ -3197,53 +3278,65 @@ window.joinFromLanding=()=>{
     if(!name){notice('請輸入參賽暱稱');return;}
     sfx.init();requestMotionEarly();enterPlayerMode(code,name);
 };
-window.startPractice=()=>{
-    if(state.busy)return;
-    sfx.init();requestMotionEarly();clearSession();
-    Object.assign(state,{transport:'practice',roomId:uid(),roundId:uid(),status:'racing',durationSec:30,goal:216,allowTap:true,startsAt:Date.now(),endsAt:Date.now()+30000,myPlayerId:'practice'});
-    const p=newPlayer('practice',$('landing-name-input').value.trim()||'練習選手');state.players.practice=p;setupPlayerView(p);setPlayerProgress(0,'#1');badge('單機練習・30 秒','local');showToast('練習開始！30 秒，可按或搖');
-};
-function scheduleFlush(delay=400){
-    if(state.flushTimer||state.inFlight||state.transport!=='cloud')return;
-    state.flushTimer=setTimeout(()=>{state.flushTimer=null;flushPlayerProgress();},delay);
+function scheduleFlush(delay=scoreSyncMs()+syncJitter()){
+    if(state.flushTimer||state.inFlight||state.transport!=='cloud'||state.syncPaused||state.quotaPaused||!navigator.onLine||state.score<=state.committed)return;
+    if(['finished','closed','waiting'].includes(playerPhase())||gameNow()>state.endsAt+SYNC_GRACE)return;
+    // Flush trailing input within grace, stagger large-group commits.
+    const remaining=state.endsAt-gameNow()+200+syncJitter();
+    const wait=remaining>0?Math.min(Math.max(0,delay),remaining):Math.max(0,delay);
+    if(gameNow()+wait>state.endsAt+SYNC_GRACE)return;
+    state.flushTimer=setTimeout(()=>{state.flushTimer=null;flushPlayerProgress();},wait);
+}
+function forceFlush(){
+    clearTimeout(state.flushTimer);state.flushTimer=null;scheduleFlush(syncJitter());
 }
 async function flushPlayerProgress(){
-    if(state.mode!=='player'||state.transport!=='cloud'||state.inFlight||state.score<=state.committed)return;
-    if(state.status==='finished'||state.status==='closed'||Date.now()>state.endsAt+SYNC_GRACE)return;
+    if(state.mode!=='player'||state.transport!=='cloud'||state.inFlight||state.score<=state.committed||state.quotaPaused||state.syncPaused||!navigator.onLine)return;
+    if(['finished','closed','waiting'].includes(playerPhase())||gameNow()>state.endsAt+SYNC_GRACE)return;
     const token=state.operation, rid=state.roomId, round=state.roundId, ref=playerRef(state.myPlayerId), r=roomRef();
-    const target=state.score, finish=state.finishTime;state.inFlight=true;
+    const target=cleanScore(state.score), lastInputAt=state.lastInputAt;state.inFlight=true;
     try{
-        // A monotonic absolute score makes repeated submissions idempotent. A room+round
-        // transaction prevents stale requests from a previous round affecting a new round.
-        const committed=await withTimeout(sdk.runTransaction(db,async t=>{
+        const committed=await withTimeout(runCloudTx(async t=>{
             const room=await t.get(r), player=await t.get(ref);
             if(!room.exists()||!player.exists())throw Error('房間或選手不存在');
-            const info=room.data(), p=player.data(), now=Date.now();
+            const info=room.data(), p=player.data(), now=gameNow();
             if(info.roomId!==rid||info.roundId!==round||p.roomId!==rid||p.roundId!==round||
                !['countdown','racing'].includes(info.status)||now<info.startsAt||now>info.endsAt+SYNC_GRACE||
-               !info.rosterIds?.includes(ref.id))return null;
-            const next=Math.max(Number(p.progress)||0,target);
-            const patch={progress:Math.min(100,next)};
-            if(next>=100&&!p.finishTime)patch.finishTime=Math.max(1,Math.min(info.endsAt-info.startsAt,finish||now-info.startsAt));
-            t.update(ref,patch);return next;
-        }),4500);
+               !info.rosterIds?.includes(ref.id)||lastInputAt<info.startsAt||lastInputAt>=info.endsAt)return null;
+            const previous=cleanScore(p.progress);
+            const next=Math.max(previous,Math.min(target,scoreLimitAt(lastInputAt,info.startsAt,info.endsAt)));
+            if(next<=previous)return previous;
+            t.update(ref,{progress:next});return next;
+        },2),5000);
         if(token!==state.operation||round!==state.roundId)return;
-        if(committed!==null){state.committed=Math.max(state.committed,committed);badge('雲端即時連線','ok');}
-        else{state.committed=state.score;showToast('本局計分已截止，請查看正式結果');}
-    }catch(e){if(token===state.operation&&round===state.roundId){badge('進度待同步・請保持連線','bad',true);console.warn(e);}}
-    finally{
-        if(token===state.operation&&round===state.roundId){state.inFlight=false;if(state.score>state.committed&&Date.now()<=state.endsAt+SYNC_GRACE)scheduleFlush(650);}
+        if(committed!==null){state.committed=Math.max(state.committed,committed);if(committed<target){state.score=Math.max(state.committed,state.score-(target-committed));state.scoreCount=state.score;setPlayerProgress(state.score);}badge('雲端即時連線・省流量','ok');}
+        else{state.syncPaused=true;showToast('本局計分已截止，請查看正式結果');}
+    }catch(e){
+        if(token===state.operation&&round===state.roundId){
+            if(isQuotaError(e))cloudFailure(e);
+            else if(isPermissionError(e)){state.syncPaused=true;cloudFailure(e);}
+            else{badge('分數待同步・請保持連線','bad',true);console.warn(e);}
+        }
+    }finally{
+        if(token===state.operation&&round===state.roundId){
+            state.inFlight=false;
+            if(state.score>state.committed&&!state.syncPaused&&!state.quotaPaused&&gameNow()<=state.endsAt+SYNC_GRACE)scheduleFlush(scoreSyncMs()+syncJitter());
+        }
     }
 }
 function triggerPlayerBoost(source){
-    if(state.mode!=='player'||playerPhase()!=='racing'||state.score>=100)return;
+    if(state.mode!=='player'||playerPhase()!=='racing')return;
+    if(source!=='shake'&&source!=='tap')return;
     if(source==='tap'&&!state.allowTap){notice('此局僅限搖晃，點擊不計分');return;}
-    state.score=Math.min(100,state.score+2.1/state.goal*100);state.scoreCount++;
-    if(state.score>=100&&!state.finishTime)state.finishTime=Math.max(1,Date.now()-state.startsAt);
-    $('player-tap-counter').textContent=String(state.scoreCount);
+    const now=gameNow(), perf=performance.now();
+    if(now<state.startsAt||now>=state.endsAt||perf-state.lastInputPerf<INPUT_INTERVAL)return;
+    const limit=scoreLimitAt(now,state.startsAt,state.endsAt);
+    if(state.score>=limit)return;
+    state.lastInputPerf=perf;state.lastInputAt=now;
+    state.score=cleanScore(state.score)+1;state.scoreCount=state.score;
     setPlayerProgress(state.score);renderPlayerRank();
     const btn=$('player-shake-btn');btn.classList.add('pressed');setTimeout(()=>btn.classList.remove('pressed'),70);sfx.playGallopTick();
-    if(state.transport==='cloud')scheduleFlush();
+    scheduleFlush();
 }
 window.handlePlayerPointer=e=>{if(e?.button!==undefined&&e.button!==0)return;if(e?.pointerType)e.preventDefault();triggerPlayerBoost('tap');};
 function motionMessage(s){$('motion-status-pill').textContent=s;}
@@ -3254,7 +3347,7 @@ function installMotion(){
 }
 function setupShakeDetection(){
     lastAcc=null;lastShakeTime=0;motionSamples=0;stopMotion();
-    if(!window.isSecureContext){$('ios-motion-btn').classList.add('hidden');motionMessage('⚠️ 搖晃感應需要 HTTPS 網頁；請使用公開網址或單機點擊練習。');return;}
+    if(!window.isSecureContext){$('ios-motion-btn').classList.add('hidden');motionMessage('⚠️ 搖晃感應需要 HTTPS 網頁；請使用正式公開 HTTPS 網址。');return;}
     if(typeof window.DeviceMotionEvent==='undefined'){motionMessage('⚠️ 此裝置不支援搖晃感應。180 秒模式可點擊；電腦可用主持端模擬器。');return;}
     if(typeof window.DeviceMotionEvent.requestPermission==='function'&&!motionGranted){$('ios-motion-btn').classList.remove('hidden');motionMessage('👆 請點上方按鈕授權 iPhone 動作與方向感應');}
     else installMotion();
@@ -3289,8 +3382,8 @@ function onDeviceMotion(e){
     const now=performance.now();if(intensity>9&&now-lastShakeTime>=100){lastShakeTime=now;triggerPlayerBoost('shake');}
 }
 window.retryConnection=async()=>{
-    if(state.busy||state.ending)return;
-    if(state.transport!=='cloud'||state.mode==='landing'){if(retryAction)retryAction();else badge('選擇遊戲模式');return;}
+    if(state.busy||state.ending)return;state.quotaPaused=false;state.syncPaused=false;
+    if(state.transport!=='cloud'||state.mode==='landing'){if(retryAction)retryAction();else badge('V6 限時積分版・選擇遊戲模式');return;}
     state.busy=true;badge('重新連線中…','wait');
     try{
         await initFirebase();
@@ -3311,14 +3404,14 @@ window.retryConnection=async()=>{
     finally{state.busy=false;}
 };
 window.addEventListener('offline',()=>{if(state.transport==='cloud'){badge('網路已中斷・等待重連','bad',true);notice('網路已中斷。本局計時仍會繼續，未同步成績可能無法計入。');}});
-window.addEventListener('online',()=>{if(state.transport==='cloud'){badge('網路恢復・正在重連','wait',true);window.retryConnection();}});
+window.addEventListener('online',()=>{if(state.transport==='cloud'&&!state.quotaPaused){badge('網路恢復・正在重連','wait',true);window.retryConnection();}});
 $('race-goal-select').addEventListener('change',()=>{if(state.mode==='host'&&state.status==='waiting'&&!state.busy)Object.assign(state,roomSettings());});
 $('landing-room-input').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4));
 $('landing-name-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.joinFromLanding();});
 try{$('custom-public-url-input').value=localStorage.getItem('hci-game-public-url')||'';}catch{}
 const roomParam=new URLSearchParams(location.search).get('room');
 if(roomParam&&/^[A-Z0-9]{4}$/i.test(roomParam)){ $('landing-room-input').value=roomParam.toUpperCase();$('auto-room-badge').classList.remove('hidden');showToast('已自動帶入房號 '+roomParam.toUpperCase()+'，請輸入暱稱加入'); }
-badge('選擇遊戲模式');
+badge('V6 限時積分版・選擇遊戲模式');
 
 </script>
 </body>
