@@ -471,15 +471,19 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
 #player-shake-btn[aria-disabled=true]{cursor:default}
 #sim-drawer{max-width:calc(100vw - 32px)}
 #host-qr-img{image-rendering:pixelated}
-#race-tracks-container{max-height:calc(100vh - 230px);min-height:420px;overflow-y:auto}
+#race-tracks-container{max-height:calc(100vh - 230px);min-height:420px;overflow-y:auto;overflow-x:hidden}
 .track-inner{margin-right:clamp(85px,16vw,180px);}
-.race-runner{max-width:160px;white-space:nowrap}
-.race-runner>span:last-child{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.race-runner{width:100%;white-space:nowrap;transform:translate3d(0,-50%,0);pointer-events:none}
+.race-runner>span{flex:0 0 auto}
+.race-runner .runner-label{display:flex;align-items:center;gap:4px}
+.race-runner .runner-name{max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.race-runner .runner-distance{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.horse-galloping,.race-track-lane.is-racing{animation:none!important}}
 #live-leader-text{overflow-wrap:anywhere}
 #connection-text{white-space:normal}
 .confetti-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none}
 .celebrate{position:fixed;z-index:100;pointer-events:none;left:50%;top:32%;transform:translateX(-50%);font-size:clamp(36px,8vw,90px);animation:utility-pulse .7s infinite;white-space:nowrap;filter:drop-shadow(0 4px 20px #f5c542)}
-@media(max-width:639px){header{flex-wrap:wrap;gap:8px}header>div:first-child{max-width:100%;flex-wrap:wrap}header>div:last-child{flex-wrap:wrap}#connection-badge{max-width:160px;font-size:10px}#host-lobby>div{width:100%}.track-inner{margin-right:54px}.race-runner>span:last-child{max-width:74px}.race-runner{gap:2px}.race-runner>span:first-child{font-size:24px}}
+@media(max-width:639px){header{flex-wrap:wrap;gap:8px}header>div:first-child{max-width:100%;flex-wrap:wrap}header>div:last-child{flex-wrap:wrap}#connection-badge{max-width:160px;font-size:10px}#host-lobby>div{width:100%}.track-inner{margin-right:54px}.race-runner .runner-name{max-width:48px}.race-runner .runner-label{padding-left:5px;padding-right:5px}.race-runner{gap:2px}.race-runner>span:first-child{font-size:24px}}
 
         :root {
             --bg-royal: #4a060b;
@@ -568,7 +572,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
         .race-track-lane.is-racing {
-            animation: trackScroll 0.7s linear infinite;
+            animation: trackScroll 1.1s linear infinite;
         }
         @keyframes trackScroll {
             0% { background-position: 0 0, 0 0; }
@@ -579,9 +583,9 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
         /* 奔跑彈跳動畫 */
         @keyframes horseGallop {
             0%, 100% { transform: translateY(0) rotate(-3deg) scaleX(-1); }
-            25% { transform: translateY(-7px) rotate(4deg) scaleX(-1); }
-            50% { transform: translateY(-2px) rotate(-2deg) scaleX(-1); }
-            75% { transform: translateY(-8px) rotate(5deg) scaleX(-1); }
+            25% { transform: translateY(-3px) rotate(2deg) scaleX(-1); }
+            50% { transform: translateY(-1px) rotate(-1deg) scaleX(-1); }
+            75% { transform: translateY(-4px) rotate(3deg) scaleX(-1); }
         }
         .horse-sprite {
             display: inline-block;
@@ -589,7 +593,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
             transition: transform 0.1s;
         }
         .horse-galloping {
-            animation: horseGallop 0.3s infinite ease-in-out;
+            animation: horseGallop 0.48s infinite ease-in-out;
         }
 
         /* 塵土粒子動畫 */
@@ -648,7 +652,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
             <div class="bg-white px-2.5 py-1.5 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.4)] shrink-0 flex items-center justify-center transition-transform group-hover:scale-[1.02]">
                 <svg class="h-8 sm:h-10 w-auto aspect-[620/150] block" viewBox="0 0 620 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="華慶工業 HWA CHING iNDUSTRY LOGO">
                     <rect x="4" y="4" width="114" height="142" rx="18" stroke="#14238a" stroke-width="2.5" fill="#ffffff"/>
-                    <path d="M23 22 H47 V53 C53 53 56 50 57 43 V28 C57 23 61 22 68 22 H97 V90 H68 C61 90 57 89 57 84 V69 C56 62 53 59 47 59 V90 H23 V22 Z" fill="#14238a"/>
+                    <path d="M23 22 H47 V53 C53 53 56 50 57 43 V28 C57 23 61 22 68 22 H97 V90 H68 C61 90 57 89 57 84 V79 C56 62 53 59 47 59 V90 H23 V22 Z" fill="#14238a"/>
                     <path d="M4 111 Q17 103 30 111 T56 111 T82 111 T108 111 L118 111 V128 C118 138 110 146 100 146 H22 C12 146 4 138 4 128 Z" fill="#14238a"/>
                     <text x="61" y="136" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" letter-spacing="3">FOAM</text>
                     <g transform="translate(148, 0)">
@@ -664,7 +668,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                     華慶羊王爭霸戰
                 </h1>
                 <p class="font-display text-[10px] sm:text-xs text-amber-200/75 tracking-[0.2em] hidden sm:block">
-                    HCi YEAR-END PARTY SHEEP RACE · V6
+                    HCi YEAR-END PARTY SHEEP RACE · V7
                 </p>
             </div>
         </div>
@@ -733,7 +737,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                         </div>
                         <h3 class="text-2xl font-black text-amber-200 mb-2.5 tracking-wide">建立大螢幕賽局</h3>
                         <p class="text-slate-300 text-sm mb-8 leading-relaxed">
-                            適用於舞台大螢幕投影開局，自動產生專屬房號與 QR Code，邀集全場同仁一同爭奪冠軍榮耀！百人限時競賽・時間到才結算，累積分數最高者獲勝，同分並列。建議每場不超過 150 人。
+                            適用於舞台大螢幕投影開局，自動產生專屬房號與 QR Code，邀集全場同仁一同爭奪冠軍榮耀！百人限時競賽・時間到才結算，累積距離最遠者獲勝（每次有效搖晃增加 1 公尺），同距離並列。建議每場不超過 150 人。
                         </p>
                     </div>
                     <button onclick="initHostMode()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-lg shadow-[0_10px_25px_rgba(245,197,66,0.3)] transition transform active:scale-95 flex items-center justify-center gap-2">
@@ -922,7 +926,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
             <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-sm text-amber-200"><span id="race-view-summary"></span><button id="race-view-toggle" onclick="toggleRaceTracks()" class="hidden px-3 py-1 rounded-lg bg-white/10 border border-amber-400/40 font-bold">顯示全部跑道</button></div>
             <div class="relative flex-1 bg-[#2a0407] rounded-3xl border-2 border-amber-400/40 overflow-hidden flex flex-col justify-center min-h-[430px] shadow-[0_25px_60px_rgba(0,0,0,0.75)]">
                 <div class="absolute left-12 sm:left-16 top-0 bottom-0 w-1 bg-amber-300/45 z-10 flex flex-col justify-between py-2">
-                    <span class="font-display text-[10px] text-amber-200/80 -ml-3.5 bg-slate-950/80 px-1 rounded">SCORE</span>
+                    <span class="font-display text-[10px] text-amber-200/80 -ml-3.5 bg-slate-950/80 px-1 rounded">START</span>
                 </div>
 
                 <div id="race-tracks-container" class="w-full flex flex-col divide-y divide-white/10 z-20 py-2">
@@ -996,8 +1000,8 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
 
         <div class="mb-2 bg-slate-950/65 rounded-2xl p-3 border border-white/10">
             <div class="flex justify-between text-xs font-bold mb-1.5">
-                <span class="text-slate-300">累積得分</span>
-                <span id="player-progress-pct" class="text-amber-300 font-display text-sm">0 分</span>
+                <span class="text-slate-300">累積距離</span>
+                <span id="player-progress-pct" class="text-amber-300 font-display text-sm">0 公尺</span>
             </div>
             <div class="text-[10px] text-slate-400 mb-1">比賽時間進度（不是終點）</div>
             <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden p-0.5">
@@ -1034,7 +1038,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
                     <div id="shake-meter-bar" class="h-full bg-gradient-to-r from-amber-300 to-rose-500 transition-all duration-75" style="width: 0%"></div>
                 </div>
                 <div class="flex items-center justify-center gap-2">
-                    <span class="text-xs text-slate-300 font-bold">累積有效得分：</span>
+                    <span class="text-xs text-slate-300 font-bold">累積奔跑距離（公尺）：</span>
                     <span id="player-tap-counter" class="font-display text-2xl text-amber-300">0</span>
                 </div>
             </div>
@@ -1045,9 +1049,9 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
             <h3 class="text-2xl font-black text-amber-300 mb-1">時間到！比賽結束</h3>
             <p class="text-sm text-slate-300 mb-4">您的最終榮耀名次</p>
             <div id="player-final-rank" class="font-display text-6xl gold-foil-text mb-4">#1</div>
-            <p id="player-final-score" class="text-2xl text-amber-300 font-black mb-3">0 分</p>
+            <p id="player-final-score" class="text-2xl text-amber-300 font-black mb-3">0 公尺</p>
             <p class="text-xs text-amber-200 font-bold bg-slate-950/60 border border-amber-400/25 px-4 py-2 rounded-xl">
-                請查看大螢幕榮耀榜，同分並列名次。
+                請查看大螢幕榮耀榜，同距離並列名次。
             </p>
         </div>
 
@@ -1081,7 +1085,7 @@ html{line-height:1.5}body{margin:0}button,input,select{font:inherit;color:inheri
         <div id="sim-control-box" class="hidden flex flex-col items-center py-2">
             <div class="w-full flex justify-between text-xs mb-2">
                 <span id="sim-player-label" class="font-bold text-amber-300">🐑 我自己</span>
-                <span id="sim-player-pct" class="font-display font-bold text-sky-300">0 分</span>
+                <span id="sim-player-pct" class="font-display font-bold text-sky-300">0 公尺</span>
             </div>
             <button onpointerdown="handleSimTap()" class="shake-btn w-full py-5 rounded-2xl flex flex-col items-center justify-center text-slate-950 font-black active:scale-95">
                 <span class="text-2xl">⚡ 狂點模擬搖一搖！</span>
@@ -2569,88 +2573,119 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
             }).join('');
         }
 
-        function buildRaceTracks() {
-            const container = document.getElementById('race-tracks-container');
-            const all = Object.values(state.players);
-            const limited = all.length>20&&!state.showAllTracks;
-            const ranked=rankedPlayers(all);const positions=Object.fromEntries(ranked.map(p=>[p.id,p.rank]));
-            const players = limited?ranked.slice(0,12):all;
-            const trackScale=Math.max(24,(ranked[0]?.progress||0)*1.27);
-            state.trackSignature=players.map(p=>p.id).join(',');
-            $('race-view-summary').textContent=limited?'領先 12 位／共 '+all.length+' 位・限時計分':'共 '+all.length+' 位・限時計分';
-            $('race-view-toggle').classList.toggle('hidden',all.length<=20);
-            $('race-view-toggle').textContent=state.showAllTracks?'顯示領先 12 位':'顯示全部跑道';
-            container.innerHTML = players.map((p, idx) => {
-                const style = HORSE_STYLES[(p.styleIndex || 0) % HORSE_STYLES.length];
-                return `
-                    <div id="lane-${p.id}" class="race-track-lane ${state.status==='racing'?'is-racing':''} relative h-14 sm:h-16 flex items-center px-3">
-                        <div id="track-rank-${p.id}" class="w-7 h-7 rounded-full bg-slate-950/80 border border-amber-400/40 flex items-center justify-center font-display text-xs text-amber-200 z-10 shadow">
-                            ${positions[p.id]}
-                        </div>
-                        <div class="relative flex-1 h-full mx-3 track-inner">
-                            <div id="runner-${p.id}" class="absolute top-1/2 -translate-y-1/2 left-0 flex items-center gap-1.5 transition-all duration-150 ease-out race-runner" style="left: ${Math.min(79,(p.progress||0)/trackScale*100)}%;">
-                                <span id="sprite-${p.id}" class="horse-sprite ${state.status==='racing'?'horse-galloping':''} text-3xl sm:text-4xl drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">
-                                    ${p.horseEmoji || style.emoji}
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-lg bg-slate-950/85 border text-white font-black text-xs whitespace-nowrap shadow-md" style="border-color: ${p.horseColor || style.color}">
-                                    ${escapeHtml(p.name)} <b id="track-score-${p.id}" class="text-amber-300">${cleanScore(p.progress)}分</b>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.toggleRaceTracks=()=>{state.showAllTracks=!state.showAllTracks;buildRaceTracks();updateRaceVisuals();};
-        function updateRaceVisuals() {
-            if (!['racing','finished'].includes(state.status)) return;
-            const players = Object.values(state.players);
-            if (players.length === 0) return;
-
-            const sorted = rankedPlayers(players);
-            if(players.length>20&&!state.showAllTracks&&sorted.slice(0,12).map(p=>p.id).join(',')!==state.trackSignature)buildRaceTracks();
-
-            const leader = sorted[0];
-            const leaderStyle = HORSE_STYLES[(leader.styleIndex || 0) % HORSE_STYLES.length];
-            const tied=sorted.filter(p=>p.rank===1).length;
-            document.getElementById('live-leader-text').innerHTML=tied>1?'🐑 '+tied+' 位並列領先・'+leader.progress+' 分':`${leader.horseEmoji || leaderStyle.emoji} ${escapeHtml(leader.name)} ・ ${leader.progress} 分`;
-
-            const maxProg = Math.max(24,(sorted[0]?.progress||0)*1.27);
-            sorted.forEach((p) => {
-                const prog = p.progress || 0;
-                const visualLeft = Math.min(79, (prog / maxProg) * 100);
-                const rankEl=$('track-rank-'+p.id),scoreEl=$('track-score-'+p.id);
-                if(rankEl)rankEl.textContent=p.rank;if(scoreEl)scoreEl.textContent=cleanScore(prog)+'分';
-                const runnerEl = document.getElementById(`runner-${p.id}`);
-                if (runnerEl) {
-                    const prevLeft = parseFloat(runnerEl.style.left) || 0;
-                    runnerEl.style.left = `${visualLeft}%`;
-                    if (visualLeft - prevLeft > 0.7) {
-                        spawnDustEffect(runnerEl);
-                    }
-                }
-            });
-
-            if (state.simPlayerId && state.players[state.simPlayerId]) {
-                const simPct = Math.round(state.players[state.simPlayerId].progress || 0);
-                document.getElementById('sim-player-pct').textContent = `${simPct} 分`;
+        // Render position locally; no Firestore operations in the animation loop.
+        const raceMotion={round:null,actors:new Map(),lanes:new Map(),frame:null};
+        function stopRaceMotion(reset=false){
+            if(raceMotion.frame!==null)cancelAnimationFrame(raceMotion.frame);
+            raceMotion.frame=null;
+            if(reset){
+                raceMotion.round=null;raceMotion.actors.clear();raceMotion.lanes.clear();
+                const container=$('race-tracks-container');if(container)container.textContent='';
             }
         }
-
-        function spawnDustEffect(runnerEl) {
-            const dust = document.createElement('div');
-            dust.className = 'dust-particle';
-            dust.style.left = '8px';
-            dust.style.bottom = '2px';
-            runnerEl.appendChild(dust);
-            setTimeout(() => dust.remove(), 450);
+        function ensureRaceMotion(){
+            if(raceMotion.round!==state.roundId){stopRaceMotion(true);raceMotion.round=state.roundId;}
+        }
+        function animatedDistance(actor,now){
+            if(!actor||actor.duration<=0)return actor?.to||0;
+            return actor.from+(actor.to-actor.from)*Math.max(0,Math.min(1,(now-actor.at)/actor.duration));
+        }
+        function trackPercent(distance){
+            // Stable, monotone display scale for this timed round. No finish line.
+            return 80*(-Math.expm1(-Math.max(0,distance)/Math.max(20,state.durationSec*2.4)));
+        }
+        function updateMotionTargets(players,now){
+            for(const p of players){
+                const to=cleanScore(p.progress),old=raceMotion.actors.get(p.id);
+                if(!old){
+                    raceMotion.actors.set(p.id,{from:to,to,at:now,duration:0});continue;
+                }
+                if(old.to===to)continue;
+                const from=animatedDistance(old,now);
+                const seconds=p.isBot||p.id===state.simPlayerId?320:old.to===0?950:scoreSyncMs()*0.92;
+                raceMotion.actors.set(p.id,{from,to,at:now,duration:seconds});
+            }
+        }
+        function drawRaceMotion(now){
+            for(const [id,lane] of raceMotion.lanes){
+                const actor=raceMotion.actors.get(id);
+                const x=trackPercent(animatedDistance(actor,now));
+                if(!Number.isFinite(lane.lastX)||Math.abs(x-lane.lastX)>=0.005||(actor&&now>=actor.at+actor.duration&&x!==lane.lastX)){
+                    lane.runner.style.transform='translate3d('+x.toFixed(4)+'%,-50%,0)';
+                    lane.lastX=x;
+                }
+            }
+        }
+        function animateRaceFrame(now){
+            raceMotion.frame=null;
+            if(state.mode!=='host'||state.status!=='racing'||gameNow()>=state.endsAt)return;
+            drawRaceMotion(now);
+            raceMotion.frame=requestAnimationFrame(animateRaceFrame);
+        }
+        function newRaceLane(p){
+            const style=HORSE_STYLES[(p.styleIndex||0)%HORSE_STYLES.length];
+            const row=document.createElement('div');
+            row.id='lane-'+p.id;
+            row.className='race-track-lane '+(state.status==='racing'?'is-racing ':'')+'relative h-14 sm:h-16 shrink-0 flex items-center px-3';
+            row.innerHTML=`
+                <div class="w-7 h-7 shrink-0 rounded-full bg-slate-950/80 border border-amber-400/40 flex items-center justify-center font-display text-xs text-amber-200 z-10 shadow" data-race-rank></div>
+                <div class="relative flex-1 h-full mx-3 track-inner">
+                    <div class="absolute top-1/2 left-0 flex items-center gap-1.5 race-runner">
+                        <span class="horse-sprite ${state.status==='racing'?'horse-galloping':''} text-3xl sm:text-4xl drop-shadow-[0_4px_6px_rgba(0,0,0,0.7)]">${p.horseEmoji||style.emoji}</span>
+                        <span class="runner-label px-2.5 py-0.5 rounded-lg bg-slate-950/85 border text-white font-black text-xs whitespace-nowrap shadow-md" style="border-color:${p.horseColor||style.color}">
+                            <span class="runner-name">${escapeHtml(p.name)}</span><b class="runner-distance text-amber-300" data-race-distance></b>
+                        </span>
+                    </div>
+                </div>`;
+            return {row,runner:row.querySelector('.race-runner'),rank:row.querySelector('[data-race-rank]'),distance:row.querySelector('[data-race-distance]'),lastX:NaN};
+        }
+        function buildRaceTracks(ranked=rankedPlayers(Object.values(state.players))){
+            ensureRaceMotion();
+            const now=performance.now(),container=$('race-tracks-container');
+            const limited=ranked.length>20&&!state.showAllTracks;
+            const visible=limited?ranked.slice(0,12):ranked;
+            const wanted=new Set(visible.map(p=>p.id));
+            const signature=[...wanted].sort().join(',');
+            updateMotionTargets(ranked,now);
+            if(signature!==state.trackSignature||raceMotion.lanes.size!==wanted.size){
+                // Keep existing lanes mounted and in place; only replace a lane when eligibility changes.
+                const incoming=visible.filter(p=>!raceMotion.lanes.has(p.id));
+                for(const [id,lane] of raceMotion.lanes){
+                    if(wanted.has(id))continue;
+                    raceMotion.lanes.delete(id);
+                    const next=incoming.shift();
+                    if(next){const replacement=newRaceLane(next);lane.row.replaceWith(replacement.row);raceMotion.lanes.set(next.id,replacement);}
+                    else lane.row.remove();
+                }
+                for(const p of incoming){const lane=newRaceLane(p);container.appendChild(lane.row);raceMotion.lanes.set(p.id,lane);}
+                state.trackSignature=signature;
+            }
+            for(const p of visible){
+                const lane=raceMotion.lanes.get(p.id);if(!lane)continue;
+                const rank=String(p.rank),distance=cleanScore(p.progress)+' 公尺';
+                if(lane.rank.textContent!==rank)lane.rank.textContent=rank;
+                if(lane.distance.textContent!==distance)lane.distance.textContent=distance;
+            }
+            $('race-view-summary').textContent=(limited?'領先 12 位／共 ':'共 ')+ranked.length+' 位・限時距離賽';
+            $('race-view-toggle').classList.toggle('hidden',ranked.length<=20);
+            $('race-view-toggle').textContent=state.showAllTracks?'顯示領先 12 位':'顯示全部跑道';
+            drawRaceMotion(now);
+        }
+        window.toggleRaceTracks=()=>{state.showAllTracks=!state.showAllTracks;buildRaceTracks();updateRaceVisuals();};
+        function updateRaceVisuals(){
+            if(state.status!=='racing')return;
+            const sorted=rankedPlayers(Object.values(state.players));if(!sorted.length)return;
+            buildRaceTracks(sorted);
+            const leader=sorted[0],style=HORSE_STYLES[(leader.styleIndex||0)%HORSE_STYLES.length],tied=sorted.filter(p=>p.rank===1).length;
+            $('live-leader-text').textContent=tied>1?'🐑 '+tied+' 位並列領先・'+leader.progress+' 公尺':(leader.horseEmoji||style.emoji)+' '+leader.name+' ・ '+leader.progress+' 公尺';
+            if(state.simPlayerId&&state.players[state.simPlayerId])$('sim-player-pct').textContent=cleanScore(state.players[state.simPlayerId].progress)+' 公尺';
+            if(raceMotion.frame===null&&gameNow()<state.endsAt)raceMotion.frame=requestAnimationFrame(animateRaceFrame);
         }
 
         function renderPodium() {
             const players=rankedPlayers(state.finalPlayers||Object.values(state.players));
             const champions=players.filter(p=>p.rank===1);
-            $('podium-champion-note').textContent=champions.length>1?'🏆 '+champions.length+' 位並列冠軍・'+champions[0].progress+' 分':champions.length?'🏆 冠軍得分 '+champions[0].progress+' 分':'本局尚無成績';
+            $('podium-champion-note').textContent=champions.length>1?'🏆 '+champions.length+' 位並列冠軍・'+champions[0].progress+' 公尺':champions.length?'🏆 冠軍距離 '+champions[0].progress+' 公尺':'本局尚無成績';
             if(state.resultsConfirmed===false)$('podium-champion-note').textContent='⚠️ 暫存成績・尚未確認，請重試連線後再頒獎';
             const top3=players.slice(0,3), others=players.slice(3), slots=[top3[1],top3[0],top3[2]];
             function theme(p){
@@ -2666,7 +2701,7 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
                     <div class="text-4xl mb-1">${slot.medal}</div>
                     <div class="text-5xl mb-2 drop-shadow-lg">${p.horseEmoji}</div>
                     <div class="font-black text-lg sm:text-xl text-white mb-1">${escapeHtml(p.name)}</div>
-                    <div class="text-sm text-amber-300 font-bold mb-3">成績：${p.progress} 分</div>
+                    <div class="text-sm text-amber-300 font-bold mb-3">成績：${p.progress} 公尺</div>
                     <div class="w-full ${slot.height} rounded-t-2xl bg-gradient-to-b ${slot.bg} border-t-4 ${slot.border} flex flex-col items-center justify-center shadow-xl">
                       <span class="font-display text-3xl text-white">#${p.rank}</span><span class="text-xs font-bold text-amber-100">${slot.label}</span>
                     </div></div>`;
@@ -2674,10 +2709,10 @@ function require(name){name=name.replace(/^\.\//, "");if(cache[name])return cach
             const list=$('podium-others-container');list.classList.toggle('hidden',!others.length);
             list.innerHTML=others.map(p=>`<div class="flex items-center justify-between py-2 px-3 border-b border-white/10 last:border-0 text-sm">
                 <div class="flex items-center gap-2"><span class="font-display text-amber-300 w-6">#${p.rank}</span><span>${p.horseEmoji}</span><span class="font-bold text-white">${escapeHtml(p.name)}</span></div>
-                <span class="text-xs text-sky-300 font-bold">${p.progress} 分</span></div>`).join('');
+                <span class="text-xs text-sky-300 font-bold">${p.progress} 公尺</span></div>`).join('');
         }
 
-/* Game engine v6 TIMED SCORE — Firebase multiplayer only, low-read fanout; original visuals, audio, and controls preserved. */
+/* Game engine v7 SMOOTH DISTANCE — Firebase multiplayer only, low-read fanout; original visuals, audio, and controls preserved. */
 const $ = id => document.getElementById(id);
 const uid = () => globalThis.crypto?.randomUUID?.() || (Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
 const initialHtml = '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -2698,8 +2733,8 @@ const scoreLimitAt=(at,startsAt,endsAt)=>Math.max(0,Math.ceil((Math.min(at+1,end
 // Score changes stay instantaneous on the phone. Batch network writes by race length.
 const rosterSize=()=>state.roomData?.rosterIds?.length||Object.keys(state.players).length;
 const largeRace=()=>rosterSize()>=80;
-const scoreSyncMs=(duration=state.durationSec)=>largeRace()?(duration<=45?3000:duration<=90?3500:5000):(duration<=45?1500:duration<=90?2400:3500);
-const leaderboardSyncMs=()=>largeRace()?4500:3000;
+const scoreSyncMs=(duration=state.durationSec)=>largeRace()?(duration<=45?4000:duration<=90?5500:7500):(duration<=45?2500:duration<=90?4000:6000);
+const leaderboardSyncMs=()=>largeRace()?6500:4000;
 const syncJitter=()=>largeRace()?Math.floor(Math.random()*450):0;
 function isAuthLimit(e){return /auth\/(too-many-requests|quota-exceeded)/i.test(String(e?.code||'')+' '+String(e?.message||''));}
 function isQuotaError(e){return !isAuthLimit(e)&&/resource[-_]exhausted|quota exceeded/i.test(String(e?.code||'')+' '+String(e?.message||''));}
@@ -2721,7 +2756,7 @@ function badge(message,kind='wait',retry=false){
 function errorText(e){if(isAuthLimit(e))return '匿名登入頻率受限，請換用行動網路或稍後再試（建議活動前預先連線）';if(isQuotaError(e))return 'Firestore 免費額度已用完，請等每日額度重設';const c=e?.code||e?.message||String(e);if(/permission-denied/i.test(c))return 'Firestore 權限不足（請檢查資料庫規則）';if(/operation-not-allowed/i.test(c))return 'Firebase 尚未開啟匿名登入';if(/api-key|apiKey/i.test(c))return 'Firebase 金鑰設定有誤';if(/network|unavailable|timeout|fetch|load/i.test(c))return '網路或 Firebase 無法連線（請重試）';return String(c).slice(0,140);}
 function withTimeout(p,ms=8500){let t;return Promise.race([Promise.resolve(p),new Promise((_,reject)=>t=setTimeout(()=>reject(new Error('timeout')),ms))]).finally(()=>clearTimeout(t));}
 function publicUrl(){try{const el=$('custom-public-url-input');const raw=el.value.trim();const url=new URL(raw||location.href);if(url.protocol!=='https:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(url.hostname)||/usercontent\.goog|chatgpt\.com|sandbox/.test(url.hostname))return null;url.hash='';url.search='';return url;}catch{return null;}}
-function shareUrl(){const url=publicUrl();if(!url||state.transport!=='cloud'||!state.confirmed)return '';url.searchParams.set('room',state.roomCode);url.searchParams.set('v','6');return url.href;}
+function shareUrl(){const url=publicUrl();if(!url||state.transport!=='cloud'||!state.confirmed)return '';url.searchParams.set('room',state.roomCode);url.searchParams.set('v','7');return url.href;}
 function updateHostQrDisplay(){
     const url=shareUrl(), img=$('host-qr-img'), fallback=$('host-qr-fallback');
     $('host-share-url').value=url;
@@ -2764,7 +2799,7 @@ async function initFirebase(){
     })().finally(()=>{initPromise=null;});
     return initPromise;
 }
-const appId='party-horse-race-v6-timed'; // isolates old clients that listen to the entire roster
+const appId='party-horse-race-v7-distance'; // isolates old clients that listen to the entire roster
 const leaderboardRef=(code=state.roomCode,round=state.roundId)=>sdk.doc(db,'artifacts',appId,'public','data','leaderboards',code+'_'+round);
 const roomRef=(code=state.roomCode)=>sdk.doc(db,'artifacts',appId,'public','data','rooms',code);
 const playersCol=(code=state.roomCode)=>sdk.collection(db,'artifacts',appId,'public','data','room_'+code+'_players');
@@ -2804,7 +2839,7 @@ function currentRoster(){
     return Object.values(state.players).filter(p=>p.roomId===state.roomId&&(!ids||ids.includes(p.id)));
 }
 function resetPlayerScore(){state.syncPaused=state.quotaPaused;state.score=0;state.committed=0;state.scoreCount=0;state.finishTime=null;state.lastInputAt=0;state.lastInputPerf=-Infinity;state.inFlight=false;clearTimeout(state.flushTimer);state.flushTimer=null;$('player-tap-counter').textContent='0';setPlayerProgress(0,'-');}
-function cleanupTimers(){clearInterval(state.timer);clearInterval(state.botTimer);clearTimeout(state.flushTimer);clearTimeout(motionWatch);state.timer=state.botTimer=state.flushTimer=motionWatch=null;$('countdown-overlay').classList.add('hidden');}
+function cleanupTimers(){stopRaceMotion(true);clearInterval(state.timer);clearInterval(state.botTimer);clearTimeout(state.flushTimer);clearTimeout(motionWatch);state.timer=state.botTimer=state.flushTimer=motionWatch=null;$('countdown-overlay').classList.add('hidden');}
 function detach(){state.syncGeneration++;state.roomUnsub?.();state.playersUnsub?.();state.rankUnsub?.();state.roomUnsub=state.playersUnsub=state.rankUnsub=null;state.rankRound='';state.leaderData=null;}
 function switchView(viewName){
     state.mode=viewName;['landing','host','player'].forEach(name=>$('view-'+name).classList.toggle('hidden',name!==viewName));
@@ -2814,7 +2849,7 @@ function stopMotion(){window.removeEventListener('devicemotion',onDeviceMotion);
 function clearSession(){
     window.closeLargeQR();state.operation++;detach();cleanupTimers();stopMotion();sfx.stopBgm();screenKeepAwake.disable();state.players=Object.create(null);state.ownedPlayers.clear();
     Object.assign(state,{transport:'none',roomCode:'',roomId:'',roundId:'',status:'waiting',startsAt:0,endsAt:0,myPlayerId:null,simPlayerId:null,finalPlayers:null,roomData:null,confirmed:false,authoritative:false,ending:false,busy:false,lastStatus:'',quotaPaused:false,syncPaused:false,leaderData:null,clockOffset:0,lastSimInput:-Infinity});
-    resetPlayerScore();$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');$('sim-player-pct').textContent='0 分';
+    resetPlayerScore();$('sim-join-box').classList.remove('hidden');$('sim-control-box').classList.add('hidden');$('sim-player-pct').textContent='0 公尺';
 }
 window.returnToLanding=()=>{
     if(state.busy||state.ending){notice('正在處理，請稍候再離開');return;}
@@ -2826,7 +2861,7 @@ window.returnToLanding=()=>{
         const ref=playerRef(state.myPlayerId), r=roomRef(), rid=state.roomId;
         runCloudTx(async t=>{const snap=await t.get(r);if(snap.exists()&&snap.data().roomId===rid&&snap.data().status==='waiting')t.delete(ref);}).catch(()=>{});
     }
-    clearSession();switchView('landing');badge('V6 限時積分版・選擇遊戲模式');
+    clearSession();switchView('landing');badge('V7 滑順距離版・選擇遊戲模式');
 };
 window.leavePlayerMode=window.returnToLanding;
 function showHostSubStage(stage){['lobby','race-arena','podium'].forEach((id,i)=>$('host-'+id).classList.toggle('hidden',id!==({lobby:'lobby',racing:'race-arena',podium:'podium'}[stage])));}
@@ -2951,7 +2986,7 @@ window.joinSimPlayer=()=>mutateLobby(async()=>{
     if(state.simPlayerId||Object.keys(state.players).length>=MAX_PLAYERS)return;
     const p=newPlayer('sim_'+uid(),$('sim-name-input').value.trim()||'我自己(測試)');
     if(state.transport==='cloud')await withTimeout(sdk.setDoc(playerRef(p.id),p));
-    state.players[p.id]=p;state.simPlayerId=p.id;renderLobbyPlayers();$('sim-player-label').textContent=p.horseEmoji+' '+p.name;$('sim-player-pct').textContent='0 分';$('sim-join-box').classList.add('hidden');$('sim-control-box').classList.remove('hidden');sfx.playJoinPop();showToast('模擬手機已加入');
+    state.players[p.id]=p;state.simPlayerId=p.id;renderLobbyPlayers();$('sim-player-label').textContent=p.horseEmoji+' '+p.name;$('sim-player-pct').textContent='0 公尺';$('sim-join-box').classList.add('hidden');$('sim-control-box').classList.remove('hidden');sfx.playJoinPop();showToast('模擬手機已加入');
 });
 function boostOwned(p,delta){
     const now=gameNow();
@@ -2998,7 +3033,7 @@ window.startCountdown=async()=>{
         state.ownedPlayers.clear();state.lastSimInput=-Infinity;
         Object.values(state.players).forEach(p=>Object.assign(p,{roundId,progress:0,finishTime:null}));
         syncRoomLocal({...state.roomData,...data});state.status='countdown';state.finalPlayers=null;state.ending=false;
-        $('sim-player-pct').textContent='0 分';$('live-leader-text').textContent='準備起跑...';$('race-timer-text').textContent=config.durationSec.toFixed(1)+'s';
+        $('sim-player-pct').textContent='0 公尺';$('live-leader-text').textContent='準備起跑...';$('race-timer-text').textContent=config.durationSec.toFixed(1)+'s';
         sfx.stopBgm();state.showAllTracks=false;state.trackSignature='';buildRaceTracks();showHostSubStage('racing');$('countdown-overlay').classList.remove('hidden');
         if(state.transport==='cloud')badge('雲端倒數已同步','ok');
         let previous='';const tick=()=>{
@@ -3104,7 +3139,7 @@ async function finalizeCloud(){
 }
 async function finishRace(){
     if(state.mode!=='host'||state.ending||state.status!=='racing'||gameNow()<state.endsAt)return;
-    state.ending=true;state.status='settling';clearInterval(state.timer);clearInterval(state.botTimer);$('countdown-overlay').classList.add('hidden');sfx.stopBgm();
+    state.ending=true;state.status='settling';stopRaceMotion();clearInterval(state.timer);clearInterval(state.botTimer);$('countdown-overlay').classList.add('hidden');sfx.stopBgm();
     document.querySelectorAll('.is-racing,.horse-galloping').forEach(e=>e.classList.remove('is-racing','horse-galloping'));
     $('race-timer-text').textContent='0.0s';$('live-leader-text').textContent='成績結算中…';
     const token=state.operation;
@@ -3133,15 +3168,15 @@ window.resetToLobby=async()=>{
         if(token!==state.operation)return;
         cleanupTimers();state.ownedPlayers.clear();state.status='waiting';state.finalPlayers=null;state.ending=false;syncRoomLocal({...state.roomData,...data});
         Object.values(state.players).forEach(p=>Object.assign(p,{progress:0,finishTime:null,roundId:round}));
-        $('sim-player-pct').textContent='0 分';showHostSubStage('lobby');renderLobbyPlayers();sfx.startBgm('lobby');if(state.transport==='cloud')subscribeHost();
+        $('sim-player-pct').textContent='0 公尺';showHostSubStage('lobby');renderLobbyPlayers();sfx.startBgm('lobby');if(state.transport==='cloud')subscribeHost();
     }catch(e){if(token===state.operation)cloudFailure(e);}
     finally{if(token===state.operation)state.busy=false;}
 };
 function setPlayerProgress(points,rank){
     points=cleanScore(points);
-    $('player-progress-pct').textContent=points+' 分';
+    $('player-progress-pct').textContent=points+' 公尺';
     $('player-tap-counter').textContent=String(points);
-    $('player-final-score').textContent=points+' 分';
+    $('player-final-score').textContent=points+' 公尺';
     if(rank!==undefined){$('player-rank-display').textContent=rank;$('player-final-rank').textContent=rank;const medals={'#1':'👑','#2':'🥈','#3':'🥉'};$('player-finish-medal').textContent=medals[rank]||'🏅';}
 }
 function updatePhoneTimeBar(phase){
@@ -3209,30 +3244,41 @@ function syncRankSubscription(){
     },e=>{if(gen===state.syncGeneration&&round===state.roundId){if(isQuotaError(e))cloudFailure(e);else console.warn('排名暫未同步',e);}});
 }
 function applyPlayerRoom(data){
-    if(data.roomId!==state.roomId||data.status==='closed'){state.roomData={...data,status:'closed'};syncRankSubscription();refreshPlayer();return;}
+    if(data.roomId!==state.roomId||data.status==='closed'){state.roomData={...data,status:'closed'};syncOwnPlayerSubscription();syncRankSubscription();refreshPlayer();return;}
     if(data.roundId!==state.roundId){resetPlayerScore();state.lastStatus='';state.leaderData=null;}
     syncRoomLocal(data);
     if(data.rosterIds&&!data.rosterIds.includes(state.myPlayerId)){
         state.roomData={...data,status:'closed'};showToast('本局名單已鎖定，請等待下一局或重新加入','error');
     }
-    syncRankSubscription();refreshPlayer();renderPlayerRank();
+    syncOwnPlayerSubscription();syncRankSubscription();refreshPlayer();renderPlayerRank();
+}
+function syncOwnPlayerSubscription(){
+    const needed=state.mode==='player'&&state.transport==='cloud'&&state.roomData?.status==='waiting';
+    if(!needed){
+        if(state.playersUnsub){state.ownWatchToken=(state.ownWatchToken||0)+1;state.playersUnsub();state.playersUnsub=null;}
+        return;
+    }
+    if(state.playersUnsub)return;
+    const gen=state.syncGeneration, rid=state.roomId, id=state.myPlayerId;
+    const token=state.ownWatchToken=(state.ownWatchToken||0)+1;
+    let seenMe=!!state.players[id];
+    state.playersUnsub=sdk.onSnapshot(playerRef(id),{includeMetadataChanges:true},snap=>{
+        if(gen!==state.syncGeneration||token!==state.ownWatchToken||state.roomData?.status!=='waiting'||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+        if(snap.exists()&&snap.data().roomId===rid){state.players[id]=normalizePlayer(snap.data(),id);seenMe=true;}
+        else if(seenMe){delete state.players[id];state.roomData={...state.roomData,status:'closed'};syncOwnPlayerSubscription();syncRankSubscription();refreshPlayer();showToast('已被主持人移出房間','error');return;}
+        renderPlayerRank();
+    },e=>{if(gen===state.syncGeneration&&token===state.ownWatchToken)cloudFailure(e);});
 }
 function subscribePlayer(){
-    detach();const gen=state.syncGeneration, rid=state.roomId, id=state.myPlayerId;let seenMe=!!state.players[id];
+    detach();const gen=state.syncGeneration, rid=state.roomId;
     state.roomUnsub=sdk.onSnapshot(roomRef(),{includeMetadataChanges:true},snap=>{
         if(gen!==state.syncGeneration)return;
         if(snap.metadata.fromCache){if(!state.quotaPaused)badge('離線・等待重新連線','bad',true);return;}
-        if(!snap.exists()||snap.data().roomId!==rid){state.roomData={status:'closed'};syncRankSubscription();refreshPlayer();return;}
-        applyPlayerRoom(snap.data());if(!state.quotaPaused&&!state.syncPaused)badge('雲端即時連線・省流量','ok');
+        if(!snap.exists()||snap.data().roomId!==rid){state.roomData={status:'closed'};syncOwnPlayerSubscription();syncRankSubscription();refreshPlayer();return;}
+        applyPlayerRoom(snap.data());if(!state.quotaPaused&&!state.syncPaused&&state.roomData?.status!=='closed')badge('雲端即時連線・省流量','ok');
         if(state.score>state.committed&&!state.syncPaused)scheduleFlush();
     },e=>{if(gen===state.syncGeneration)cloudFailure(e);});
-    // This is one document, not a collection listener. Every contestant sees only their own score.
-    state.playersUnsub=sdk.onSnapshot(playerRef(id),{includeMetadataChanges:true},snap=>{
-        if(gen!==state.syncGeneration||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
-        if(snap.exists()&&snap.data().roomId===rid){state.players[id]=normalizePlayer(snap.data(),id);seenMe=true;}
-        else if(seenMe){delete state.players[id];state.roomData={...state.roomData,status:'closed'};syncRankSubscription();refreshPlayer();showToast('已被主持人移出房間','error');return;}
-        renderPlayerRank();
-    },e=>{if(gen===state.syncGeneration)cloudFailure(e);});
+    syncOwnPlayerSubscription();
 }
 function setupPlayerView(p){
     $('player-avatar-badge').textContent=p.horseEmoji;$('player-avatar-badge').style.borderColor=p.horseColor;$('player-header-card').style.borderColor=p.horseColor;
@@ -3278,12 +3324,12 @@ window.joinFromLanding=()=>{
     if(!name){notice('請輸入參賽暱稱');return;}
     sfx.init();requestMotionEarly();enterPlayerMode(code,name);
 };
-function scheduleFlush(delay=scoreSyncMs()+syncJitter()){
+function scheduleFlush(delay=(state.committed===0?1000:scoreSyncMs())+syncJitter()){
     if(state.flushTimer||state.inFlight||state.transport!=='cloud'||state.syncPaused||state.quotaPaused||!navigator.onLine||state.score<=state.committed)return;
     if(['finished','closed','waiting'].includes(playerPhase())||gameNow()>state.endsAt+SYNC_GRACE)return;
     // Flush trailing input within grace, stagger large-group commits.
     const remaining=state.endsAt-gameNow()+200+syncJitter();
-    const wait=remaining>0?Math.min(Math.max(0,delay),remaining):Math.max(0,delay);
+    const wait=remaining>0?Math.min(Math.max(0,delay),remaining):Math.min(Math.max(0,delay),500+syncJitter());
     if(gameNow()+wait>state.endsAt+SYNC_GRACE)return;
     state.flushTimer=setTimeout(()=>{state.flushTimer=null;flushPlayerProgress();},wait);
 }
@@ -3310,24 +3356,24 @@ async function flushPlayerProgress(){
         },2),5000);
         if(token!==state.operation||round!==state.roundId)return;
         if(committed!==null){state.committed=Math.max(state.committed,committed);if(committed<target){state.score=Math.max(state.committed,state.score-(target-committed));state.scoreCount=state.score;setPlayerProgress(state.score);}badge('雲端即時連線・省流量','ok');}
-        else{state.syncPaused=true;showToast('本局計分已截止，請查看正式結果');}
+        else{state.syncPaused=true;showToast('本局距離累計已截止，請查看正式結果');}
     }catch(e){
         if(token===state.operation&&round===state.roundId){
             if(isQuotaError(e))cloudFailure(e);
             else if(isPermissionError(e)){state.syncPaused=true;cloudFailure(e);}
-            else{badge('分數待同步・請保持連線','bad',true);console.warn(e);}
+            else{badge('距離待同步・請保持連線','bad',true);console.warn(e);}
         }
     }finally{
         if(token===state.operation&&round===state.roundId){
             state.inFlight=false;
-            if(state.score>state.committed&&!state.syncPaused&&!state.quotaPaused&&gameNow()<=state.endsAt+SYNC_GRACE)scheduleFlush(scoreSyncMs()+syncJitter());
+            if(state.score>state.committed&&!state.syncPaused&&!state.quotaPaused&&gameNow()<=state.endsAt+SYNC_GRACE)scheduleFlush(gameNow()>=state.endsAt?500+syncJitter():scoreSyncMs()+syncJitter());
         }
     }
 }
 function triggerPlayerBoost(source){
     if(state.mode!=='player'||playerPhase()!=='racing')return;
     if(source!=='shake'&&source!=='tap')return;
-    if(source==='tap'&&!state.allowTap){notice('此局僅限搖晃，點擊不計分');return;}
+    if(source==='tap'&&!state.allowTap){notice('此局僅限搖晃，點擊不增加距離');return;}
     const now=gameNow(), perf=performance.now();
     if(now<state.startsAt||now>=state.endsAt||perf-state.lastInputPerf<INPUT_INTERVAL)return;
     const limit=scoreLimitAt(now,state.startsAt,state.endsAt);
@@ -3383,7 +3429,7 @@ function onDeviceMotion(e){
 }
 window.retryConnection=async()=>{
     if(state.busy||state.ending)return;state.quotaPaused=false;state.syncPaused=false;
-    if(state.transport!=='cloud'||state.mode==='landing'){if(retryAction)retryAction();else badge('V6 限時積分版・選擇遊戲模式');return;}
+    if(state.transport!=='cloud'||state.mode==='landing'){if(retryAction)retryAction();else badge('V7 滑順距離版・選擇遊戲模式');return;}
     state.busy=true;badge('重新連線中…','wait');
     try{
         await initFirebase();
@@ -3411,7 +3457,7 @@ $('landing-name-input').addEventListener('keydown',e=>{if(e.key==='Enter')window
 try{$('custom-public-url-input').value=localStorage.getItem('hci-game-public-url')||'';}catch{}
 const roomParam=new URLSearchParams(location.search).get('room');
 if(roomParam&&/^[A-Z0-9]{4}$/i.test(roomParam)){ $('landing-room-input').value=roomParam.toUpperCase();$('auto-room-badge').classList.remove('hidden');showToast('已自動帶入房號 '+roomParam.toUpperCase()+'，請輸入暱稱加入'); }
-badge('V6 限時積分版・選擇遊戲模式');
+badge('V7 滑順距離版・選擇遊戲模式');
 
 </script>
 </body>
